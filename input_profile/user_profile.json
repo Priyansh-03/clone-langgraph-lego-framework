@@ -1,0 +1,204 @@
+{
+    "basics": {
+        "fullName": "PRIYANSH SRIVASTAVA",
+        "role": "AI Engineer",
+        "email": "priyansh.sriv03@gmail.com",
+        "phoneNumber": "+91 8423989855",
+        "location": "Kanpur",
+        "linkedInUrl": "linkedin.com/in/user",
+        "dateOfBirth": "",
+        "aboutMe": "To leverage expertise in AI, machine learning, and software development to excel as an AI Engineer. Aim to contribute to innovative solutions and enhance efficiency within the computer software/engineering industry.",
+        "professionalSummary": "AI Engineer Intern with experience in machine learning, software development, and data analysis. Proficient in Python, C, Flutter, Dart, Firebase, SQL, Git, and Docker. Experience in Generative AI (LLMs, Prompt Engineering, Fine Tuning), Backend Development and API Integration. Developed an automated Meta Ads campaign tool, improving efficiency. Designed Power BI dashboards for sales, product, and workforce performance analytics. Integrated Al-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation. Developed and trained machine learning models for house price and wine quality prediction. Created a personal Al assistant with real-time human-like conversations, enhancing user experience. Developed a prototype Al-powered audiobook platform with chatbot-driven interactive storytelling. Created a Python parser for PDF and TXT files to speed up data extraction."
+    },
+    "workExperience": [
+        {
+            "organization": "Splendid Infotech",
+            "role": "AI Engineer Intern",
+            "startDate": "May 2025",
+            "endDate": "Nov 2025",
+            "location": "Kanpur",
+            "workDone": [
+                "Engineered an automated Meta Ads campaign tool to streamline advertising processes and reduce manual effort.",
+                "Designed Power BI dashboards for sales, product, and workforce performance analytics.",
+                "Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+            ],
+            "workDescription": "Contributed to the development and implementation of AI-driven solutions for enhanced business operations.",
+            "achievements": [
+                "Improved efficiency in Meta Ads campaign management through automation.",
+                "Enabled data-driven decision-making by creating comprehensive Power BI dashboards.",
+                "Enhanced voice automation strategy by integrating AI-powered features."
+            ]
+        },
+        {
+            "organization": "Bharat Intern",
+            "role": "ML Intern",
+            "startDate": "Sept 2023",
+            "endDate": "Oct 2023",
+            "location": "Remote",
+            "workDone": [
+                "Developed and trained a machine learning model for house price prediction.",
+                "Built and optimized a wine quality prediction model for automated classification."
+            ],
+            "workDescription": "Developed and trained ML models.",
+            "achievements": [
+                "Enhanced property valuation accuracy using machine learning techniques.",
+                "Streamlined wine quality assessment process via automated classification."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "PSIT, Kanpur",
+            "degree": "B.Tech - Computer Science & AI/ML",
+            "startDate": "2021",
+            "endDate": "2025",
+            "location": "Kanpur"
+        }
+    ],
+    "skills": {
+        "technicalSkills": [
+            {
+                "skillName": "Python",
+                "skillValue": "90"
+            },
+            {
+                "skillName": "Machine Learning",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Generative AI",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "NLP",
+                "skillValue": "70"
+            },
+            {
+                "skillName": "Docker",
+                "skillValue": "70"
+            },
+            {
+                "skillName": "Firebase",
+                "skillValue": "70"
+            },
+            {
+                "skillName": "SQL",
+                "skillValue": "70"
+            },
+            {
+                "skillName": "API Integration",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Backend Development",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Git",
+                "skillValue": "70"
+            }
+        ],
+        "softSkills": [
+            {
+                "skillName": "Problem-solving",
+                "skillValue": "90"
+            },
+            {
+                "skillName": "Communication",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Adaptability",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Teamwork",
+                "skillValue": "70"
+            }
+        ],
+        "coreCompetencies": [
+            {
+                "skillName": "AI Solution Engineering",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Machine Learning Model Development",
+                "skillValue": "80"
+            },
+            {
+                "skillName": "Software Development Lifecycle (SDLC)",
+                "skillValue": "70"
+            },
+            {
+                "skillName": "Data Analysis & Visualization",
+                "skillValue": "70"
+            }
+        ]
+    },
+    "projects": [
+        {
+            "name": "R.A.D.H.A. - Real Time Audio Dialogue & Human-like Assistant",
+            "role": "Lead Developer",
+            "teamSize": "1",
+            "projectDescription": "A personal AI assistant enabling real-time human-like conversations.",
+            "technologiesUsed": "Python, STT, TTS, AI Logic",
+            "startDate": "",
+            "endDate": "",
+            "projectResponsibilities": [
+                "Engineered a personal AI assistant, R.A.D.H.A., enabling real-time human-like conversations utilizing STT, AI logic, and TTS technologies.",
+                "Enabled task automation, device control, and screen interaction, enhancing user productivity."
+            ]
+        },
+        {
+            "name": "Aural Odyssey",
+            "role": "Developer",
+            "teamSize": "",
+            "projectDescription": "",
+            "technologiesUsed": "Firebase Studio, TTS",
+            "startDate": "",
+            "endDate": "",
+            "projectResponsibilities": [
+                "Developed Aural Odyssey, an AI-powered audiobook platform prototype, facilitating interactive storytelling via chatbot integration.",
+                "Designed UI utilizing Firebase Studio and implemented TTS for creating engaging and accessible narration experiences."
+            ]
+        },
+        {
+            "name": "File Parser (Open Source)",
+            "role": "Maintainer",
+            "teamSize": "",
+            "projectDescription": "",
+            "technologiesUsed": "Python",
+            "startDate": "",
+            "endDate": "",
+            "projectResponsibilities": [
+                "Developed an open-source Python parser to expedite data extraction from PDF and TXT files.",
+                "Facilitated seamless integration into automation workflows through open-source distribution.",
+                "Improved data extraction efficiency for developers and end-users."
+            ]
+        }
+    ],
+    "certifications": [
+        {
+            "name": "Microsoft AI Engineer Certification (AI-102)",
+            "certificate": "In progress",
+            "year": "2025"
+        },
+        {
+            "name": "Object-Oriented Programming",
+            "certificate": "Infosys",
+            "year": "2024"
+        },
+        {
+            "name": "Python Programming Fundamentals",
+            "certificate": "Infosys",
+            "year": "2023"
+        }
+    ],
+    "languages": [],
+    "hobbies": [
+        "AI Research",
+        "Open Source",
+        "Tech Blogging",
+        "Data Visualization"
+    ]
+}

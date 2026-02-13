@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ identity.FULL_NAME }} - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.5;
+            color: #2c3e50;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 0;
+            background: white;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 35%;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 40px 30px;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            margin-left: 35%;
+            padding: 40px 40px 40px 50px;
+        }
+
+        .sidebar h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .sidebar .tagline {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            opacity: 0.7;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .contact-item {
+            font-size: 11px;
+            margin-bottom: 8px;
+            opacity: 0.95;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 10px;
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .main-section {
+            margin-bottom: 35px;
+        }
+
+        .main-title {
+            font-size: 16px;
+            color: #1a1a2e;
+            border-left: 4px solid #e74c3c;
+            padding-left: 12px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-text {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .exp-item,
+        . edu-item,
+        .proj-item {
+            margin-bottom: 25px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .exp-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .exp-company {
+            font-size: 12px;
+            color: #e74c3c;
+            margin-top: 2px;
+        }
+
+        .exp-duration {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .exp-desc {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+
+        .exp-desc li {
+            font-size: 11px;
+            margin-bottom: 5px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .cert-item {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .cert-item:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+        }
+
+        @media print {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                page-break-after: avoid;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h1>{{ identity.FULL_NAME }}</h1>
+        {% if identity.TAGLINE %}
+        <div class="tagline">{{ identity.TAGLINE }}</div>
+        {% endif %}
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Contact</div>
+            {% if contact.EMAIL %}<div class="contact-item">📧 {{ contact.EMAIL }}</div>{% endif %}
+            {% if contact.PHONE %}<div class="contact-item">📱 {{ contact.PHONE }}</div>{% endif %}
+            {% if contact.LOCATION %}<div class="contact-item">📍 {{ contact.LOCATION }}</div>{% endif %}
+            {% if contact.LINKEDIN_ID %}<div class="contact-item">🔗 {{ contact.LINKEDIN_ID }}</div>{% endif %}
+            {% if contact.GITHUB_ID %}<div class="contact-item">💻 {{ contact.GITHUB_ID }}</div>{% endif %}
+        </div>
+
+        {% if skills.TECHNICAL_SKILLS_TAGS %}
+        <div class="sidebar-section">
+            <div class="sidebar-title">Skills</div>
+            <div>
+                {% for skill in skills.TECHNICAL_SKILLS_TAGS %}
+                <span class="skill-item">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if certifications.CERTIFICATION_ENTRIES %}
+        <div class="sidebar-section">
+            <div class="sidebar-title">Certifications</div>
+            {% for cert in certifications.CERTIFICATION_ENTRIES %}
+            <div class="cert-item">{{ cert }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="main-content">
+        {% if summary.SUMMARY %}
+        <div class="main-section">
+            <h2 class="main-title">Summary</h2>
+            <p class="summary-text">{{ summary.SUMMARY }}</p>
+        </div>
+        {% endif %}
+
+        {% if experience.EXPERIENCE_ENTRIES %}
+        <div class="main-section">
+            <h2 class="main-title">Experience</h2>
+            {% for exp in experience.EXPERIENCE_ENTRIES %}
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">{{ exp.title }}</div>
+                        <div class="exp-company">{{ exp.company }}</div>
+                    </div>
+                    <div class="exp-duration">{{ exp.duration }}</div>
+                </div>
+                {% if exp.description %}
+                <ul class="exp-desc">
+                    {% for bullet in exp.description %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if education.EDUCATION_ENTRIES %}
+        <div class="main-section">
+            <h2 class="main-title">Education</h2>
+            {% for edu in education.EDUCATION_ENTRIES %}
+            <div class="edu-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">{{ edu.degree }}</div>
+                        <div class="exp-company">{{ edu.university }}</div>
+                    </div>
+                    <div class="exp-duration">{{ edu.duration }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if projects_research.PROJECT_ENTRIES %}
+        <div class="main-section">
+            <h2 class="main-title">Projects</h2>
+            {% for proj in projects_research.PROJECT_ENTRIES %}
+            <div class="proj-item">
+                <div class="exp-title">{{ proj.name }}</div>
+                <p style="font-size: 11px; margin-top: 6px; line-height: 1.7; color: #555;">{{ proj.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

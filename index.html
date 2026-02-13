@@ -1,0 +1,3955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Agent Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            /* Indigo-500 */
+            --primary-hover: #4f46e5;
+            --bg-body: #f8fafc;
+            /* Slate-50 */
+            --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            /* Slate-800 */
+            --text-secondary: #64748b;
+            /* Slate-500 */
+            --border-color: #e2e8f0;
+            /* Slate-200 */
+            --sidebar-width: 280px;
+            --header-height: 64px;
+
+            /* Glass UI Variables */
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+            /* Hover/Active States */
+            --bg-hover: #f1f5f9;
+            --bg-active: #eef2ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Header (Global) - Not shown explicitly in main view but implied or part of layout */
+        /* Based on screenshots, it looks like a single app container with a top bar? 
+           Actually, the screenshot shows a top header "Resume Agent Dashboard" AND a sidebar. 
+           Let's assume a full-width header or sidebar + header. 
+           Screenshot 1: Top bar "Resume Agent Dashboard", Users button, Gallery button, Start All button.
+           Sidebar is BELOW the top bar? Or Sidebar is full height?
+           Looking closely: The sidebar "Users (10)" is INSIDE a card-like container on the left.
+           The Top Bar stretches across the top.
+        */
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+
+        .top-bar {
+            height: var(--header-height);
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tab Switcher (Users/Gallery) */
+        .tab-switcher {
+            display: inline-flex;
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .tab-button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-button .icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+        }
+
+        .tab-button:hover {
+            color: #64748b;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Main Workspace */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            padding: 24px;
+            gap: 24px;
+        }
+
+        /* Gallery View */
+        .gallery-view {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            background: var(--bg-body);
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-header {
+            margin-bottom: 32px;
+        }
+
+        .gallery-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .gallery-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .gallery-card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+
+        .gallery-card-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #DC2626;
+        }
+
+        .gallery-card-download {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 28px;
+            height: 28px;
+            background: #10B981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .gallery-card-download svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+            stroke-width: 2.5;
+        }
+
+        .gallery-card-title {
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .gallery-card-user {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .gallery-card-role {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .gallery-card-summary {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .gallery-empty {
+            text-align: center;
+            padding: 80px 20px;
+            display: none;
+        }
+
+        .gallery-empty.show {
+            display: block;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            stroke: #CBD5E1;
+            stroke-width: 1.5;
+        }
+
+        .gallery-empty h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .gallery-empty p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Sidebar User List */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .users-progress-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .user-list {
+            overflow-y: auto;
+            flex: 1;
+            padding: 12px;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .user-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .user-item.active {
+            background: var(--bg-active);
+            border-color: var(--primary);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #3b82f6;
+            /* Blue-500 */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-status {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .user-progress-bar {
+            width: 40px;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-left: 8px;
+            overflow: hidden;
+        }
+
+        .user-progress-fill {
+            height: 100%;
+            background: #22c55e;
+            /* Green-500 */
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Swipe animation for moving users between lists */
+        .user-item.swipe-right {
+            transform: translateX(40px);
+            opacity: 0;
+            transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .sidebar-tab {
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 11px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .sidebar-tab.active {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .user-progress-text-mini {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-left: 8px;
+            width: 24px;
+            text-align: right;
+        }
+
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+            padding-right: 4px;
+            /* Scrollbar space */
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Back button removed */
+
+        .user-title-icon {
+            width: 40px;
+            height: 40px;
+            background: #4f46e5;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Resume Input */
+        .section-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+        }
+
+        .section-header {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .resume-input-container {
+            position: relative;
+        }
+
+        textarea.resume-input {
+            width: 100%;
+            height: 120px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #f8fafc;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Job Grid */
+        .grid-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 12px;
+            margin-top: 8px;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            padding-bottom: 40px;
+        }
+
+        .job-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .job-company {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .job-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .card-actions {
+            margin-top: auto;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            /* Indigo-500 to Purple-500 */
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-generate:hover {
+            background: #6366f1;
+        }
+
+        .btn-generate.generating {
+            background: #93c5fd;
+            /* Blue-300 */
+            cursor: not-allowed;
+        }
+
+        .btn-generate.regenerate {
+            background: #10b981;
+            /* Green-500 */
+        }
+
+        /* Utilities */
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .btn-icon-small {
+            padding: 4px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon-small:hover {
+            background: var(--bg-hover);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-complete:hover {
+            color: #10b981;
+            border-color: #10b981;
+        }
+
+        .btn-complete.completed {
+            color: #10b981;
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .btn-delete:hover {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .upload-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .upload-label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 2px dashed var(--border-color);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .upload-label:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .upload-label span {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .btn-upload {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-upload:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-upload:not(:disabled):hover {
+            background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .upload-status {
+            font-size: 12px;
+            color: var(--text-secondary);
+            min-height: 16px;
+        }
+
+        .form-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 20px; height: 20px;">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <span>Resume Agent Dashboard</span>
+                <span id="total-progress-count"
+                    style="font-weight: 400; font-size: 12px; color: var(--text-secondary); margin-left: 8px;">0/100
+                    tailored</span>
+            </div>
+            <div class="top-actions">
+                <div class="tab-switcher">
+                    <button class="tab-button active" data-tab="users">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                        Users
+                    </button>
+                    <button class="tab-button" data-tab="gallery">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Gallery
+                    </button>
+                </div>
+                <button class="btn btn-primary" id="start-all-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Start All
+                </button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div style="display: flex; flex-direction: column; gap: 6px; flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Users (<span id="user-count">0</span>)</span>
+                        </div>
+                        <div class="sidebar-tabs">
+                            <button class="sidebar-tab active" data-filter="pending"
+                                onclick="setUserFilter('pending')">Pending</button>
+                            <button class="sidebar-tab" data-filter="completed"
+                                onclick="setUserFilter('completed')">Completed</button>
+                            <button class="sidebar-tab" data-filter="trash"
+                                onclick="setUserFilter('trash')">Trash</button>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+                        <button class="btn-icon-small" onclick="promptCreateUser()" title="Create New User">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                        <button class="btn-icon-small clear-trash-btn" id="clear-trash-btn" onclick="clearTrash()"
+                            title="Clear All Trash" style="display: none;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="user-list" id="sidebar-user-list">
+                    <!-- User Items Injected Here -->
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="content-area">
+                <!-- Content Header -->
+                <div class="content-header">
+                    <div class="header-title-group">
+                        <!-- Back Button Removed -->
+                        <div class="user-title-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                style="width: 20px; height: 20px;">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 16px;" id="current-user-name">Select a User</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);" id="resume-count-display">0/10
+                                tailored resumes generated
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="generate-all-user-jds">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Generate All Resumes
+                    </button>
+                </div>
+
+                <!-- Job Grid -->
+                <div>
+                    <div class="grid-header">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h7v7H3z"></path>
+                            <path d="M14 3h7v7h-7z"></path>
+                            <path d="M14 14h7v7h-7z"></path>
+                            <path d="M3 14h7v7H3z"></path>
+                        </svg>
+                        <span id="tailored-outputs-count">Tailored Outputs (0/10)</span>
+                    </div>
+                    <div class="jobs-grid" id="jobs-grid-container">
+                        <!-- Job Cards Injected Here -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- Gallery View -->
+        <div class="gallery-view" id="galleryView" style="display: none;">
+            <div class="gallery-container">
+                <div class="gallery-header">
+                    <h2>Generated Resumes Gallery</h2>
+                    <p class="gallery-subtitle">All tailored resumes across all users</p>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Gallery items will be injected here -->
+                </div>
+                <div class="gallery-empty" id="galleryEmpty">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <h3>No generated resumes yet</h3>
+                    <p>Start agents to generate tailored resumes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helpers
+        function decodeDisplayName(name) {
+            if (!name) return '';
+            try {
+                return decodeURIComponent(name);
+            } catch (e) {
+                return name;
+            }
+        }
+
+        // State
+        let users = [];
+        let jobs = []; // Global jobs (kept for compatibility, but will use userJobs)
+        let userJobs = {}; // Maps user_id -> jobs array
+        let activeUserId = null;
+        let currentUserFilter = 'pending'; // 'pending' | 'completed' | 'trash'
+
+        // Per-user job generation state and queue
+        // jobState[userId] = [{ status: 'idle'|'running'|'queued'|'done'|'error', dummyScore: number|null }, ...]
+        let jobState = {};
+        // generationQueue[userId] = [jobIndex, ...]
+        let generationQueue = {};
+        // cancelRequested[userId][jobIndex] = true/false
+        let cancelRequested = {};
+
+        // Elements - will be initialized after DOM loads
+        let userListEl, jobsGridEl, currentUserNameEl;
+        const userCountEl = document.getElementById('user-count');
+
+        // Fetch Data
+        async function loadData() {
+            try {
+                const usersRes = await fetch('/api/users');
+                const usersData = await usersRes.json();
+
+                // Extract arrays from response objects and normalize status
+                users = (usersData.users || []).map(u => {
+                    const normalizedStatus = u.status || (u.completed ? 'completed' : 'pending');
+                    return {
+                        ...u,
+                        status: normalizedStatus
+                    };
+                });
+
+                // Load jobs for all users in parallel
+                await Promise.all(users.map(user => loadJobsForUser(user.id)));
+
+                renderSidebar();
+
+                // Auto-select first visible user in current filter
+                const firstVisible = users.find(u => (u.status || 'pending') === currentUserFilter);
+                if (firstVisible) {
+                    await selectUser(firstVisible.id);
+                }
+            } catch (e) {
+                console.error("Failed to load data", e);
+            }
+        }
+
+        function setUserFilter(filter) {
+            currentUserFilter = filter;
+
+            // Update tab active state
+            const tabs = document.querySelectorAll('.sidebar-tab');
+            tabs.forEach(tab => {
+                if (tab.dataset.filter === filter) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Toggle clear-trash button visibility
+            const clearTrashBtn = document.getElementById('clear-trash-btn');
+            if (clearTrashBtn) {
+                clearTrashBtn.style.display = filter === 'trash' ? 'inline-flex' : 'none';
+            }
+
+            // If active user is not in this filter, switch to first available
+            const visibleUsers = users.filter(u => (u.status || 'pending') === currentUserFilter);
+            if (!visibleUsers.find(u => u.id === activeUserId)) {
+                activeUserId = visibleUsers.length ? visibleUsers[0].id : null;
+            }
+
+            renderSidebar();
+            updateMainContent();
+        }
+
+        async function clearTrash() {
+            const trashUsers = users.filter(u => (u.status || 'pending') === 'trash');
+            if (!trashUsers.length) {
+                alert('Trash is already empty.');
+                return;
+            }
+
+            if (!confirm(`Permanently delete ${trashUsers.length} user(s) from Trash? This cannot be undone.`)) {
+                return;
+            }
+
+            for (const user of trashUsers) {
+                try {
+                    await fetch(`/api/user/${encodeURIComponent(user.id)}`, { method: 'DELETE' });
+                } catch (e) {
+                    console.error('Failed to delete user from trash', user.id, e);
+                }
+            }
+
+            // Remove trash users from local state
+            users = users.filter(u => (u.status || 'pending') !== 'trash');
+
+            // Reset active user if needed
+            if (trashUsers.find(u => u.id === activeUserId)) {
+                const remaining = users.filter(u => (u.status || 'pending') !== 'trash');
+                activeUserId = remaining.length ? remaining[0].id : null;
+            }
+
+            renderSidebar();
+            updateMainContent();
+        }
+
+        async function loadJobsForUser(userId) {
+            try {
+                const response = await fetch(`/api/user/${userId}/jobs`);
+                const data = await response.json();
+                userJobs[userId] = data.jobs || [];
+
+                // Update global jobs variable for the active user (for compatibility)
+                if (userId === activeUserId) {
+                    jobs = userJobs[userId];
+                    updateJobCounts(); // Update dynamic job counts
+                }
+
+                return userJobs[userId];
+            } catch (e) {
+                console.error(`Failed to load jobs for ${userId}`, e);
+                userJobs[userId] = [];
+                return [];
+            }
+        }
+
+        // Update job counts dynamically
+        function updateJobCounts() {
+            const totalJobs = jobs.length; // Current user's jobs
+
+            // Update "Tailored Outputs (0/X)" count for current user
+            const tailoredOutputsEl = document.getElementById('tailored-outputs-count');
+            if (tailoredOutputsEl) {
+                const user = users.find(u => u.id === activeUserId);
+                const userProcessedCount = user?.processed_count || 0;
+                // Cap processed at job count for display
+                const displayProcessed = Math.min(userProcessedCount, totalJobs);
+                tailoredOutputsEl.textContent = `Tailored Outputs (${displayProcessed}/${totalJobs})`;
+            }
+
+            // Update "0/X tailored resumes generated" count for current user
+            const resumeCountEl = document.getElementById('resume-count-display');
+            if (resumeCountEl) {
+                const user = users.find(u => u.id === activeUserId);
+                const userProcessedCount = user?.processed_count || 0;
+                // Cap processed at job count for display
+                const displayProcessed = Math.min(userProcessedCount, totalJobs);
+                resumeCountEl.textContent = `${displayProcessed}/${totalJobs} tailored resumes generated`;
+            }
+
+            // Calculate completed vs pending users (ignore trash)
+            let completedUsers = 0;
+            let pendingUsers = 0;
+
+            users.forEach(user => {
+                const status = user.status || (user.completed ? 'completed' : 'pending');
+                if (status === 'completed') {
+                    completedUsers += 1;
+                } else if (status === 'pending') {
+                    pendingUsers += 1;
+                }
+            });
+
+            const totalProgressEl = document.getElementById('total-progress-count');
+            if (totalProgressEl) {
+                totalProgressEl.textContent = `${completedUsers}/${pendingUsers} users`;
+            }
+        }
+
+        // Render Sidebar
+        function renderSidebar() {
+            userListEl.innerHTML = '';
+
+            const filteredUsers = users.filter(user => (user.status || 'pending') === currentUserFilter);
+            const isTrashView = currentUserFilter === 'trash';
+
+            // Update sidebar count to show count for current filter
+            const userCountElLocal = document.getElementById('user-count');
+            if (userCountElLocal) {
+                userCountElLocal.textContent = filteredUsers.length;
+            }
+
+            filteredUsers.forEach(user => {
+                const el = document.createElement('div');
+                el.className = `user-item ${user.id === activeUserId ? 'active' : ''}`;
+                el.onclick = () => selectUser(user.id);
+                el.dataset.userId = user.id;
+
+                // Random avatar color based on name length
+                const colors = ['#3b82f6', '#8b5cf6', '#ec4899', '#f97316', '#14b8a6'];
+                const displayName = decodeDisplayName(user.name || user.id);
+                const color = colors[displayName.length % colors.length];
+
+                const actionsHtml = isTrashView
+                    ? `
+                    <button class="btn-icon-small btn-complete" title="Restore to Pending" onclick="event.stopPropagation(); toggleUserComplete('${user.id}')" style="padding: 2px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <polyline points="9 5 4 10 9 15"></polyline>
+                            <path d="M4 10h9a7 7 0 1 1 0 14H8"></path>
+                        </svg>
+                    </button>
+                    <button class="btn-icon-small btn-delete" title="Permanently Delete User" onclick="event.stopPropagation(); deleteUser('${user.id}')" style="padding: 2px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <line x1="4" y1="4" x2="20" y2="20"></line>
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                `
+                    : `
+                    <button class="btn-icon-small btn-complete ${user.completed ? 'completed' : ''}" title="Mark as Completed" onclick="event.stopPropagation(); toggleUserComplete('${user.id}')" style="padding: 2px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+                    <button class="btn-icon-small btn-delete" title="Delete User" onclick="event.stopPropagation(); deleteUser('${user.id}')" style="padding: 2px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                    <button class="btn-icon-small" onclick="event.stopPropagation(); openEditUserModal('${user.id}')" title="Edit Profile" style="padding: 2px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+                `;
+
+                el.innerHTML = `
+                <div class="user-avatar" style="background: ${color}">
+                    ${displayName.charAt(0)}
+                </div>
+                <div class="user-info">
+                    <div class="user-name">${displayName}</div>
+                    <div class="user-status">${user.resume_file ? user.resume_file.split('/').pop() : 'No resume'}</div>
+                </div>
+                <div class="user-actions" style="display: flex; flex-direction: column; gap: 2px; margin-right: 8px; margin-left: 8px;">
+                    ${actionsHtml}
+                </div>
+                <div style="text-align: right">
+                     <div class="user-progress-text-mini">${(() => {
+                        const jobCount = userJobs[user.id]?.length || 0;
+                        const processedCount = user.processed_count || 0;
+                        // Cap processed at job count for display
+                        const displayProcessed = Math.min(processedCount, jobCount);
+                        return `${displayProcessed}/${jobCount}`;
+                    })()
+                    }</div>
+                     <div class="user-progress-bar">
+                        <div class="user-progress-fill" style="width: ${(() => {
+                        const jobCount = userJobs[user.id]?.length || 0;
+                        const processedCount = user.processed_count || 0;
+                        // Only show progress if there are jobs assigned
+                        if (jobCount === 0) return 0;
+                        // Calculate percentage, cap at 100%
+                        return Math.min(100, (processedCount / jobCount) * 100);
+                    })()
+                    }%"></div>
+                     </div>
+                </div>
+            `;
+                userListEl.appendChild(el);
+            });
+        }
+
+        async function deleteUser(userId) {
+
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            const isTrashUser = (user.status || 'pending') === 'trash';
+
+            // In Trash tab: permanently delete the user
+            if (isTrashUser && currentUserFilter === 'trash') {
+                if (!confirm('Permanently delete this user? This cannot be undone.')) {
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`/api/user/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+                    if (!res.ok) {
+                        const data = await res.json().catch(() => ({}));
+                        alert('Error permanently deleting user: ' + (data.error || 'Unknown error'));
+                        return;
+                    }
+
+                    // Remove from local state
+                    users = users.filter(u => u.id !== userId);
+
+                    // Adjust active user if needed
+                    if (activeUserId === userId) {
+                        const remaining = users.filter(u => (u.status || 'pending') === currentUserFilter);
+                        activeUserId = remaining.length ? remaining[0].id : null;
+                    }
+
+                    renderSidebar();
+                    updateMainContent();
+                    updateJobCounts();
+                } catch (e) {
+                    console.error(e);
+                    alert('Error permanently deleting user');
+                }
+
+                return;
+            }
+
+            // Default: move to trash (soft delete)
+            if (!confirm(`Move user ${userId} to Trash?`)) return;
+
+            try {
+                const res = await fetch(`/api/user/${encodeURIComponent(userId)}/trash`, { method: 'POST' });
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok) {
+                    user.status = 'trash';
+                    user.completed = false;
+
+                    const userEl = document.querySelector(`.user-item[data-user-id="${userId}"]`);
+                    if (userEl) {
+                        userEl.classList.add('swipe-right');
+                        setTimeout(() => {
+                            renderSidebar();
+                            if (activeUserId === userId) {
+                                const remaining = users.filter(u => (u.status || 'pending') === currentUserFilter);
+                                activeUserId = remaining.length ? remaining[0].id : null;
+                                updateMainContent();
+                                updateJobCounts();
+                            }
+                        }, 250);
+                    } else {
+                        renderSidebar();
+                        updateJobCounts();
+                    }
+                } else {
+                    alert('Error moving user to trash: ' + (data.error || 'Unknown error'));
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Error moving user to trash');
+            }
+        }
+
+        async function toggleUserComplete(userId) {
+            // Find user
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            // In Trash tab, this button acts as "Restore to Pending"
+            if ((user.status || 'pending') === 'trash' && currentUserFilter === 'trash') {
+                try {
+                    const res = await fetch(`/api/user/${encodeURIComponent(userId)}/restore`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+
+                    const data = await res.json().catch(() => ({}));
+
+                    if (res.ok) {
+                        user.status = data.user_status || 'pending';
+                        user.completed = !!data.completed;
+
+                        const userEl = document.querySelector(`.user-item[data-user-id="${userId}"]`);
+                        if (userEl) {
+                            userEl.classList.add('swipe-right');
+                            setTimeout(() => {
+                                renderSidebar();
+
+                                if ((user.status || 'pending') === currentUserFilter) {
+                                    activeUserId = user.id;
+                                    updateMainContent();
+                                }
+
+                                updateJobCounts();
+                            }, 250);
+                        } else {
+                            renderSidebar();
+                            updateJobCounts();
+                        }
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+
+                return;
+            }
+
+            const newStatus = !user.completed;
+
+            try {
+                const res = await fetch(`/api/user/${encodeURIComponent(userId)}/complete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ completed: newStatus })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok) {
+                    user.completed = !!data.completed;
+                    user.status = data.user_status || (user.completed ? 'completed' : 'pending');
+
+                    const userEl = document.querySelector(`.user-item[data-user-id="${userId}"]`);
+                    if (userEl && user.completed && user.status === 'completed' && currentUserFilter === 'pending') {
+                        userEl.classList.add('swipe-right');
+                        setTimeout(() => {
+                            renderSidebar();
+                            updateJobCounts();
+                        }, 250);
+                    } else {
+                        renderSidebar();
+                        updateJobCounts();
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function selectUser(id) {
+            activeUserId = id;
+            renderSidebar();
+
+            // Load jobs for this user
+            await loadJobsForUser(id);
+
+            updateMainContent();
+        }
+
+        // Update Main Content
+        function updateMainContent() {
+            const user = users.find(u => u.id === activeUserId);
+            if (!user) return;
+
+            currentUserNameEl.textContent = decodeDisplayName(user.name || user.id);
+
+            // Check if user has resume or profile data
+            const canGenerate = user.has_resume || user.has_profile;
+            const generateAllBtn = document.getElementById('generate-all-user-jds');
+            if (generateAllBtn) {
+                generateAllBtn.disabled = !canGenerate;
+                generateAllBtn.title = canGenerate ? '' : 'Upload a resume first';
+                generateAllBtn.style.opacity = canGenerate ? '1' : '0.5';
+                generateAllBtn.style.cursor = canGenerate ? 'pointer' : 'not-allowed';
+            }
+
+            renderJobGrid();
+        }
+
+        function ensureJobState(userId) {
+            const jobsForUser = userJobs[userId] || [];
+            if (!jobState[userId] || jobState[userId].length !== jobsForUser.length) {
+                jobState[userId] = jobsForUser.map((_, idx) => {
+                    const existing = jobState[userId] && jobState[userId][idx];
+                    return existing || { status: 'idle', dummyScore: null };
+                });
+            }
+            if (!generationQueue[userId]) generationQueue[userId] = [];
+            if (!cancelRequested[userId]) cancelRequested[userId] = {};
+        }
+
+        function renderJobGrid() {
+            const user = users.find(u => u.id === activeUserId);
+            const canGenerate = user && (user.has_resume || user.has_profile);
+
+            if (!user) {
+                jobsGridEl.innerHTML = '';
+                return;
+            }
+
+            // Ensure job state for this user is initialized
+            ensureJobState(user.id);
+
+            jobsGridEl.innerHTML = '';
+            jobs.forEach((job, index) => {
+                const state = jobState[user.id]?.[index] || { status: 'idle', dummyScore: null };
+
+                let buttonLabel = 'Generate';
+                let buttonDisabled = !canGenerate;
+                let buttonExtra = '';
+                let statusLabel = '';
+
+                if (!canGenerate) {
+                    statusLabel = 'Upload a resume first';
+                }
+
+                if (state.status === 'running') {
+                    buttonLabel = 'Generating...';
+                    buttonDisabled = true;
+                } else if (state.status === 'queued') {
+                    buttonLabel = 'Queued';
+                    buttonDisabled = true;
+                    const position = (generationQueue[user.id] || []).indexOf(index);
+                    statusLabel = position >= 0 ? `In queue (#${position + 1})` : 'In queue';
+                } else if (state.status === 'done') {
+                    buttonLabel = 'Regenerate';
+                    statusLabel = state.dummyScore != null ? `Tailored · ${state.dummyScore}%` : 'Tailored';
+                } else if (state.status === 'error') {
+                    buttonLabel = 'Retry';
+                    statusLabel = 'Failed to generate';
+                }
+
+                const showSkip = state.status === 'running';
+                const showRemoveFromQueue = state.status === 'queued';
+
+                const el = document.createElement('div');
+                el.className = 'job-card';
+                el.innerHTML = `
+                <div class="job-header">
+                    <div class="job-title">${job.title}</div>
+                    <div class="job-company">${job.company}</div>
+                </div>
+                <div class="job-desc">${job.description || 'No description available.'}</div>
+                <div class="card-actions">
+                    <button class="btn-generate" onclick="generateResume('${index}')" ${buttonDisabled ? 'disabled' : ''} 
+                        style="opacity: ${buttonDisabled ? '0.5' : '1'}; cursor: ${buttonDisabled ? 'not-allowed' : 'pointer'}"
+                        title="${canGenerate ? '' : 'Upload a resume first'}">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        ${buttonLabel}
+                    </button>
+                    ${showSkip ? `<button class="btn btn-secondary" style="margin-left:8px;font-size:11px;padding:4px 8px;" onclick="skipJob(event, '${index}')">Skip</button>` : ''}
+                    ${showRemoveFromQueue ? `<button class="btn btn-secondary" style="margin-left:8px;font-size:11px;padding:4px 8px;" onclick="removeFromQueue(event, '${index}')">Remove</button>` : ''}
+                </div>
+                <div style="margin-top:4px;font-size:11px;color:var(--text-secondary);min-height:14px;">
+                    ${statusLabel}
+                </div>
+                `;
+                jobsGridEl.appendChild(el);
+            });
+        }
+
+        function getUserJobState(userId, jobIndex) {
+            ensureJobState(userId);
+            return jobState[userId][jobIndex];
+        }
+
+        function setUserJobState(userId, jobIndex, newState) {
+            ensureJobState(userId);
+            jobState[userId][jobIndex] = { ...jobState[userId][jobIndex], ...newState };
+        }
+
+        function getRunningJobIndex(userId) {
+            const states = jobState[userId] || [];
+            for (let i = 0; i < states.length; i++) {
+                if (states[i].status === 'running') return i;
+            }
+            return -1;
+        }
+
+        function startNextInQueue(userId) {
+            ensureJobState(userId);
+            const queue = generationQueue[userId];
+            if (!queue || queue.length === 0) return;
+            const nextIndex = queue.shift();
+            setUserJobState(userId, nextIndex, { status: 'running' });
+            cancelRequested[userId][nextIndex] = false;
+            renderJobGrid();
+            void performGenerate(userId, nextIndex);
+        }
+
+        async function generateResume(jobIndexStr) {
+            const jobIndex = parseInt(jobIndexStr, 10);
+            const user = users.find(u => u.id === activeUserId);
+            if (!user) return;
+
+            ensureJobState(user.id);
+
+            const runningIndex = getRunningJobIndex(user.id);
+            const state = getUserJobState(user.id, jobIndex);
+
+            if (runningIndex === -1) {
+                // No job running -> start immediately
+                setUserJobState(user.id, jobIndex, { status: 'running' });
+                cancelRequested[user.id][jobIndex] = false;
+                renderJobGrid();
+                await performGenerate(user.id, jobIndex);
+            } else {
+                // Another job is running -> queue this one
+                if (state.status === 'idle' || state.status === 'error') {
+                    generationQueue[user.id].push(jobIndex);
+                    setUserJobState(user.id, jobIndex, { status: 'queued' });
+                    renderJobGrid();
+                }
+            }
+        }
+
+        function skipJob(event, jobIndexStr) {
+            event.stopPropagation();
+            const jobIndex = parseInt(jobIndexStr, 10);
+            const user = users.find(u => u.id === activeUserId);
+            if (!user) return;
+            ensureJobState(user.id);
+
+            const state = getUserJobState(user.id, jobIndex);
+            if (state.status === 'running') {
+                cancelRequested[user.id][jobIndex] = true;
+            } else if (state.status === 'queued') {
+                generationQueue[user.id] = (generationQueue[user.id] || []).filter(i => i !== jobIndex);
+                setUserJobState(user.id, jobIndex, { status: 'idle', dummyScore: null });
+                renderJobGrid();
+            }
+        }
+
+        function removeFromQueue(event, jobIndexStr) {
+            // Alias for queued jobs
+            skipJob(event, jobIndexStr);
+        }
+
+        async function performGenerate(userId, jobIndex) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            try {
+                const res = await fetch(`/api/user/${encodeURIComponent(userId)}/jobs/${jobIndex}/generate`, {
+                    method: 'POST'
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (cancelRequested[userId][jobIndex]) {
+                    // Treat as skipped: do not apply results
+                    setUserJobState(userId, jobIndex, { status: 'idle', dummyScore: null });
+                } else if (res.ok && data.status === 'ok') {
+                    // Update user processed_count and completed flag
+                    const userObj = users.find(u => u.id === userId);
+                    if (userObj) {
+                        userObj.processed_count = data.processed_count ?? userObj.processed_count;
+                        if (typeof data.completed === 'boolean') {
+                            userObj.completed = data.completed;
+                            userObj.status = data.completed ? 'completed' : (userObj.status || 'pending');
+                        }
+                    }
+
+                    setUserJobState(userId, jobIndex, {
+                        status: 'done',
+                        dummyScore: data.dummy_score != null ? data.dummy_score : null
+                    });
+                } else {
+                    console.error('Failed to generate resume', data);
+                    setUserJobState(userId, jobIndex, { status: 'error' });
+                }
+            } catch (e) {
+                console.error('Error generating resume', e);
+                setUserJobState(userId, jobIndex, { status: 'error' });
+            } finally {
+                // Clear running state and start next in queue if any
+                cancelRequested[userId][jobIndex] = false;
+                renderJobGrid();
+                updateJobCounts();
+                startNextInQueue(userId);
+            }
+        }
+
+        // Initialize
+        loadData();
+
+        // SSE for Logs (Optional - keeping the connection alive)
+        const evtSource = new EventSource("/api/stream-logs");
+        evtSource.onmessage = function (event) {
+            // Handle log updates if we add a log viewer later
+        };
+
+        // Create User Modal Functions
+        function promptCreateUser() {
+            document.getElementById('createUserModal').style.display = 'flex';
+            document.getElementById('createUserForm').reset();
+            document.getElementById('uploadBtn').disabled = true;
+            document.getElementById('uploadStatus').textContent = '';
+        }
+
+        // Handle file selection - Initialize after DOM loads
+        function initializeResumeUploadListeners() {
+            const resumeUpload = document.getElementById('resumeUpload');
+            const editResumeUpload = document.getElementById('editResumeUpload');
+
+            if (resumeUpload) {
+                resumeUpload.addEventListener('change', function (e) {
+                    const uploadBtn = document.getElementById('uploadBtn');
+                    if (uploadBtn) {
+                        uploadBtn.disabled = !e.target.files.length;
+                    }
+                });
+            }
+
+            if (editResumeUpload) {
+                editResumeUpload.addEventListener('change', function (e) {
+                    const uploadBtn = document.getElementById('editUploadBtn');
+                    if (uploadBtn) {
+                        uploadBtn.disabled = !e.target.files.length;
+                    }
+                });
+            }
+        }
+
+        function initializeImageUploadListeners() {
+            ['create', 'edit'].forEach(prefix => {
+                const input = document.getElementById(`${prefix}ProfileImage`);
+                const preview = document.getElementById(`${prefix}ImagePreview`);
+
+                if (input && preview) {
+                    input.addEventListener('change', function (e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function (e) {
+                                preview.style.backgroundImage = `url(${e.target.result})`;
+                                preview.style.backgroundSize = 'cover';
+                                preview.style.backgroundPosition = 'center';
+                                preview.textContent = '';
+                            }
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                }
+            });
+        }
+
+        // Handle resume upload and parsing
+        async function handleResumeUpload() {
+            const fileInput = document.getElementById('resumeUpload');
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const uploadBtn = document.getElementById('uploadBtn');
+            const statusEl = document.getElementById('uploadStatus');
+
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Parsing...';
+            statusEl.textContent = 'Extracting data from resume...';
+            statusEl.style.color = '#6366f1';
+
+            try {
+                const formData = new FormData();
+                formData.append('resume', file);
+
+                const res = await fetch('/api/parse-resume', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                console.log('Parse response:', data);
+                console.log('Response OK:', res.ok);
+                console.log('Has profile:', !!data.profile);
+
+                if (res.ok && data.profile) {
+                    // Auto-fill form fields
+                    const profile = data.profile;
+                    const basics = profile.basics || {};
+
+                    console.log('Profile basics:', basics);
+
+                    document.getElementById('fullName').value = basics.fullName || '';
+                    document.getElementById('role').value = basics.role || '';
+                    document.getElementById('email').value = basics.email || '';
+                    document.getElementById('phoneNumber').value = basics.phoneNumber || '';
+                    document.getElementById('location').value = basics.location || '';
+                    document.getElementById('linkedInUrl').value = basics.linkedInUrl || '';
+                    document.getElementById('professionalSummary').value = basics.professionalSummary || '';
+
+                    // Clear and populate work experience
+                    document.getElementById('workExperienceList').innerHTML = '';
+                    workExperienceCounter = 0;
+                    if (profile.workExperience && Array.isArray(profile.workExperience)) {
+                        profile.workExperience.forEach(exp => addWorkExperience(exp));
+                    }
+
+                    // Clear and populate education
+                    document.getElementById('educationList').innerHTML = '';
+                    educationCounter = 0;
+                    if (profile.education && Array.isArray(profile.education)) {
+                        profile.education.forEach(edu => addEducation(edu));
+                    }
+
+                    // Clear and populate projects
+                    document.getElementById('projectsList').innerHTML = '';
+                    projectsCounter = 0;
+                    if (profile.projects && Array.isArray(profile.projects)) {
+                        profile.projects.forEach(proj => addProject(proj));
+                    }
+
+                    // Clear and populate certifications
+                    document.getElementById('certificationsList').innerHTML = '';
+                    certificationsCounter = 0;
+                    if (profile.certifications && Array.isArray(profile.certifications)) {
+                        profile.certifications.forEach(cert => addCertification(cert));
+                    }
+
+                    // Populate skills as chips
+                    const skills = profile.skills || {};
+                    if (skills.technicalSkills && Array.isArray(skills.technicalSkills)) {
+                        loadSkillsChips('technicalSkillsChips', skills.technicalSkills, skillsData.technical);
+                    }
+                    if (skills.softSkills && Array.isArray(skills.softSkills)) {
+                        loadSkillsChips('softSkillsChips', skills.softSkills, skillsData.soft);
+                    }
+
+                    // Populate languages
+                    if (profile.languages && Array.isArray(profile.languages)) {
+                        document.getElementById('languages').value = profile.languages.join(', ');
+                    }
+
+                    // Populate hobbies
+                    if (profile.hobbies && Array.isArray(profile.hobbies)) {
+                        document.getElementById('hobbies').value = profile.hobbies.join(', ');
+                    }
+
+                    // Store full profile for submission
+                    document.getElementById('createUserForm').dataset.fullProfile = JSON.stringify(profile);
+
+                    statusEl.textContent = '✓ Resume parsed successfully!';
+                    statusEl.style.color = '#22c55e';
+                } else {
+                    console.error('Parse failed:', data);
+                    statusEl.textContent = '✗ Failed to parse resume: ' + (data.error || 'Unknown error');
+                    statusEl.style.color = '#ef4444';
+                }
+            } catch (e) {
+                console.error('Exception during parse:', e);
+                statusEl.textContent = '✗ Error parsing resume';
+                statusEl.style.color = '#ef4444';
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = 'Parse Resume';
+            }
+        }
+
+        function closeCreateUserModal() {
+            document.getElementById('createUserModal').style.display = 'none';
+        }
+
+        // Handle form submission - Initialize after DOM loads
+        function initializeFormSubmitListeners() {
+            const createUserForm = document.getElementById('createUserForm');
+            const editUserForm = document.getElementById('editUserForm');
+
+            if (createUserForm) {
+                createUserForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(e.target);
+                    let userData;
+
+                    // Collect work experience from form
+                    const workExperience = [];
+                    document.querySelectorAll('#workExperienceList .experience-item').forEach(item => {
+                        const id = item.dataset.id;
+                        workExperience.push({
+                            role: formData.get(`workExperience[${id}][role]`) || '',
+                            organization: formData.get(`workExperience[${id}][organization]`) || '',
+                            startDate: formData.get(`workExperience[${id}][startDate]`) || '',
+                            endDate: formData.get(`workExperience[${id}][endDate]`) || '',
+                            currentlyWorking: formData.get(`workExperience[${id}][currentlyWorking]`) === 'on',
+                            location: formData.get(`workExperience[${id}][location]`) || '',
+                            workDescription: formData.get(`workExperience[${id}][workDescription]`) || ''
+                        });
+                    });
+
+                    // Collect education from form
+                    const education = [];
+                    document.querySelectorAll('#educationList .education-item').forEach(item => {
+                        const id = item.dataset.id;
+                        education.push({
+                            degree: formData.get(`education[${id}][degree]`) || '',
+                            institution: formData.get(`education[${id}][institution]`) || '',
+                            startDate: formData.get(`education[${id}][startDate]`) || '',
+                            endDate: formData.get(`education[${id}][endDate]`) || '',
+                            location: formData.get(`education[${id}][location]`) || ''
+                        });
+                    });
+
+                    // Collect projects from form
+                    const projects = [];
+                    document.querySelectorAll('#projectsList .experience-item').forEach(item => {
+                        const id = item.dataset.id;
+                        projects.push({
+                            name: formData.get(`projects[${id}][name]`) || '',
+                            startDate: formData.get(`projects[${id}][startDate]`) || '',
+                            endDate: formData.get(`projects[${id}][endDate]`) || '',
+                            description: formData.get(`projects[${id}][description]`) || ''
+                        });
+                    });
+
+                    // Collect certifications from form
+                    const certifications = [];
+                    document.querySelectorAll('#certificationsList .education-item').forEach(item => {
+                        const id = item.dataset.id;
+                        certifications.push({
+                            name: formData.get(`certifications[${id}][name]`) || '',
+                            issuer: formData.get(`certifications[${id}][issuer]`) || '',
+                            date: formData.get(`certifications[${id}][date]`) || ''
+                        });
+                    });
+
+                    // Collect skills from chips
+                    const technicalSkillsList = getSkillsFromChips('technicalSkillsChips');
+                    const softSkillsList = getSkillsFromChips('softSkillsChips');
+                    const skills = {
+                        technicalSkills: technicalSkillsList.map(s => ({ name: s })),
+                        softSkills: softSkillsList.map(s => ({ name: s })),
+                        coreCompetencies: []
+                    };
+
+                    // Collect languages from form
+                    const languagesStr = formData.get('languages') || '';
+                    const languages = languagesStr.split(',').map(l => l.trim()).filter(l => l);
+
+                    // Collect hobbies from form
+                    const hobbiesStr = formData.get('hobbies') || '';
+                    const hobbies = hobbiesStr.split(',').map(h => h.trim()).filter(h => h);
+
+                    // Check if we have a full profile from resume parsing
+                    const fullProfileStr = e.target.dataset.fullProfile;
+                    if (fullProfileStr) {
+                        // Use the full parsed profile
+                        userData = JSON.parse(fullProfileStr);
+                        // Update basics with any manual edits
+                        userData.basics = {
+                            ...userData.basics,
+                            fullName: formData.get('fullName'),
+                            role: formData.get('role'),
+                            email: formData.get('email') || '',
+                            phoneNumber: formData.get('phoneNumber') || '',
+                            location: formData.get('location') || '',
+                            linkedInUrl: formData.get('linkedInUrl') || '',
+                            professionalSummary: formData.get('professionalSummary') || ''
+                        };
+                        // Update all sections from form
+                        userData.workExperience = workExperience;
+                        userData.education = education;
+                        userData.projects = projects;
+                        userData.certifications = certifications;
+                        userData.skills = skills;
+                        userData.languages = languages;
+                        userData.hobbies = hobbies;
+                        userData.name = formData.get('fullName');
+                    } else {
+                        // Manual entry - build complete profile
+                        userData = {
+                            name: formData.get('fullName'),
+                            basics: {
+                                fullName: formData.get('fullName'),
+                                role: formData.get('role'),
+                                email: formData.get('email') || '',
+                                phoneNumber: formData.get('phoneNumber') || '',
+                                location: formData.get('location') || '',
+                                linkedInUrl: formData.get('linkedInUrl') || '',
+                                professionalSummary: formData.get('professionalSummary') || ''
+                            },
+                            workExperience: workExperience,
+                            education: education,
+                            projects: projects,
+                            certifications: certifications,
+                            skills: skills,
+                            languages: languages,
+                            hobbies: hobbies
+                        };
+                    }
+
+                    try {
+                        const res = await fetch('/api/create-user', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(userData)
+                        });
+
+                        const data = await res.json();
+
+                        if (res.ok) {
+                            // Handle Image Upload
+                            const imageInput = document.getElementById('createProfileImage');
+                            if (imageInput && imageInput.files.length > 0) {
+                                const imageFormData = new FormData();
+                                imageFormData.append('image', imageInput.files[0]);
+                                try {
+                                    await fetch(`/api/user/${data.id}/image`, {
+                                        method: 'POST',
+                                        body: imageFormData
+                                    });
+                                } catch (imgErr) {
+                                    console.error('Image upload failed', imgErr);
+                                }
+                            }
+
+                            closeCreateUserModal();
+                            alert("User created successfully!");
+                            loadData(); // Refresh list
+                            // Optionally select the new user
+                            setTimeout(() => selectUser(data.id), 500);
+                        } else {
+                            alert("Error: " + data.error);
+                        }
+                    } catch (e) {
+                        console.error(e);
+                        alert("Failed to create user");
+                    }
+                });
+            }
+
+            if (editUserForm) {
+                editUserForm.addEventListener('submit', handleEditFormSubmit);
+            }
+        }
+
+        // Close modal on overlay click - moved to initializeModalListeners()
+
+        // Edit User Modal Functions
+        let currentEditUserId = null;
+
+        async function openEditUserModal(userId) {
+            currentEditUserId = userId;
+            const modal = document.getElementById('editUserModal');
+            const form = document.getElementById('editUserForm');
+            const statusEl = document.getElementById('editStatus');
+
+            modal.style.display = 'flex';
+            statusEl.textContent = 'Loading profile...';
+            statusEl.style.color = '#6366f1';
+
+            try {
+                const res = await fetch(`/api/user/${userId}`);
+
+                let profile;
+                if (res.ok) {
+                    profile = await res.json();
+                } else if (res.status === 404) {
+                    // Profile doesn't exist yet - create empty profile structure
+                    profile = {
+                        basics: {
+                            fullName: userId.replace(/_/g, ' '),
+                            role: '',
+                            email: '',
+                            phoneNumber: '',
+                            location: '',
+                            linkedInUrl: '',
+                            professionalSummary: ''
+                        },
+                        workExperience: [],
+                        education: [],
+                        projects: [],
+                        certifications: [],
+                        skills: {
+                            technicalSkills: [],
+                            softSkills: [],
+                            coreCompetencies: []
+                        },
+                        languages: [],
+                        hobbies: []
+                    };
+                } else {
+                    const errorData = await res.json();
+                    throw new Error(errorData.error || 'Failed to load profile');
+                }
+
+                // Populate form fields
+                const basics = profile.basics || {};
+                document.getElementById('editFullName').value = basics.fullName || '';
+                document.getElementById('editRole').value = basics.role || '';
+                document.getElementById('editEmail').value = basics.email || '';
+                document.getElementById('editPhoneNumber').value = basics.phoneNumber || '';
+                document.getElementById('editLocation').value = basics.location || '';
+                document.getElementById('editLinkedInUrl').value = basics.linkedInUrl || '';
+                document.getElementById('editProfessionalSummary').value = basics.professionalSummary || '';
+
+                // Clear and populate work experience
+                document.getElementById('editWorkExperienceList').innerHTML = '';
+                editWorkExperienceCounter = 0;
+                if (profile.workExperience && Array.isArray(profile.workExperience)) {
+                    profile.workExperience.forEach(exp => addEditWorkExperience(exp));
+                }
+
+                // Clear and populate education
+                document.getElementById('editEducationList').innerHTML = '';
+                editEducationCounter = 0;
+                if (profile.education && Array.isArray(profile.education)) {
+                    profile.education.forEach(edu => addEditEducation(edu));
+                }
+
+                // Clear and populate projects
+                document.getElementById('editProjectsList').innerHTML = '';
+                editProjectsCounter = 0;
+                if (profile.projects && Array.isArray(profile.projects)) {
+                    profile.projects.forEach(proj => addEditProject(proj));
+                }
+
+                // Clear and populate certifications
+                document.getElementById('editCertificationsList').innerHTML = '';
+                editCertificationsCounter = 0;
+                if (profile.certifications && Array.isArray(profile.certifications)) {
+                    profile.certifications.forEach(cert => addEditCertification(cert));
+                }
+
+                // Populate skills as chips
+                const skills = profile.skills || {};
+                if (skills.technicalSkills && Array.isArray(skills.technicalSkills)) {
+                    loadSkillsChips('editTechnicalSkillsChips', skills.technicalSkills, skillsData.editTechnical);
+                }
+                if (skills.softSkills && Array.isArray(skills.softSkills)) {
+                    loadSkillsChips('editSoftSkillsChips', skills.softSkills, skillsData.editSoft);
+                }
+
+                // Populate languages
+                if (profile.languages && Array.isArray(profile.languages)) {
+                    document.getElementById('editLanguages').value = profile.languages.join(', ');
+                }
+
+                // Populate hobbies
+                if (profile.hobbies && Array.isArray(profile.hobbies)) {
+                    document.getElementById('editHobbies').value = profile.hobbies.join(', ');
+                }
+
+                // Store full profile for submission
+                form.dataset.fullProfile = JSON.stringify(profile);
+                statusEl.textContent = '';
+            } catch (e) {
+                console.error(e);
+                statusEl.textContent = '✗ Error: ' + e.message;
+                statusEl.style.color = '#ef4444';
+            }
+        }
+
+        function closeEditUserModal() {
+            document.getElementById('editUserModal').style.display = 'none';
+            currentEditUserId = null;
+        }
+
+        // Handle edit form submission - moved to initializeFormSubmitListeners()
+        // (This function is now initialized in DOMContentLoaded)
+
+        async function handleEditFormSubmit(e) {
+            e.preventDefault();
+
+            if (!currentEditUserId) return;
+
+            const formData = new FormData(e.target);
+            const fullProfileStr = e.target.dataset.fullProfile;
+
+            if (!fullProfileStr) {
+                alert('Profile data not loaded');
+                return;
+            }
+
+            // Collect work experience from form
+            const workExperience = [];
+            document.querySelectorAll('#editWorkExperienceList .experience-item').forEach(item => {
+                const id = item.dataset.id;
+                workExperience.push({
+                    role: formData.get(`workExperience[${id}][role]`) || '',
+                    organization: formData.get(`workExperience[${id}][organization]`) || '',
+                    startDate: formData.get(`workExperience[${id}][startDate]`) || '',
+                    endDate: formData.get(`workExperience[${id}][endDate]`) || '',
+                    currentlyWorking: formData.get(`workExperience[${id}][currentlyWorking]`) === 'on',
+                    location: formData.get(`workExperience[${id}][location]`) || '',
+                    workDescription: formData.get(`workExperience[${id}][workDescription]`) || ''
+                });
+            });
+
+            // Collect education from form
+            const education = [];
+            document.querySelectorAll('#editEducationList .education-item').forEach(item => {
+                const id = item.dataset.id;
+                education.push({
+                    degree: formData.get(`education[${id}][degree]`) || '',
+                    institution: formData.get(`education[${id}][institution]`) || '',
+                    startDate: formData.get(`education[${id}][startDate]`) || '',
+                    endDate: formData.get(`education[${id}][endDate]`) || '',
+                    location: formData.get(`education[${id}][location]`) || ''
+                });
+            });
+
+            // Collect projects from form
+            const projects = [];
+            document.querySelectorAll('#editProjectsList .experience-item').forEach(item => {
+                const id = item.dataset.id;
+                projects.push({
+                    name: formData.get(`projects[${id}][name]`) || '',
+                    startDate: formData.get(`projects[${id}][startDate]`) || '',
+                    endDate: formData.get(`projects[${id}][endDate]`) || '',
+                    description: formData.get(`projects[${id}][description]`) || ''
+                });
+            });
+
+            // Collect certifications from form
+            const certifications = [];
+            document.querySelectorAll('#editCertificationsList .education-item').forEach(item => {
+                const id = item.dataset.id;
+                certifications.push({
+                    name: formData.get(`certifications[${id}][name]`) || '',
+                    issuer: formData.get(`certifications[${id}][issuer]`) || '',
+                    date: formData.get(`certifications[${id}][date]`) || ''
+                });
+            });
+
+            // Collect skills from chips (edit form)
+            const technicalSkillsList = getSkillsFromChips('editTechnicalSkillsChips');
+            const softSkillsList = getSkillsFromChips('editSoftSkillsChips');
+            const skills = {
+                technicalSkills: technicalSkillsList.map(s => ({ name: s })),
+                softSkills: softSkillsList.map(s => ({ name: s })),
+                coreCompetencies: []
+            };
+
+            // Collect languages from form
+            const languagesStr = formData.get('languages') || '';
+            const languages = languagesStr.split(',').map(l => l.trim()).filter(l => l);
+
+            // Collect hobbies from form
+            const hobbiesStr = formData.get('hobbies') || '';
+            const hobbies = hobbiesStr.split(',').map(h => h.trim()).filter(h => h);
+
+            // Parse existing profile and update all fields
+            const updatedProfile = JSON.parse(fullProfileStr);
+            updatedProfile.basics = {
+                ...updatedProfile.basics,
+                fullName: formData.get('fullName'),
+                role: formData.get('role'),
+                email: formData.get('email') || '',
+                phoneNumber: formData.get('phoneNumber') || '',
+                location: formData.get('location') || '',
+                linkedInUrl: formData.get('linkedInUrl') || '',
+                professionalSummary: formData.get('professionalSummary') || ''
+            };
+            updatedProfile.workExperience = workExperience;
+            updatedProfile.education = education;
+            updatedProfile.projects = projects;
+            updatedProfile.certifications = certifications;
+            updatedProfile.skills = skills;
+            updatedProfile.languages = languages;
+            updatedProfile.hobbies = hobbies;
+
+            try {
+                const res = await fetch(`/api/user/${currentEditUserId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedProfile)
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    // Handle Image Upload
+                    const imageInput = document.getElementById('editProfileImage');
+                    if (imageInput && imageInput.files.length > 0) {
+                        const imageFormData = new FormData();
+                        imageFormData.append('image', imageInput.files[0]);
+                        try {
+                            await fetch(`/api/user/${currentEditUserId}/image`, {
+                                method: 'POST',
+                                body: imageFormData
+                            });
+                        } catch (imgErr) {
+                            console.error('Image upload failed', imgErr);
+                        }
+                    }
+
+                    closeEditUserModal();
+                    alert('Profile updated successfully!');
+                    loadData(); // Refresh user list
+                } else {
+                    alert('Error: ' + (data.error || 'Unknown error'));
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Failed to update profile');
+            }
+        }
+
+        // Close edit modal on overlay click - moved to initializeModalListeners()
+
+        function initializeModalListeners() {
+            const editUserModal = document.getElementById('editUserModal');
+            const createUserModal = document.getElementById('createUserModal');
+
+            if (editUserModal) {
+                editUserModal.addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        closeEditUserModal();
+                    }
+                });
+            }
+
+            if (createUserModal) {
+                createUserModal.addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        closeCreateUserModal();
+                    }
+                });
+            }
+        }
+
+        // Handle edit resume file selection - moved to initializeResumeUploadListeners()
+
+        // Handle edit resume upload and parsing
+        async function handleEditResumeUpload() {
+            const fileInput = document.getElementById('editResumeUpload');
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const uploadBtn = document.getElementById('editUploadBtn');
+            const statusEl = document.getElementById('editStatus');
+
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Parsing...';
+            statusEl.textContent = 'Extracting data from resume...';
+            statusEl.style.color = '#6366f1';
+
+            try {
+                const formData = new FormData();
+                formData.append('resume', file);
+
+                const res = await fetch('/api/parse-resume', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.profile) {
+                    // Auto-fill form fields
+                    const profile = data.profile;
+                    const basics = profile.basics || {};
+
+                    document.getElementById('editFullName').value = basics.fullName || '';
+                    document.getElementById('editRole').value = basics.role || '';
+                    document.getElementById('editEmail').value = basics.email || '';
+                    document.getElementById('editPhoneNumber').value = basics.phoneNumber || '';
+                    document.getElementById('editLocation').value = basics.location || '';
+                    document.getElementById('editLinkedInUrl').value = basics.linkedInUrl || '';
+                    document.getElementById('editProfessionalSummary').value = basics.professionalSummary || '';
+
+                    // Clear and populate work experience
+                    document.getElementById('editWorkExperienceList').innerHTML = '';
+                    editWorkExperienceCounter = 0;
+                    if (profile.workExperience && Array.isArray(profile.workExperience)) {
+                        profile.workExperience.forEach(exp => addEditWorkExperience(exp));
+                    }
+
+                    // Clear and populate education
+                    document.getElementById('editEducationList').innerHTML = '';
+                    editEducationCounter = 0;
+                    if (profile.education && Array.isArray(profile.education)) {
+                        profile.education.forEach(edu => addEditEducation(edu));
+                    }
+
+                    // Clear and populate projects
+                    document.getElementById('editProjectsList').innerHTML = '';
+                    editProjectsCounter = 0;
+                    if (profile.projects && Array.isArray(profile.projects)) {
+                        profile.projects.forEach(proj => addEditProject(proj));
+                    }
+
+                    // Clear and populate certifications
+                    document.getElementById('editCertificationsList').innerHTML = '';
+                    editCertificationsCounter = 0;
+                    if (profile.certifications && Array.isArray(profile.certifications)) {
+                        profile.certifications.forEach(cert => addEditCertification(cert));
+                    }
+
+                    // Populate skills as chips
+                    const skills = profile.skills || {};
+                    if (skills.technicalSkills && Array.isArray(skills.technicalSkills)) {
+                        loadSkillsChips('editTechnicalSkillsChips', skills.technicalSkills, skillsData.editTechnical);
+                    }
+                    if (skills.softSkills && Array.isArray(skills.softSkills)) {
+                        loadSkillsChips('editSoftSkillsChips', skills.softSkills, skillsData.editSoft);
+                    }
+
+                    // Populate languages
+                    if (profile.languages && Array.isArray(profile.languages)) {
+                        document.getElementById('editLanguages').value = profile.languages.join(', ');
+                    }
+
+                    // Populate hobbies
+                    if (profile.hobbies && Array.isArray(profile.hobbies)) {
+                        document.getElementById('editHobbies').value = profile.hobbies.join(', ');
+                    }
+
+                    // Update stored profile with parsed data
+                    const form = document.getElementById('editUserForm');
+                    const existingProfile = form.dataset.fullProfile ? JSON.parse(form.dataset.fullProfile) : {};
+                    const mergedProfile = {
+                        ...existingProfile,
+                        ...profile,
+                        basics: { ...existingProfile.basics, ...basics }
+                    };
+                    form.dataset.fullProfile = JSON.stringify(mergedProfile);
+
+                    statusEl.textContent = '✓ Resume parsed successfully!';
+                    statusEl.style.color = '#22c55e';
+                } else {
+                    statusEl.textContent = '✗ Failed to parse resume: ' + (data.error || 'Unknown error');
+                    statusEl.style.color = '#ef4444';
+                }
+            } catch (e) {
+                console.error(e);
+                statusEl.textContent = '✗ Error parsing resume';
+                statusEl.style.color = '#ef4444';
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = 'Parse Resume';
+            }
+        }
+
+        // Work Experience Management
+        let workExperienceCounter = 0;
+        let editWorkExperienceCounter = 0;
+
+        function addWorkExperience(data = null) {
+            const id = workExperienceCounter++;
+            const container = document.getElementById('workExperienceList');
+
+            const item = document.createElement('div');
+            item.className = 'experience-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Work Experience #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeWorkExperience(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Role/Title</label>
+                        <input type="text" name="workExperience[${id}][role]" value="${data?.role || ''}" placeholder="e.g. Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>Company/Organization</label>
+                        <input type="text" name="workExperience[${id}][organization]" value="${data?.organization || ''}" placeholder="e.g. Tech Corp">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" name="workExperience[${id}][startDate]" value="${data?.startDate || ''}" placeholder="e.g. Jan 2020">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="text" name="workExperience[${id}][endDate]" value="${data?.endDate || ''}" placeholder="e.g. Dec 2022" ${data?.currentlyWorking ? 'disabled' : ''}>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="currentlyWorking${id}" name="workExperience[${id}][currentlyWorking]" ${data?.currentlyWorking ? 'checked' : ''} onchange="toggleEndDate(${id}, this.checked)">
+                            <label for="currentlyWorking${id}">I currently work here</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="workExperience[${id}][location]" value="${data?.location || ''}" placeholder="e.g. New York, NY">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="workExperience[${id}][workDescription]" rows="3" placeholder="Describe your responsibilities and achievements...">${data?.workDescription || (data?.workDone ? data.workDone.join('\n') : '')}</textarea>
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeWorkExperience(id) {
+            const item = document.querySelector(`.experience-item[data-id="${id}"]`);
+            if (item) item.remove();
+        }
+
+        function toggleEndDate(id, isCurrently) {
+            const endDateInput = document.querySelector(`input[name="workExperience[${id}][endDate]"]`);
+            if (endDateInput) {
+                endDateInput.disabled = isCurrently;
+                if (isCurrently) endDateInput.value = '';
+            }
+        }
+
+        function addEditWorkExperience(data = null) {
+            const id = editWorkExperienceCounter++;
+            const container = document.getElementById('editWorkExperienceList');
+
+            const item = document.createElement('div');
+            item.className = 'experience-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Work Experience #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeEditWorkExperience(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Role/Title</label>
+                        <input type="text" name="workExperience[${id}][role]" value="${data?.role || ''}" placeholder="e.g. Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>Company/Organization</label>
+                        <input type="text" name="workExperience[${id}][organization]" value="${data?.organization || ''}" placeholder="e.g. Tech Corp">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" name="workExperience[${id}][startDate]" value="${data?.startDate || ''}" placeholder="e.g. Jan 2020">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="text" name="workExperience[${id}][endDate]" value="${data?.endDate || ''}" placeholder="e.g. Dec 2022" ${data?.currentlyWorking ? 'disabled' : ''}>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="editCurrentlyWorking${id}" name="workExperience[${id}][currentlyWorking]" ${data?.currentlyWorking ? 'checked' : ''} onchange="toggleEditEndDate(${id}, this.checked)">
+                            <label for="editCurrentlyWorking${id}">I currently work here</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="workExperience[${id}][location]" value="${data?.location || ''}" placeholder="e.g. New York, NY">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="workExperience[${id}][workDescription]" rows="3" placeholder="Describe your responsibilities and achievements...">${data?.workDescription || (data?.workDone ? data.workDone.join('\n') : '')}</textarea>
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeEditWorkExperience(id) {
+            const item = document.querySelector(`#editWorkExperienceList .experience-item[data-id="${id}"]`);
+            if (item) item.remove();
+        }
+
+        function toggleEditEndDate(id, isCurrently) {
+            const endDateInput = document.querySelector(`input[name="workExperience[${id}][endDate]"]`);
+            if (endDateInput) {
+                endDateInput.disabled = isCurrently;
+                if (isCurrently) endDateInput.value = '';
+            }
+        }
+
+        // Projects Management
+        let projectsCounter = 0;
+        let editProjectsCounter = 0;
+
+        function addProject(data = null) {
+            const id = projectsCounter++;
+            const container = document.getElementById('projectsList');
+
+            const item = document.createElement('div');
+            item.className = 'experience-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Project #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeProject(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" name="projects[${id}][name]" value="${data?.name || ''}" placeholder="e.g. AI Chatbot">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" name="projects[${id}][startDate]" value="${data?.startDate || ''}" placeholder="e.g. Jan 2023">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="text" name="projects[${id}][endDate]" value="${data?.endDate || ''}" placeholder="e.g. Mar 2023">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="projects[${id}][description]" rows="3" placeholder="Describe the project...">${data?.description || ''}</textarea>
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeProject(id) {
+            const item = document.querySelector(`.experience-item[data-id="${id}"]`);
+            if (item && item.parentElement.id === 'projectsList') item.remove();
+        }
+
+        function addEditProject(data = null) {
+            const id = editProjectsCounter++;
+            const container = document.getElementById('editProjectsList');
+
+            const item = document.createElement('div');
+            item.className = 'experience-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Project #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeEditProject(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" name="projects[${id}][name]" value="${data?.name || ''}" placeholder="e.g. AI Chatbot">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" name="projects[${id}][startDate]" value="${data?.startDate || ''}" placeholder="e.g. Jan 2023">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="text" name="projects[${id}][endDate]" value="${data?.endDate || ''}" placeholder="e.g. Mar 2023">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="projects[${id}][description]" rows="3" placeholder="Describe the project...">${data?.description || ''}</textarea>
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeEditProject(id) {
+            const item = document.querySelector(`#editProjectsList .experience-item[data-id="${id}"]`);
+            if (item) item.remove();
+        }
+
+        // Certifications Management
+        let certificationsCounter = 0;
+        let editCertificationsCounter = 0;
+
+        function addCertification(data = null) {
+            const id = certificationsCounter++;
+            const container = document.getElementById('certificationsList');
+
+            const item = document.createElement('div');
+            item.className = 'education-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Certification #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeCertification(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Certification Name</label>
+                    <input type="text" name="certifications[${id}][name]" value="${data?.name || ''}" placeholder="e.g. AWS Certified Solutions Architect">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Issuing Organization</label>
+                        <input type="text" name="certifications[${id}][issuer]" value="${data?.issuer || ''}" placeholder="e.g. Amazon Web Services">
+                    </div>
+                    <div class="form-group">
+                        <label>Year/Date</label>
+                        <input type="text" name="certifications[${id}][date]" value="${data?.date || ''}" placeholder="e.g. 2023">
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeCertification(id) {
+            const item = document.querySelector(`.education-item[data-id="${id}"]`);
+            if (item && item.parentElement.id === 'certificationsList') item.remove();
+        }
+
+        function addEditCertification(data = null) {
+            const id = editCertificationsCounter++;
+            const container = document.getElementById('editCertificationsList');
+
+            const item = document.createElement('div');
+            item.className = 'education-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Certification #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeEditCertification(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Certification Name</label>
+                    <input type="text" name="certifications[${id}][name]" value="${data?.name || ''}" placeholder="e.g. AWS Certified Solutions Architect">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Issuing Organization</label>
+                        <input type="text" name="certifications[${id}][issuer]" value="${data?.issuer || ''}" placeholder="e.g. Amazon Web Services">
+                    </div>
+                    <div class="form-group">
+                        <label>Year/Date</label>
+                        <input type="text" name="certifications[${id}][date]" value="${data?.date || ''}" placeholder="e.g. 2023">
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeEditCertification(id) {
+            const item = document.querySelector(`#editCertificationsList .education-item[data-id="${id}"]`);
+            if (item) item.remove();
+        }
+
+        // Skills Chip Management
+        const skillsData = {
+            technical: new Set(),
+            soft: new Set(),
+            editTechnical: new Set(),
+            editSoft: new Set()
+        };
+
+        function addSkillChip(chipContainerId, skill, dataSet) {
+            if (!skill || skill.trim() === '') return;
+            skill = skill.trim();
+
+            // Avoid duplicates
+            if (dataSet.has(skill)) return;
+            dataSet.add(skill);
+
+            const container = document.getElementById(chipContainerId);
+            const chip = document.createElement('div');
+            chip.className = 'skill-chip';
+            chip.dataset.skill = skill;
+            chip.innerHTML = `
+                <span>${skill}</span>
+                <button type="button" class="skill-chip-remove" onclick="removeSkillChip(this, '${chipContainerId}', '${skill}')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            `;
+            container.appendChild(chip);
+        }
+
+        function removeSkillChip(button, chipContainerId, skill) {
+            const chip = button.closest('.skill-chip');
+            if (chip) chip.remove();
+
+            // Remove from data set
+            if (chipContainerId === 'technicalSkillsChips') {
+                skillsData.technical.delete(skill);
+            } else if (chipContainerId === 'softSkillsChips') {
+                skillsData.soft.delete(skill);
+            } else if (chipContainerId === 'editTechnicalSkillsChips') {
+                skillsData.editTechnical.delete(skill);
+            } else if (chipContainerId === 'editSoftSkillsChips') {
+                skillsData.editSoft.delete(skill);
+            }
+        }
+
+        function initializeSkillsInput(inputId, chipContainerId, dataSet) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    const skill = input.value.trim().replace(/,$/g, '');
+                    if (skill) {
+                        addSkillChip(chipContainerId, skill, dataSet);
+                        input.value = '';
+                    }
+                }
+            });
+
+            input.addEventListener('blur', function () {
+                const skill = input.value.trim();
+                if (skill) {
+                    addSkillChip(chipContainerId, skill, dataSet);
+                    input.value = '';
+                }
+            });
+        }
+
+        function clearSkillsChips(chipContainerId, dataSet) {
+            const container = document.getElementById(chipContainerId);
+            if (container) {
+                container.innerHTML = '';
+                dataSet.clear();
+            }
+        }
+
+        function loadSkillsChips(chipContainerId, skills, dataSet) {
+            clearSkillsChips(chipContainerId, dataSet);
+            if (Array.isArray(skills)) {
+                skills.forEach(skill => {
+                    const skillName = typeof skill === 'object' ? (skill.name || skill.skillName) : skill;
+                    if (skillName) {
+                        addSkillChip(chipContainerId, skillName, dataSet);
+                    }
+                });
+            }
+        }
+
+        function getSkillsFromChips(chipContainerId) {
+            const container = document.getElementById(chipContainerId);
+            if (!container) return [];
+            const chips = container.querySelectorAll('.skill-chip');
+            return Array.from(chips).map(chip => chip.dataset.skill);
+        }
+
+        // Education Management
+        let educationCounter = 0;
+        let editEducationCounter = 0;
+
+        function addEducation(data = null) {
+            const id = educationCounter++;
+            const container = document.getElementById('educationList');
+
+            const item = document.createElement('div');
+            item.className = 'education-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Education #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeEducation(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Degree/Program</label>
+                    <input type="text" name="education[${id}][degree]" value="${data?.degree || ''}" placeholder="e.g. B.Tech - Computer Science">
+                </div>
+                <div class="form-group">
+                    <label>Institution/University</label>
+                    <input type="text" name="education[${id}][institution]" value="${data?.institution || ''}" placeholder="e.g. MIT">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" name="education[${id}][startDate]" value="${data?.startDate || ''}" placeholder="e.g. 2018">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="text" name="education[${id}][endDate]" value="${data?.endDate || ''}" placeholder="e.g. 2022">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="education[${id}][location]" value="${data?.location || ''}" placeholder="e.g. Cambridge, MA">
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeEducation(id) {
+            const item = document.querySelector(`.education-item[data-id="${id}"]`);
+            if (item) item.remove();
+        }
+
+        function addEditEducation(data = null) {
+            const id = editEducationCounter++;
+            const container = document.getElementById('editEducationList');
+
+            const item = document.createElement('div');
+            item.className = 'education-item';
+            item.dataset.id = id;
+
+            item.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <h4 class="item-title">Education #${id + 1}</h4>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeEditEducation(${id})">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Degree/Program</label>
+                    <input type="text" name="education[${id}][degree]" value="${data?.degree || ''}" placeholder="e.g. B.Tech - Computer Science">
+                </div>
+                <div class="form-group">
+                    <label>Institution/University</label>
+                    <input type="text" name="education[${id}][institution]" value="${data?.institution || ''}" placeholder="e.g. MIT">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" name="education[${id}][startDate]" value="${data?.startDate || ''}" placeholder="e.g. 2018">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="text" name="education[${id}][endDate]" value="${data?.endDate || ''}" placeholder="e.g. 2022">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="education[${id}][location]" value="${data?.location || ''}" placeholder="e.g. Cambridge, MA">
+                </div>
+            `;
+
+            container.appendChild(item);
+        }
+
+        function removeEditEducation(id) {
+            const item = document.querySelector(`#editEducationList .education-item[data-id="${id}"]`);
+            if (item) item.remove();
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize element references
+            userListEl = document.getElementById('sidebar-user-list');
+            jobsGridEl = document.getElementById('jobs-grid-container');
+            currentUserNameEl = document.getElementById('current-user-name');
+
+            // Initialize all event listeners
+            initializeResumeUploadListeners();
+            initializeImageUploadListeners();
+            initializeFormSubmitListeners();
+            initializeModalListeners();
+            initializeTabSwitcher();
+
+            // Initialize skills input handlers
+            initializeSkillsInput('technicalSkillsInput', 'technicalSkillsChips', skillsData.technical);
+            initializeSkillsInput('softSkillsInput', 'softSkillsChips', skillsData.soft);
+            initializeSkillsInput('editTechnicalSkillsInput', 'editTechnicalSkillsChips', skillsData.editTechnical);
+            initializeSkillsInput('editSoftSkillsInput', 'editSoftSkillsChips', skillsData.editSoft);
+
+            // Log that initialization is complete
+            console.log('Dashboard initialized');
+        });
+
+        // Tab Switcher functionality
+        function initializeTabSwitcher() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const workspaceEl = document.querySelector('.workspace');
+            const galleryViewEl = document.getElementById('galleryView');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Get the tab name
+                    const tab = this.getAttribute('data-tab');
+
+                    console.log('Switched to tab:', tab);
+
+                    // Show/hide views based on tab
+                    if (tab === 'users') {
+                        // Show users workspace (sidebar + main content)
+                        workspaceEl.style.display = 'flex';
+                        galleryViewEl.style.display = 'none';
+                    } else if (tab === 'gallery') {
+                        // Show gallery view
+                        workspaceEl.style.display = 'none';
+                        galleryViewEl.style.display = 'block';
+                        loadGalleryView();
+                    }
+                });
+            });
+        }
+
+        // Load Gallery View with all generated resumes
+        function loadGalleryView() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            const galleryEmpty = document.getElementById('galleryEmpty');
+
+            // Get all generated resumes from all users
+            const allResumes = [];
+
+            // Iterate through all users and their generated resumes
+            // This would need to be populated from your actual data
+            // For now, we'll check if there are any resumes
+
+            if (allResumes.length === 0) {
+                // Show empty state
+                galleryGrid.style.display = 'none';
+                galleryEmpty.classList.add('show');
+            } else {
+                // Show gallery grid
+                galleryGrid.style.display = 'grid';
+                galleryEmpty.classList.remove('show');
+
+                // Populate gallery with resume cards
+                galleryGrid.innerHTML = allResumes.map(resume => `
+                    <div class="gallery-card" onclick="downloadResume('${resume.path}')">
+                        <div class="gallery-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <div class="gallery-card-download">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="gallery-card-title">${resume.filename}</div>
+                        <div class="gallery-card-user">${resume.user}</div>
+                        <div class="gallery-card-role">${resume.role}</div>
+                        <div class="gallery-card-summary">${resume.summary}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function downloadResume(path) {
+            window.open(path, '_blank');
+        }
+
+    </script>
+    <style>
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Form Section Styles */
+        .form-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Skills Chips Styling */
+        .skills-input-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 8px;
+            background: white;
+            min-height: 42px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .skills-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .skill-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .skill-chip:hover {
+            background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+        }
+
+        .skill-chip-remove {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .skill-chip-remove:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-chip-remove svg {
+            width: 12px;
+            height: 12px;
+            stroke-width: 2.5;
+        }
+
+        .skills-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+            font-size: 14px;
+            padding: 4px;
+        }
+
+        .skills-input:focus {
+            outline: none;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-sm:hover {
+            background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-sm .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .experience-item,
+        .education-item {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0 0 4px 0;
+        }
+
+        .item-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .btn-remove {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-remove:hover {
+            background: #dc2626;
+        }
+
+        .btn-remove .icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        .date-range {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .date-range input {
+            flex: 1;
+        }
+
+        .date-range span {
+            color: #6b7280;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            color: #6b7280;
+        }
+
+        .upload-section {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Dark Theme - Premium Glass UI */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-body: #020617;
+                /* Deep Slate-950 */
+                --bg-sidebar: rgba(15, 23, 42, 0.85);
+                /* Slate-900 transparent */
+                --bg-card: rgba(30, 41, 59, 0.7);
+                /* Slate-800 transparent */
+                --text-main: #ffffff;
+                /* Pure White */
+                --text-secondary: #cbd5e1;
+                /* Slate-300 */
+                --border-color: rgba(255, 255, 255, 0.15);
+                /* Subtle white border */
+
+                --bg-hover: rgba(255, 255, 255, 0.05);
+                --bg-active: rgba(99, 102, 241, 0.2);
+            }
+
+            body {
+                background-image: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
+            }
+
+            /* Glass Effect Components */
+            .sidebar,
+            .modal-content,
+            .job-card,
+            .section-card,
+            .gallery-card,
+            .tab-switcher,
+            .top-bar {
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid var(--border-color);
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            }
+
+            /* Specific component backgrounds */
+            .sidebar {
+                background: var(--bg-sidebar);
+            }
+
+            /* Solid background for modals to prevent transparency issues */
+            .modal-content,
+            .modal-container {
+                background: #1e293b !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            }
+
+            .job-card {
+                background: var(--bg-card);
+            }
+
+            .section-card {
+                background: var(--bg-card);
+            }
+
+            .gallery-card {
+                background: var(--bg-card);
+            }
+
+            .top-bar {
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            /* Inputs & Forms */
+            input,
+            textarea,
+            select,
+            .skills-input-container {
+                background: rgba(15, 23, 42, 0.6) !important;
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+                color: #ffffff !important;
+            }
+
+            input:focus,
+            textarea:focus,
+            select:focus {
+                background: rgba(15, 23, 42, 0.8) !important;
+                border-color: #6366f1 !important;
+                box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+            }
+
+            input::placeholder,
+            textarea::placeholder {
+                color: #94a3b8 !important;
+            }
+
+            /* Typography Visibility Fixes */
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6,
+            .modal-header h2,
+            .section-header h3,
+            .item-title,
+            .user-name {
+                color: #ffffff !important;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            }
+
+            label,
+            .item-subtitle,
+            .user-status,
+            .job-card .company-name,
+            small,
+            .form-text,
+            .date-range span,
+            .checkbox-group label {
+                color: #cbd5e1 !important;
+            }
+
+            /* Tab Switcher */
+            .tab-switcher {
+                background: rgba(30, 41, 59, 0.5);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .tab-button {
+                color: #94a3b8;
+            }
+
+            .tab-button.active {
+                background: rgba(99, 102, 241, 0.2);
+                color: #ffffff;
+                border: 1px solid rgba(99, 102, 241, 0.4);
+            }
+
+            /* Lists & Items */
+            .user-item:hover {
+                background: var(--bg-hover) !important;
+            }
+
+            .user-item.active {
+                background: var(--bg-active) !important;
+                border-left: 3px solid #6366f1;
+                border-color: var(--primary);
+            }
+
+            /* Experience & Education Cards in Forms */
+            .experience-item,
+            .education-item {
+                background: rgba(15, 23, 42, 0.6) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            }
+
+            /* Buttons */
+            .btn {
+                background: transparent;
+                border: 1px solid var(--border-color);
+                color: var(--text-main);
+            }
+
+            .btn:hover {
+                background: var(--bg-hover);
+            }
+
+            .btn-secondary,
+            .btn-icon-small {
+                background: rgba(255, 255, 255, 0.1);
+                color: #ffffff;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .btn-secondary:hover,
+            .btn-icon-small:hover {
+                background: rgba(255, 255, 255, 0.2);
+                border-color: var(--primary);
+            }
+        }
+    </style>
+    <!-- Create User Modal -->
+    <div id="createUserModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Create New User Profile</h2>
+                <button class="modal-close" onclick="closeCreateUserModal()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="createUserForm" class="modal-body">
+                <!-- Resume Upload Section -->
+                <div class="upload-section">
+                    <label class="upload-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Upload Resume PDF to Auto-Fill</span>
+                        <input type="file" id="resumeUpload" accept=".pdf" style="display: none;">
+                    </label>
+                    <button type="button" class="btn btn-upload" onclick="handleResumeUpload()" id="uploadBtn" disabled>
+                        Parse Resume
+                    </button>
+                    <div id="uploadStatus" class="upload-status"></div>
+                </div>
+                <div class="form-divider"></div>
+
+                <div class="form-group">
+                    <label>Profile Image</label>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div id="createImagePreview" class="user-avatar"
+                            style="width: 60px; height: 60px; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">
+                            ?</div>
+                        <input type="file" id="createProfileImage" accept="image/*"
+                            style="flex: 1; background: transparent; border: none;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role/Title <span class="required">*</span></label>
+                        <input type="text" id="role" name="role" required placeholder="e.g. Software Engineer">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+1 234 567 8900">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="e.g. New York, NY">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedInUrl">LinkedIn URL</label>
+                        <input type="url" id="linkedInUrl" name="linkedInUrl" placeholder="linkedin.com/in/username">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="professionalSummary">Professional Summary</label>
+                    <textarea id="professionalSummary" name="professionalSummary" rows="4"
+                        placeholder="Brief overview of your professional background and expertise..."></textarea>
+                </div>
+
+                <!-- Work Experience Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Work Experience</h3>
+                        <button type="button" class="btn btn-sm" onclick="addWorkExperience()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Experience
+                        </button>
+                    </div>
+                    <div id="workExperienceList"></div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Education</h3>
+                        <button type="button" class="btn btn-sm" onclick="addEducation()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Education
+                        </button>
+                    </div>
+                    <div id="educationList"></div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Projects</h3>
+                        <button type="button" class="btn btn-sm" onclick="addProject()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Project
+                        </button>
+                    </div>
+                    <div id="projectsList"></div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Skills</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Technical Skills</label>
+                        <div class="skills-input-container">
+                            <div class="skills-chips" id="technicalSkillsChips"></div>
+                            <input type="text" id="technicalSkillsInput" class="skills-input"
+                                placeholder="Type a skill and press Enter">
+                        </div>
+                        <small style="color: #6b7280; font-size: 12px;">Press Enter or comma to add a skill</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Soft Skills</label>
+                        <div class="skills-input-container">
+                            <div class="skills-chips" id="softSkillsChips"></div>
+                            <input type="text" id="softSkillsInput" class="skills-input"
+                                placeholder="Type a skill and press Enter">
+                        </div>
+                        <small style="color: #6b7280; font-size: 12px;">Press Enter or comma to add a skill</small>
+                    </div>
+                </div>
+
+                <!-- Certifications Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Certifications</h3>
+                        <button type="button" class="btn btn-sm" onclick="addCertification()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Certification
+                        </button>
+                    </div>
+                    <div id="certificationsList"></div>
+                </div>
+
+                <!-- Languages Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Languages</h3>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="languages" name="languages"
+                            placeholder="e.g. English (Native), Spanish (Fluent) - comma-separated">
+                    </div>
+                </div>
+
+                <!-- Hobbies Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Hobbies & Interests</h3>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="hobbies" name="hobbies"
+                            placeholder="e.g. Photography, Hiking, Reading - comma-separated">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeCreateUserModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Edit User Profile</h2>
+                <button class="modal-close" onclick="closeEditUserModal()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="editUserForm" class="modal-body">
+                <!-- Resume Upload Section -->
+                <div class="upload-section">
+                    <label class="upload-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Upload Resume PDF to Auto-Fill</span>
+                        <input type="file" id="editResumeUpload" accept=".pdf" style="display: none;">
+                    </label>
+                    <button type="button" class="btn btn-upload" onclick="handleEditResumeUpload()" id="editUploadBtn"
+                        disabled>
+                        Parse Resume
+                    </button>
+                </div>
+                <div id="editStatus" class="upload-status" style="margin-bottom: 16px; min-height: 20px;"></div>
+                <div class="form-divider"></div>
+
+                <div class="form-group">
+                    <label>Profile Image</label>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div id="editImagePreview" class="user-avatar"
+                            style="width: 60px; height: 60px; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">
+                            ?</div>
+                        <input type="file" id="editProfileImage" accept="image/*"
+                            style="flex: 1; background: transparent; border: none;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editFullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="editFullName" name="fullName" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="editRole">Role/Title <span class="required">*</span></label>
+                        <input type="text" id="editRole" name="role" required placeholder="e.g. Software Engineer">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="email" placeholder="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhoneNumber">Phone Number</label>
+                        <input type="tel" id="editPhoneNumber" name="phoneNumber" placeholder="+1 234 567 8900">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editLocation">Location</label>
+                        <input type="text" id="editLocation" name="location" placeholder="e.g. New York, NY">
+                    </div>
+                    <div class="form-group">
+                        <label for="editLinkedInUrl">LinkedIn URL</label>
+                        <input type="url" id="editLinkedInUrl" name="linkedInUrl"
+                            placeholder="linkedin.com/in/username">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editProfessionalSummary">Professional Summary</label>
+                    <textarea id="editProfessionalSummary" name="professionalSummary" rows="4"
+                        placeholder="Brief overview of your professional background and expertise..."></textarea>
+                </div>
+
+                <!-- Work Experience Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Work Experience</h3>
+                        <button type="button" class="btn btn-sm" onclick="addEditWorkExperience()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Experience
+                        </button>
+                    </div>
+                    <div id="editWorkExperienceList"></div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Education</h3>
+                        <button type="button" class="btn btn-sm" onclick="addEditEducation()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Education
+                        </button>
+                    </div>
+                    <div id="editEducationList"></div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Projects</h3>
+                        <button type="button" class="btn btn-sm" onclick="addEditProject()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Project
+                        </button>
+                    </div>
+                    <div id="editProjectsList"></div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Skills</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Technical Skills</label>
+                        <div class="skills-input-container">
+                            <div class="skills-chips" id="editTechnicalSkillsChips"></div>
+                            <input type="text" id="editTechnicalSkillsInput" class="skills-input"
+                                placeholder="Type a skill and press Enter">
+                        </div>
+                        <small style="color: #6b7280; font-size: 12px;">Press Enter or comma to add a skill</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Soft Skills</label>
+                        <div class="skills-input-container">
+                            <div class="skills-chips" id="editSoftSkillsChips"></div>
+                            <input type="text" id="editSoftSkillsInput" class="skills-input"
+                                placeholder="Type a skill and press Enter">
+                        </div>
+                        <small style="color: #6b7280; font-size: 12px;">Press Enter or comma to add a skill</small>
+                    </div>
+                </div>
+
+                <!-- Certifications Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Certifications</h3>
+                        <button type="button" class="btn btn-sm" onclick="addEditCertification()">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Certification
+                        </button>
+                    </div>
+                    <div id="editCertificationsList"></div>
+                </div>
+
+                <!-- Languages Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Languages</h3>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="editLanguages" name="languages"
+                            placeholder="e.g. English (Native), Spanish (Fluent) - comma-separated">
+                    </div>
+                </div>
+
+                <!-- Hobbies Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Hobbies & Interests</h3>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="editHobbies" name="hobbies"
+                            placeholder="e.g. Photography, Hiking, Reading - comma-separated">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeEditUserModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

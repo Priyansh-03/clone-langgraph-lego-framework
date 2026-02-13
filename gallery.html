@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Gallery - Premium Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #0a0e27;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.3) 0px, transparent 50%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .resume-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .resume-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 16px 48px rgba(99, 102, 241, 0.3);
+        }
+
+        .resume-preview {
+            width: 100%;
+            height: 350px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .resume-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            transform: scale(0.32);
+            transform-origin: top left;
+            width: 312.5%;
+            height: 312.5%;
+        }
+
+        .resume-info {
+            padding: 20px;
+        }
+
+        .resume-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .resume-meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-template {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #c4b5fd;
+        }
+
+        .badge-pdf {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .close-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #e2e8f0;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .tabs {
+            display: flex;
+            padding: 0 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.4);
+        }
+
+        .tab {
+            padding: 16px 24px;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: #c4b5fd;
+        }
+
+        .tab.active {
+            color: #6366f1;
+            border-bottom-color: #6366f1;
+        }
+
+        .tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .resume-viewer {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .resume-viewer iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+        }
+
+        .download-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 500px;
+        }
+
+        .btn {
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #c4b5fd;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Resume Gallery</h1>
+            <p style="color: #94a3b8; font-size: 16px;">Browse and manage all tailored resumes</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery">
+            <!-- Cards will be dynamically loaded -->
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Resume Preview</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(0)">👁️ Resume Preview</button>
+                <button class="tab" onclick="switchTab(1)">📝 Update Info</button>
+                <button class="tab" onclick="switchTab(2)">📥 Download</button>
+                <button class="tab" onclick="switchTab(3)">🌐 Open in Browser</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-panel active" id="panel0">
+                    <div class="resume-viewer">
+                        <iframe id="previewFrame" src=""></iframe>
+                    </div>
+                </div>
+                <div class="tab-panel" id="panel1">
+                    <h3 style="color: #f1f5f9; margin-bottom: 16px;">Resume Information</h3>
+                    <div id="resumeInfo" style="color: #94a3b8;"></div>
+                </div>
+                <div class="tab-panel" id="panel2">
+                    <div class="download-section">
+                        <h3 style="color: #f1f5f9; margin-bottom: 8px;">Download Options</h3>
+                        <a href="#" id="downloadHTML" class="btn btn-primary" download>
+                            📄 Download HTML
+                        </a>
+                        <a href="#" id="downloadPDF" class="btn btn-secondary" download>
+                            📑 Download PDF (if available)
+                        </a>
+                        <a href="#" id="downloadDiff" class="btn btn-secondary" download>
+                            🔍 Download Diff Report
+                        </a>
+                    </div>
+                </div>
+                <div class="tab-panel" id="panel3">
+                    <div class="download-section">
+                        <h3 style="color: #f1f5f9; margin-bottom: 16px;">Open in New Tab</h3>
+                        <button onclick="openInBrowser()" class="btn btn-primary">
+                            🚀 Open Resume in Browser
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentResume = null;
+
+        // Embedded dashboard data (avoids CORS issues with file:// URLs)
+        const dashboardData = { "users": [{ "id": "Priyansh_Srivastava_CV", "name": "Priyansh Srivastava Cv", "resume_path": "input_resume/Priyansh_Srivastava_CV.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/Priyansh_Srivastava_CV/job1/resume.html", "diff": "results/Priyansh_Srivastava_CV/job1/diff.md", "json": "results/Priyansh_Srivastava_CV/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/Priyansh_Srivastava_CV/job2/resume.html", "diff": "results/Priyansh_Srivastava_CV/job2/diff.md", "json": "results/Priyansh_Srivastava_CV/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/Priyansh_Srivastava_CV/job3/resume.html", "diff": "results/Priyansh_Srivastava_CV/job3/diff.md", "json": "results/Priyansh_Srivastava_CV/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/Priyansh_Srivastava_CV/job4/resume.html", "diff": "results/Priyansh_Srivastava_CV/job4/diff.md", "json": "results/Priyansh_Srivastava_CV/job4/tailored.json" } }] }, { "id": "RUPESH A. WADHAI", "name": "Rupesh A. Wadhai", "resume_path": "input_resume/RUPESH A. WADHAI.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/RUPESH A. WADHAI/job1/resume.html", "diff": "results/RUPESH A. WADHAI/job1/diff.md", "json": "results/RUPESH A. WADHAI/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/RUPESH A. WADHAI/job2/resume.html", "diff": "results/RUPESH A. WADHAI/job2/diff.md", "json": "results/RUPESH A. WADHAI/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/RUPESH A. WADHAI/job3/resume.html", "diff": "results/RUPESH A. WADHAI/job3/diff.md", "json": "results/RUPESH A. WADHAI/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/RUPESH A. WADHAI/job4/resume.html", "diff": "results/RUPESH A. WADHAI/job4/diff.md", "json": "results/RUPESH A. WADHAI/job4/tailored.json" } }] }, { "id": "PRAVESH KR. MITTAL", "name": "Pravesh Kr. Mittal", "resume_path": "input_resume/PRAVESH KR. MITTAL.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/PRAVESH KR. MITTAL/job1/resume.html", "diff": "results/PRAVESH KR. MITTAL/job1/diff.md", "json": "results/PRAVESH KR. MITTAL/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/PRAVESH KR. MITTAL/job2/resume.html", "diff": "results/PRAVESH KR. MITTAL/job2/diff.md", "json": "results/PRAVESH KR. MITTAL/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/PRAVESH KR. MITTAL/job3/resume.html", "diff": "results/PRAVESH KR. MITTAL/job3/diff.md", "json": "results/PRAVESH KR. MITTAL/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/PRAVESH KR. MITTAL/job4/resume.html", "diff": "results/PRAVESH KR. MITTAL/job4/diff.md", "json": "results/PRAVESH KR. MITTAL/job4/tailored.json" } }] }, { "id": "GARIMA CHAWLA MEHTA", "name": "Garima Chawla Mehta", "resume_path": "input_resume/GARIMA CHAWLA MEHTA.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/GARIMA CHAWLA MEHTA/job1/resume.html", "diff": "results/GARIMA CHAWLA MEHTA/job1/diff.md", "json": "results/GARIMA CHAWLA MEHTA/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/GARIMA CHAWLA MEHTA/job2/resume.html", "diff": "results/GARIMA CHAWLA MEHTA/job2/diff.md", "json": "results/GARIMA CHAWLA MEHTA/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/GARIMA CHAWLA MEHTA/job3/resume.html", "diff": "results/GARIMA CHAWLA MEHTA/job3/diff.md", "json": "results/GARIMA CHAWLA MEHTA/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/GARIMA CHAWLA MEHTA/job4/resume.html", "diff": "results/GARIMA CHAWLA MEHTA/job4/diff.md", "json": "results/GARIMA CHAWLA MEHTA/job4/tailored.json" } }] }, { "id": "saheli", "name": "Saheli", "resume_path": "input_resume/saheli.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/saheli/job1/resume.html", "diff": "results/saheli/job1/diff.md", "json": "results/saheli/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/saheli/job2/resume.html", "diff": "results/saheli/job2/diff.md", "json": "results/saheli/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/saheli/job3/resume.html", "diff": "results/saheli/job3/diff.md", "json": "results/saheli/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/saheli/job4/resume.html", "diff": "results/saheli/job4/diff.md", "json": "results/saheli/job4/tailored.json" } }] }, { "id": "Vincent", "name": "Vincent", "resume_path": "input_resume/Vincent.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/Vincent/job1/resume.html", "diff": "results/Vincent/job1/diff.md", "json": "results/Vincent/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/Vincent/job2/resume.html", "diff": "results/Vincent/job2/diff.md", "json": "results/Vincent/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/Vincent/job3/resume.html", "diff": "results/Vincent/job3/diff.md", "json": "results/Vincent/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/Vincent/job4/resume.html", "diff": "results/Vincent/job4/diff.md", "json": "results/Vincent/job4/tailored.json" } }] }, { "id": "umesh chawla original", "name": "Umesh Chawla Original", "resume_path": "input_resume/umesh chawla original.pdf", "jobs": [{ "id": "job1", "title": "Senior AI Engineer", "template": "classic", "files": { "html": "results/umesh chawla original/job1/resume.html", "diff": "results/umesh chawla original/job1/diff.md", "json": "results/umesh chawla original/job1/tailored.json" } }, { "id": "job2", "title": "AIML Intern", "template": "sidebar", "files": { "html": "results/umesh chawla original/job2/resume.html", "diff": "results/umesh chawla original/job2/diff.md", "json": "results/umesh chawla original/job2/tailored.json" } }, { "id": "job3", "title": "DevOps Engineer", "template": "minimal", "files": { "html": "results/umesh chawla original/job3/resume.html", "diff": "results/umesh chawla original/job3/diff.md", "json": "results/umesh chawla original/job3/tailored.json" } }, { "id": "job4", "title": "Sales Manager", "template": "timeline", "files": { "html": "results/umesh chawla original/job4/resume.html", "diff": "results/umesh chawla original/job4/diff.md", "json": "results/umesh chawla original/job4/tailored.json" } }] }], "stats": { "total_users": 7, "total_jobs": 4, "total_resumes": 28 } };
+
+        // Render gallery immediately
+        renderGallery(dashboardData.users);
+
+        function renderGallery(users) {
+            const gallery = document.getElementById('gallery');
+            let html = '';
+
+            users.forEach(user => {
+                user.jobs.forEach(job => {
+                    html += `
+                        <div class="resume-card" onclick='openModal(${JSON.stringify({
+                        user: user.name,
+                        job: job.title,
+                        template: job.template,
+                        files: job.files
+                    })})'>
+                            <div class="resume-preview">
+                                <iframe src="${job.files.html}" scrolling="no"></iframe>
+                            </div>
+                            <div class="resume-info">
+                                <div class="resume-title">${user.name}</div>
+                                <div class="resume-meta">
+                                    <span class="badge badge-template">${job.template}</span>
+                                    <span class="badge badge-pdf">PDF</span>
+                                </div>
+                                <p style="font-size: 13px; color: #94a3b8;">${job.title}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+
+            gallery.innerHTML = html;
+        }
+
+        function openModal(resume) {
+            currentResume = resume;
+            document.getElementById('modalTitle').textContent = `${resume.user} - ${resume.job}`;
+            document.getElementById('previewFrame').src = resume.files.html;
+            document.getElementById('downloadHTML').href = resume.files.html;
+            document.getElementById('downloadDiff').href = resume.files.diff;
+            document.getElementById('resumeInfo').innerHTML = `
+                <p><strong>User:</strong> ${resume.user}</p>
+                <p><strong>Job:</strong> ${resume.job}</p>
+                <p><strong>Template:</strong> ${resume.template}</p>
+            `;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function switchTab(index) {
+            document.querySelectorAll('.tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+                panel.classList.toggle('active', i === index);
+            });
+        }
+
+        function openInBrowser() {
+            if (currentResume) {
+                window.open(currentResume.files.html, '_blank');
+            }
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+
+</html>

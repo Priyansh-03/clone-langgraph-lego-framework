@@ -1,0 +1,75 @@
+{
+    "identity": {
+        "FULL_NAME": "First Last",
+        "FIRST_NAME": "First",
+        "LAST_NAME": "Last",
+        "TAGLINE": "Professional Title / Tagline",
+        "JOB_TITLE": "Target Job Title",
+        "PHOTO_PATH": "photo.jpg"
+    },
+    "contact": {
+        "EMAIL": "email@example.com",
+        "PHONE": "+1 234 567 8900",
+        "LOCATION": "City, Country",
+        "WEBSITE": "https://website.com",
+        "LINKEDIN_ID": "linkedin-id",
+        "GITHUB_ID": "github-id"
+    },
+    "summary": {
+        "SUMMARY": "Professional summary paragraph...",
+        "ABOUT_ME": "Short about me text..."
+    },
+    "experience": {
+        "EXPERIENCE_ENTRIES": [
+            {
+                "title": "Role Title",
+                "company": "Company Name",
+                "duration": "Start - End",
+                "description": "Responsibility or achievement description."
+            }
+        ],
+        "POSITION_ENTRIES": []
+    },
+    "education": {
+        "EDUCATION_ENTRIES": [
+            {
+                "degree": "Degree Name",
+                "university": "University Name",
+                "duration": "Year",
+                "gpa": "Optional"
+            }
+        ],
+        "DEGREE": "Highest Degree",
+        "UNIVERSITY": "University Name"
+    },
+    "projects_research": {
+        "PROJECT_ENTRIES": [
+            {
+                "name": "Project Name",
+                "description": "Description of the project and technologies used.",
+                "url": "optional-url"
+            }
+        ]
+    },
+    "skills": {
+        "TECHNICAL_SKILLS_TAGS": [
+            "Skill 1",
+            "Skill 2",
+            "Skill 3"
+        ],
+        "SKILLS_LIST": "Skill 1, Skill 2, Skill 3",
+        "LANGUAGES": "English, Spanish"
+    },
+    "certifications": {
+        "CERTIFICATION_ENTRIES": [
+            "Certification One",
+            "Certification Two"
+        ]
+    },
+    "achievements": {
+        "ACHIEVEMENT_ENTRIES": [
+            "Achievement One",
+            "Achievement Two"
+        ]
+    }
+}

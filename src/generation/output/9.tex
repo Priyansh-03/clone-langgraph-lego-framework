@@ -1,0 +1,127 @@
+%-------------------------
+% Template 9: Professional 2-Column (Self-Contained)
+% Compatible with pdflatex
+% No external .cls files required
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.5in, top=0.5in, right=0.5in, bottom=0.5in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{ifthen}
+
+% --- Colors ---
+\definecolor{primary}{HTML}{2E2E2E}
+\definecolor{secondary}{HTML}{555555}
+\definecolor{accent}{HTML}{0056b3}
+
+\color{primary}
+
+% --- Formatting ---
+\pagestyle{empty}
+\raggedright
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries\color{accent}
+}{}{0em}{}[\color{accent}\titrule \vspace{-5pt}]
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newenvironment{tightemize}{
+  \begin{itemize}[leftmargin=0.15in, labelsep=5pt, itemsep=1pt, parsep=0pt, topsep=0pt]
+}{\end{itemize}}
+
+% --- Variables ---
+\newcommand{\FULLNAME}PRIYANSH SRIVASTAVA
+\newcommand{\TAGLINE}
+\newcommand{\EMAIL}priyansh.sriv03@gmail.com
+\newcommand{\PHONE}+91 8423989855
+\newcommand{\LOCATION}India
+\newcommand{\WEBSITE}https://linkedin.com/in/priyanshsrivastava
+
+\begin{document}
+
+% --- HEADER ---
+\begin{center}
+    {\Huge \bfseries \color{accent} \FULLNAME} \\ 
+    \ifthenelse{\equal{\TAGLINE}{}}{}{\vspace{2pt} {\large \color{secondary} \TAGLINE} \\} 
+    \vspace{5pt}
+    \small
+    \ifthenelse{\equal{\EMAIL}{}}{}{\faEnvelope \hspace{1pt} \href{mailto:\EMAIL}{\EMAIL} \quad}
+    \ifthenelse{\equal{\PHONE}{}}{}{\faPhone \hspace{1pt} \PHONE \quad}
+    \ifthenelse{\equal{\LOCATION}{}}{}{\faMapMarker \hspace{1pt} \LOCATION \quad}
+    \ifthenelse{\equal{\WEBSITE}{}}{}{\faGlobe \hspace{1pt} \href{\WEBSITE}{Portfolio}}
+\end{center}
+
+\vspace{5pt}
+
+% --- MAIN CONTENT (2 COLUMNS) ---
+\begin{minipage}[t]{0.33\textwidth} % Left Column (Skills)
+    \section{Skills}
+    \small 
+    
+    \vspace{10pt}
+    
+    \ifthenelse{\equal{}}{}{
+        \section{Languages}
+        \small 
+    }
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.62\textwidth} % Right Column (Summary/Experience/Projects/Education)
+    \section{Personal Summary}
+    \small Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development . Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures \& Algorithms, with a focus on building efficient, innovative solutions.
+    \vspace{5pt}
+
+    \section{Experience}
+    \begin{tightemize}
+        \small \textbackslash{}textbf\{Splendid Infotech\} \& May 2025 -- Nov. 2025 \textbackslash{}\textbackslash{}
+\textbackslash{}textit\{AI Engineer Intern\} \& India \textbackslash{}\textbackslash{}
+\textbackslash{}begin\{itemize\}[leftmargin=0.15in, label=\{\}]
+\textbackslash{}item Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.
+\textbackslash{}item Designed Power BI dashboards for sales, product, and workforce performance analytics.
+\textbackslash{}item Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation.
+\textbackslash{}end\{itemize\}
+
+\textbackslash{}textbf\{Bharat Intern\} \& Sept. 2023 -- Oct. 2023 \textbackslash{}\textbackslash{}
+\textbackslash{}textit\{ML Intern\} \& India \textbackslash{}\textbackslash{}
+\textbackslash{}begin\{itemize\}[leftmargin=0.15in, label=\{\}]
+\textbackslash{}item Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.
+\textbackslash{}item Built and optimized a wine quality prediction model for automated classification and faster assessment.
+\textbackslash{}end\{itemize\}
+
+    \end{tightemize}
+    \vspace{5pt}
+
+    \section{Projects}
+    \begin{tightemize}
+        \small 
+    \end{tightemize}
+    \vspace{5pt}
+    
+    \section{Education}
+    \small 
+    \vspace{5pt}
+
+    \section{Certifications}
+    \small 
+    \vspace{5pt}
+
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Resume</title>
+<link rel="shortcut icon" type="image/x-icon" href="/images/favicon.png">
+
+	<!-- Google Tag Manager -->
+	<script>(function (w, d, s, l, i) {
+			w[l] = w[l] || []; w[l].push({
+				'gtm.start':
+					new Date().getTime(), event: 'gtm.js'
+			}); var f = d.getElementsByTagName(s)[0],
+				j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+					'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+		})(window, document, 'script', 'dataLayer', 'GTM-KWBKXF27');</script>
+	<!-- End Google Tag Manager -->
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GZW1B5K24"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+		gtag('js', new Date());
+		gtag('config', 'G-7GZW1B5K24');
+	</script>
+
+	<!-- Meta Pixel Code -->
+	<script>
+		!function (f, b, e, v, n, t, s) {
+			if (f.fbq) return; n = f.fbq = function () {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+			n.queue = []; t = b.createElement(e); t.async = !0;
+			t.src = v; s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '445991161113814');
+		fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+			src="https://www.facebook.com/tr?id=445991161113814&ev=PageView&noscript=1" /></noscript>
+	<!-- End Meta Pixel Code -->
+
+<script
+	src=" https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.min.js "></script>
+<link
+	href=" https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.min.css "
+	rel="stylesheet">
+<!-- Custom styles for this template-->
+<link href="/css/sb-admin-2.min.css" rel="stylesheet">
+<link href="/css/quill.snow.css" rel="stylesheet">
+<script src="/js/quill.js"></script>
+<script src="/vendor/jquery/jquery.min.js"></script>
+<link href="/css/loader.css" rel="stylesheet">
+<link rel="stylesheet" type="text/css"
+	href="/js/toaster/toastify.min.css">
+<script src="/js/toaster/toaster.js"></script>
+<script src="/js/html2pdf.min.js"></script>
+<link rel="stylesheet" href="/plugins/jquery/jquery-ui.css">
+<script src="/plugins/jquery/jquery-ui.js"></script>
+<script src="/js/common.js"></script>
+<link href="/plugins/bootstrap/bootstrap.min.css" rel="stylesheet">
+<script src="/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/js/formValidation.js"></script>
+<link href="/css/outspark-theme.css" rel="stylesheet">
+<link href="/css/main.css" rel="stylesheet">
+<link href="/css/select2.min.css" rel="stylesheet" />
+<script src="/js/select2.min.js"></script>
+<style>
+.watermark-overlay.page_content {
+	position: relative;
+}
+
+.watermark-overlay#resumePreview {
+	position: relative;
+	overflow: hidden;
+}
+
+.watermark-overlay#resumePreview::after {
+	content: '';
+	position: absolute;
+	top: 500px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
+	pointer-events: none;
+	z-index: 1;
+}
+
+#previewIframe{
+	height: 80vh;
+
+}
+</style>
+</head>
+
+<body class="position-relative">
+	
+	<!-- Google Tag Manager (noscript) -->
+	<noscript>
+		<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KWBKXF27" height="0" width="0"
+			style="display:none;visibility:hidden"></iframe>
+	</noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+	<!-- Resume preview modal -->
+	<div class="modal fade" id="resumePreviewModal" tabindex="-1"
+		aria-labelledby="resumePreviewModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content bg-transparent border-0">
+				<div class="modal-header border-0 pb-0">
+					<button type="button"
+						class="btn btn-light d-flex align-items-center bg-transparent text-white border-0 px-0"
+						id="resumePreviewModalLabel" data-bs-dismiss="modal"
+						aria-label="Close">
+						<i class="ph ph-arrow-left me-2"></i>Back to edit
+					</button>
+				</div>
+				<div id="resumePreview"
+					class="modal-body overflow-x-scroll p-4 bg-white" style="max-width: 800px;"></div>
+			</div>
+		</div>
+	</div>
+	<div class="sticky-top">
+		<div class="container-fluid shadow bg-white p-3">
+			<div class="d-flex align-items-center justify-content-between">
+				<div class="d-flex align-items-center">
+					<a href="javascript:void(0)"
+						class="btn btn-light border p-1 d-flex" onclick="goBack()"> <i
+						class="ph ph-arrow-left"></i>
+					</a>
+					<p class="mb-0 ms-2 d-none d-md-block">Title:  AI Engineer</p>
+				</div>
+				<div class="d-flex justify-content-between align-content-center">
+					<button
+						class="btn btn-outline-dark d-flex align-items-center mx-1 d-none d-sm-flex"
+						data-bs-toggle="modal" data-bs-target="#howToEditModal">
+						<i class="ph-fill ph-youtube-logo me-2" style="color: red;"></i> <span>How
+							to Edit</span>
+					</button>
+					<button id="saveBtn"
+						class="btn btn-primary d-none align-items-center mx-1"
+						onclick="updateResumeData()">Save</button>
+					<!--<button class="btn btn-primary d-flex align-items-center mx-1">Save</button>-->
+					<button class="btn border d-flex align-items-center mx-1"
+						onclick="goBack()">Cancel</button>
+				</div>
+			</div>
+		</div>
+		<p style="background-color: #FFF0D8; font-size: 12px;"
+			class="px-3 py-1 text-md-center">Changes you save here will
+			reflect on all templates for this resume.</p>
+	</div>
+	<div class="d-flex justify-content-end">
+		<button
+			class="btn btn-outline-dark bg-white me-3 d-flex align-items-center mx-1 d-block d-sm-none"
+			data-bs-toggle="modal" data-bs-target="#howToEditModal">
+			<i class="ph-fill ph-youtube-logo me-2" style="color: red;"></i> <span>How
+				to Edit</span>
+		</button>
+	</div>
+	<div class="col-12 col-md-6 mx-auto my-sm-5 mt-4 pt-sm-4">
+		<div class="accordion  pt-sm-2   mb-sm-0" id="editResume">
+			<div class="accordion-item" id="profileAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button" type="button"
+						data-bs-toggle="collapse" data-bs-target="#personalDetail"
+						aria-expanded="true" aria-controls="personalDetail">
+						<i class="ph ph-phone fs-4 me-1"></i> Personal Details / Social
+					</button>
+				</h2>
+				<div id="personalDetail" class="accordion-collapse collapse show"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+	<h2>Personal Details/Social Pages</h2>
+	<p class="sm_heading">Your contact information is prominently
+		displayed on the header of your resume, ensuring potential employers
+		can reach you easily. We prioritize your privacy and keep your
+		information confidential.</p>
+	<hr>
+	<div class="two_col row">
+		<div class="col-md-3 col-xs text-center">
+			<div class="user_dp">
+				<img src="/images/dummy_pic.jpg" id="profileImg" alt="" onclick="chooseImage('profileImage')">
+				<div class="spinner-border text-success" id="profileLoader" style="display: none;" role="status">
+					<span class="sr-only">Loading...</span>
+				</div>
+				<input type="file" accept="image/*" id="profileImage" onchange="updateProfileImage(this)"
+					style="display: none;">
+			</div>
+			<button class="btn btn-sm btn-primary mt-1 d-block mx-auto"
+				onclick="chooseImage('profileImage')">Change</button>
+			<button class="text-muted text-decoration-underline mt-2 btn btn-sm btn-ghost p-0" id="removePhoto"
+				style="font-style: italic;">Remove photo</button>
+			<p class="" id="imageErrMsg" style="color: red; display: none;">We
+				were not able to read this file. Please upload a new higher quality
+				photo (JPG, PNG, JPEG files only)</p>
+			<p class="profileText" id="profile-err" style="color: red; display: none;"></p>
+		</div>
+		<div class="col-md-9 col-xs">
+			<form action="" id="personalForm">
+				<div class="form_inner_box">
+					<div class="row mt-3 m-l-r-0">
+						<div class="form-group col-12 px-2">
+							<label class="lblText">Full Name</label> <input id="profileFullName" type="text"
+								oninput="validateFullName(this)" class="form-control" name="fullName"
+								placeholder="Enter your name" minlength="3" maxlength="240">
+							<p class="errMsg" style="color: red; font-size: 13px; display: none;" id="nameError">*Field
+								required !</p>
+						</div>
+					</div>
+					<div class="row mt-1 m-l-r-0">
+						<div class="form-group col-6 px-2">
+							<label class="lblText">Professional Title</label>
+							<input maxlength="200" type="text" name="role" class="form-control"
+								placeholder="Professional Title">
+							<p class="errMsg" style="color: red; font-size: 13px; display: none;" id="roleError">*Field
+								required !</p>
+						</div>
+						<div class="form-group col-6 px-2">
+							<label class="lblText">Phone number</label> <input id="profilePhone" type="text"
+								oninput="validateOverAllPhoneNumber(event,this)" name="phoneNumber" class="form-control"
+								placeholder="Phone Number" maxlength="30">
+							<p class="errMsg" style="color: red; font-size: 13px; display: none;" id="phoneError">*Field
+								required !</p>
+						</div>
+					</div>
+					<div class="row mt-1 m-l-r-0">
+						<div class="form-group col-12 px-2">
+							<label class="lblText">Email id</label> <input id="profileEmail" type="email" name="email"
+								class="form-control" placeholder="email id">
+							<p class="errMsg" style="color: red; font-size: 13px; display: none;" id="emailError">*Field
+								required !</p>
+						</div>
+					</div>
+					<div class="row mt-1 m-l-r-0">
+						<div class="form-group col-6 px-2">
+							<label class="lblText">Date Of Birth</label> <input name="dateOfBirth" type="text"
+								placeholder="dd-mm-yyyy" autocomplete="off" readonly class="form-control" id="dob">
+							<i class="ph ph-calendar-blank"></i>
+
+							<button type="button"
+								class="text-muted text-decoration-underline mt-2 btn btn-sm btn-ghost p-0 fst-italic"
+								onclick="clearDOB()">Remove
+								DOB</button>
+						</div>
+						<div class="form-group col-6 px-2">
+							<label class="lblText">Located Address</label>
+							<select id="location" class="js-example-placeholder-single js-states form-control">
+							</select>
+							<p class="errMsg" style="color: red; font-size: 13px; display: none;" id="locationError">
+								*Field required !</p>
+						</div>
+					</div>
+					<div class="row mt-1 m-l-r-0">
+						<span class="bold_text" style="font-size: 20px; color: #000;">Portfolio</span>
+					</div>
+					<div class="row mt-2 m-l-r-0">
+						<div class="form-group col-12 px-2 col-xs">
+							<label class="lblText">LinkedIn Id</label> <input type="text" name="linkedInUrl"
+								class="form-control" placeholder="LinkedIn Id">
+							<p class="errMsg" style="color: red; font-size: 13px; display: none;" id="portfolioError">
+								*Field required !</p>
+						</div>
+					</div>
+					<div class="d-flex justify-content-end mb-3">
+						<a href="javascript:void(0)" onclick="addExpBox()" class="add_exp_btn2"> <span>Add Field</span>
+							<i class="ph ph-plus-circle text-dark"></i>
+						</a>
+					</div>
+					<span class="expBox"></span>
+				</div>
+			</form>
+		</div>
+	</div>
+	<script>
+		var personalData = {"role":"AI Engineer","company":null,"firstName":null,"lastName":null,"fullName":"PRIYANSH SRIVASTAVA","email":"priyansh.sriv03@gmail.com","phoneNumber":"+91 8423989855","dateOfBirth":"","profileImage":null,"location":"","linkedInUrl":null,"platformUrlsList":null,"age":0};
+	</script>
+	<script src="/js/addPersonal.js"></script>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="aboutAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#aboutMeSummary"
+						aria-expanded="false" aria-controls="aboutMeSummary">
+						<i class="ph ph-user fs-4 me-1"></i> About me & Summary
+					</button>
+				</h2>
+				<div id="aboutMeSummary" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>About me & Summary</h2>
+
+	<p class="sm_heading">This section will usually be one of the first
+		things a hiring manager reads. It tells them, “Here's who I am, and
+		here's what I can do for your company”.</p>
+
+	<hr>
+
+	<div class="two_col row">
+
+		<div class="col-md-12 col-xs">
+			<div class="form_inner_box">
+				<!--
+				<div class="TextPasteCol mt-3">
+					<textarea class="form-control pasteInupt" id="exampleFormControlTextarea1" rows="3"
+						style="height: 200px; background-color: #F8F8F8; font-size: 13px; font-family: 'poppinsregular'; padding: 12px; line-height: 20px;"> I am a multidisciplinary creative UI/UX designer and solution provider with almost 9+ years of creative industry experience, worked with a good assortment of mobile, web, B2C, and B2B Products. My goal is to deliver the highest quality products. I Love solving complex problems with simple solutions. Collaborating with product management and engineering to define and produced UX, GUI and Visuals for web android and IOS apps and deliver diverse solution. Collaborating with product management and engineering to define and produced UX, GUI and Visuals for web android and IOS apps and deliver diverse solution. Design Web Templates, Visiting Cards, Flyers, Posters Banners, Conceptual design, and high/low fidelity prototyping images and posts for social media, Play store and App store. Design Web Templates, Visiting Cards, Flyers, Posters Banners, Conceptual design, and high/low fidelity prototyping images and posts for social media, Play store and App store. Bhupender Singh Design Lead | UI/UX Faridabad, India</textarea>
+				</div>
+-->
+				<div class="p-3 rounded">
+					<h3 class="editor-title">About me</h3>
+					<div id="about-editor" class="quill-editor"></div>
+					<p class="aboutText" style="color : red; display: none;">*Field required</p>
+				</div>
+				<div class="p-3 rounded mt-3">
+					<h3 class="editor-title">Professional Summary</h3>
+					<div id="ps-editor" class="quill-editor"></div>
+					<p class="psText" style="color : red; display: none;">*Field required</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- <hr> -->
+
+	<!-- <div class="row mt-1 m-l-r-0 d-flex justify-content-end">
+
+		<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+			onclick="closeModal('editModal')">Cancel</a>
+
+		<th:block th:if="${session.plan.planType == 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+				onclick="submitAboutForm()">Save</a>
+		</th:block>
+
+		<th:block th:if="${session.plan.planType != 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2" onclick="submitAboutForm()">Save</a>
+		</th:block>
+	</div> -->
+	<script src="/js/resumedashboard.js"></script>
+	<script src="/js/about.js"></script>
+	<script>
+
+		var aboutData = "To leverage expertise in AI, machine learning, and software development to excel as an AI Engineer. Aim to contribute to innovative solutions and enhance efficiency within the computer software\/engineering industry."
+		var professionalSummary = ["AI Engineer Intern with experience in machine learning, software development, and data analysis.","Proficient in Python, C, Flutter, Dart, Firebase, SQL, Git, and Docker.","Experience in Generative AI (LLMs, Prompt Engineering, Fine Tuning), Backend Development and API Integration.","Developed an automated Meta Ads campaign tool, improving efficiency.","Designed Power BI dashboards for sales, product, and workforce performance analytics.","Integrated Al-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation.","Developed and trained machine learning models for house price and wine quality prediction.","Created a personal Al assistant with real-time human-like conversations, enhancing user experience.","Developed a prototype Al-powered audiobook platform with chatbot-driven interactive storytelling.","Created a Python parser for PDF and TXT files to speed up data extraction."]
+		var about = new Quill('#about-editor', {
+			theme: 'snow',
+			modules: {
+				toolbar: toolbarOptionsForAbout
+			}
+		});
+
+
+
+
+		var ps = new Quill('#ps-editor', {
+			theme: 'snow',
+			modules: {
+				toolbar: toolbarOptionsForEditor
+			}
+		});
+
+		about.on('text-change', function (delta, oldDelta, source) {
+			let delObj = delta.ops.find(obj => {
+				if (obj["delete"] != undefined) {
+					return obj;
+				} else if (obj["retain"] != undefined) {
+					return obj;
+				} else {
+					return null;
+				}
+			})
+
+			if (delObj != null) {
+				setHasChanged(true)
+			}
+		});
+
+		ps.on('text-change', function (delta, oldDelta, source) {
+			let delObj = delta.ops.find(obj => {
+				if (obj["delete"] != undefined) {
+					return obj;
+				} else if (obj["retain"] != undefined) {
+					return obj;
+				} else {
+					return null;
+				}
+			})
+
+			if (delObj != null) {
+				setHasChanged(true)
+			}
+		});
+
+
+
+	</script>
+	<style>
+		#about-editor,
+		#ps-editor {
+			height: 275px;
+		}
+	</style>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="workExAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#workExp"
+						aria-expanded="false" aria-controls="workExp">
+						<i class="ph ph-briefcase fs-4 me-1"></i> Work Experience /
+						Internships
+					</button>
+				</h2>
+				<div id="workExp" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>
+		Work Experience <span class="sm_text_2">Add, edit, or delete
+			your work experience.</span> <a href="javascript:void(0)" id="addWorkExp" class="add_exp_btn"><span>Add
+				Experience</span> <i class="ph ph-plus-circle"></i></a>
+	</h2>
+
+	<hr>
+
+	<div class="two_col row">
+		<span class="workExp">
+
+		</span>
+	</div>
+
+	<!-- <hr>
+
+
+	<div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+		<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+			onclick="closeModal('editModal')">Cancel</a>
+
+		<th:block th:if="${session.plan.planType == 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+				onclick="saveWorkExp()">Save</a>
+		</th:block>
+
+		<th:block th:if="${session.plan.planType != 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2" onclick="saveWorkExp()">Save</a>
+		</th:block>
+
+	</div> -->
+
+	<script src="/js/resumedashboard.js"></script>
+	<script src="/js/workExperience.js"></script>
+	<script>
+
+		var experienceList = [{"organization":"Splendid Infotech","role":"Al Engineer Intern","startDate":"May 2025","endDate":"Nov 2025","workDone":["Developed an automated Meta Ads campaign tool to streamline advertising processes and reduce manual effort.","Engineered Power BI dashboards to visualize and analyze sales, product, and workforce performance metrics.","Integrated Al-powered calling agent using VAPI to automate speech recognition and real-time voice response capabilities."],"workDescription":"Contributed to the development and implementation of AI-driven solutions for enhanced business operations.","achievements":["Improved efficiency in Meta Ads campaign management through automation.","Enabled data-driven decision-making by creating comprehensive Power BI dashboards.","Enhanced voice automation strategy by integrating AI-powered features."],"location":"","visible":null},{"organization":"Bharat Intern","role":"ML Intern","startDate":"Sept 2023","endDate":"Oct 2023","workDone":["Developed machine learning models for house price prediction to improve property valuation accuracy.","Optimized a wine quality prediction model for automated classification and accelerated quality assessment."],"workDescription":"Contributed to the development and optimization of machine learning models for predictive analytics.","achievements":["Enhanced property valuation accuracy using machine learning techniques.","Streamlined wine quality assessment process via automated classification."],"location":"","visible":null}]
+	</script>
+	<style>
+		.wr,
+		.wd,
+		.achievements {
+			height: 175px;
+		}
+
+		#scrolling-container {
+			height: 100%;
+			min-height: 100%;
+			overflow-y: auto;
+		}
+
+		.endTimeHide {
+			display: none !important;
+		}
+	</style>
+
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="educationAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#education"
+						aria-expanded="false" aria-controls="education">
+						<i class="ph ph-graduation-cap fs-4 me-1"></i> Education
+					</button>
+				</h2>
+				<div id="education" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+	<style>
+		.ui-datepicker-close {
+			display: none;
+		}
+	</style>
+
+	<h2>
+		Education <span class="sm_text_2 mt-3">List all qualifications
+			or degrees you’ve earned or in progress</span> <a href="javascript:void(0)" id="addEducation"
+			class="add_exp_btn"><span>Add Education</span> <i class="ph ph-plus-circle"></i></a>
+	</h2>
+
+
+
+	<hr>
+	<span id="educationContainer">
+
+	</span>
+
+	<p id="educationErrorMsg" style="color: crimson;" class="mt-2"></p>
+	<!-- <hr>
+	<div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+		<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+			onclick="closeModal('editModal')">Cancel</a>
+
+		<th:block th:if="${session.plan.planType == 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+				onclick="saveEducationForm()">Save</a>
+		</th:block>
+		<th:block th:if="${session.plan.planType != 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2"
+				onclick="saveEducationForm()">Save</a>
+		</th:block>
+	</div> -->
+	<script>
+
+		var educationList = [{"institution":"PSIT, Kanpur","degree":"B.Tech - Computer Science \u0026 AI\/ML","startDate":"2021","endDate":"2025","location":"Kanpur","visible":null}]
+	</script>
+	<script src="/js/education.js"></script>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="certificateAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#certification"
+						aria-expanded="false" aria-controls="certification">
+						<i class="ph ph-certificate fs-4 me-1"></i> Certifications
+					</button>
+				</h2>
+				<div id="certification" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>Certifications <span class="sm_text_2 mt-3">List all
+			qualifications or degrees you’ve earned or in progress</span>
+		<a href="javascript:void(0)" class="add_exp_btn" id="addCertBox">
+			<span>Add Certificate</span>
+			<i class="ph ph-plus-circle"></i>
+		</a>
+	</h2>
+
+	<hr>
+	<form id="certificationsForm">
+		<div id="certificationsContainer">
+
+		</div>
+
+		<!-- <hr>
+
+		<div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+			<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+				onclick="closeModal('editModal')">Cancel</a>
+			<th:block th:if="${session.plan.planType == 'free'}">
+				<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+					onclick="saveCertificates()">Save</a>
+			</th:block>
+			<th:block th:if="${session.plan.planType != 'free'}">
+				<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2"
+					onclick="saveCertificates()">Save</a>
+			</th:block>
+		</div> -->
+	</form>
+
+
+<script>
+
+	var certificateList = [{"name":"Microsoft Al Engineer Certification (Al-102)","certificate":"In progress","year":"2025","visible":null},{"name":"Object-Oriented Programming","certificate":"Infosys","year":"2024","visible":null},{"name":"Python Programming Fundamentals","certificate":"Infosys","year":"2023","visible":null}];
+</script>
+
+<script src="/js/resumedashboard.js"></script>
+<style>
+	.certificateName,
+	.certificateIssuedBy {
+		height: 175px;
+	}
+
+	#scrolling-container {
+		height: 100%;
+		min-height: 100%;
+		overflow-y: auto;
+	}
+</style>
+<script src="/js/addcertificate.js"></script>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="skillAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#skills"
+						aria-expanded="false" aria-controls="skills">
+						<i class="ph ph-magic-wand fs-4 me-1"></i> Skills
+					</button>
+				</h2>
+				<div id="skills" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+	<h2>
+		Skills <span class="sm_text_2 mt-3">What skills would you like to highlight?</span>
+	</h2>
+
+	<hr>
+	<div class="tabs_container">
+		<div class="tab">
+			<button type="button" class="tablinks active" data-tab="tab1">Soft Skills</button>
+			<button type="button" class="tablinks" data-tab="tab2">Technical Skills</button>
+			<button type="button" class="tablinks" data-tab="tab3">Core Competencies</button>
+		</div>
+		<div id="tab1" data-name="softSkills" class="tabcontent">
+			<a href="#" class="add_div_btn addSkillBox" id="addSkill"><span>Add Skill</span> <i class="ph ph-plus-circle"></i></a>
+			<span class="rating_lbl">Rate yourself</span>
+
+			<div class="list_col_box mt-4">
+				<form action="">
+					<ul id="skillList_tab1">
+					</ul>
+				</form>
+
+			</div>
+		</div>
+
+		<div id="tab2" data-name="technicalSkills" class="tabcontent">
+			<a href="#" class="add_div_btn addSkillBox" id="add_tech_skills"><span>Add Skill</span> <i
+					class="ph ph-plus-circle"></i></a>
+			<span class="rating_lbl">Rate yourself</span>
+			<div class="list_col_box mt-4">
+				<form action="">
+					<ul></ul>
+				</form>
+			</div>
+		</div>
+
+		<div id="tab3" data-name="coreCompetencies" class="tabcontent">
+			<a href="#" class="add_div_btn addSkillBox" id="add_core_comp"><span>Add Skill</span> <i
+					class="ph ph-plus-circle"></i></a>
+			<span class="rating_lbl">Rate yourself</span>
+			<div class="list_col_box mt-4">
+				<form action="">
+					<ul></ul>
+				</form>
+			</div>
+		</div>
+
+
+		<!-- <div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+			<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+				onclick="closeModal('editModal')">Cancel</a>
+			<th:block th:if="${session.plan.planType == 'free'}">
+				<a href="javascript:void(0)" id="submitSkills"
+					class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button">Save</a>
+			</th:block>
+			<th:block th:if="${session.plan.planType != 'free'}">
+				<a href="javascript:void(0)" id="submitSkills" class="btn-small m-lg-2 col-sm-3 p-2 mt-2">Save</a>
+			</th:block>
+		</div> -->
+	</div>
+	<script>
+
+
+		var skills = []
+		var softSkills = [{"skillName":"Problem-solving","skillValue":"90","visible":null},{"skillName":"Communication","skillValue":"80","visible":null},{"skillName":"Adaptability","skillValue":"80","visible":null},{"skillName":"Teamwork","skillValue":"70","visible":null}]
+		var technicalSkills = [{"skillName":"Python","skillValue":"90","visible":null},{"skillName":"Machine Learning","skillValue":"80","visible":null},{"skillName":"Generative AI","skillValue":"80","visible":null},{"skillName":"NLP","skillValue":"70","visible":null},{"skillName":"Docker","skillValue":"70","visible":null},{"skillName":"Firebase","skillValue":"70","visible":null},{"skillName":"SQL","skillValue":"70","visible":null},{"skillName":"API Integration","skillValue":"80","visible":null},{"skillName":"Backend Development","skillValue":"80","visible":null},{"skillName":"Git","skillValue":"70","visible":null}]
+		var coreCompetencies = [{"skillName":"AI Solution Engineering","skillValue":"80","visible":null},{"skillName":"Machine Learning Model Development","skillValue":"80","visible":null},{"skillName":"Software Development Lifecycle (SDLC)","skillValue":"70","visible":null},{"skillName":"Data Analysis \u0026 Visualization","skillValue":"70","visible":null}]
+	</script>
+	<script src="/js/skill.js"></script>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="achievementAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#achievements"
+						aria-expanded="false" aria-controls="achievements">
+						<i class="ph ph-medal fs-4 me-1"></i> Achievements
+					</button>
+				</h2>
+				<div id="achievements" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>
+		Achievements <span class="sm_text_2 mt-3">What Achievements
+			would you like to highlight?</span> <a href="#" class="add_exp_btn" id="addAchievement"><span>Add
+				Achievements</span> <i class="ph ph-plus-circle"></i></a>
+	</h2>
+
+
+
+	<hr>
+
+	<div class="two_col row achievementContainer">
+
+	</div>
+
+	<!-- <hr> -->
+
+
+	<!-- <div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+
+		<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+			onclick="closeModal('editModal')">Cancel</a>
+		<th:block th:if="${session.plan.planType == 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+				onclick="saveAchievementData()">Save</a>
+		</th:block>
+		<th:block th:if="${session.plan.planType != 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2"
+				onclick="saveAchievementData()">Save</a>
+		</th:block>
+	</div> -->
+
+
+<script src="/js/resumedashboard.js"></script>
+<script src="/js/achievements.js"></script>
+<script>
+
+	var achievements = []
+
+</script>
+<style>
+	.acheivementEditor {
+		height: 175px;
+	}
+</style>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="projectAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#projects"
+						aria-expanded="false" aria-controls="projects">
+						<i class="ph ph-gear-fine fs-4 me-1"></i> Projects
+					</button>
+				</h2>
+				<div id="projects" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>
+		Projects <span class="sm_text_2 mt-3">What projects would you
+			like to highlight?</span>
+
+	</h2>
+
+
+
+	<hr>
+
+	<a href="javascript:void(0)" id="addProject" class="add_div_btn"><span>Add Projects</span> <i
+			class="ph ph-plus-circle"></i></a>
+
+	<div class="two_col row projectContainer">
+
+	</div>
+
+
+
+
+	<!-- <hr>
+
+
+	<div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+
+		<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+			onclick="closeModal('editModal')">Cancel</a>
+		<th:block th:if="${session.plan.planType == 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+				onclick="saveProjectData()">Save</a>
+		</th:block>
+		<th:block th:if="${session.plan.planType != 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2" onclick="saveProjectData()">Save</a>
+		</th:block>
+	</div> -->
+
+
+
+<!-- </div> -->
+<script src="/js/resumedashboard.js"></script>
+<script src="/js/projects.js"></script>
+<script>
+	var projectDetailsDtoList = [{"role":"","teamSize":null,"projectDescription":null,"technologiesUsed":null,"name":"R.A.D.H.A. - Real Time Audio Dialogue \u0026 Human-like Assistant","projectResponsibilities":["Engineered a personal AI assistant, R.A.D.H.A., enabling real-time human-like conversations utilizing STT, AI logic, and TTS technologies.","Enabled task automation, device control, and screen interaction, enhancing user productivity."],"visible":null,"startDate":"","endDate":""},{"role":"","teamSize":null,"projectDescription":null,"technologiesUsed":null,"name":"Aural Odyssey","projectResponsibilities":["Developed Aural Odyssey, an AI-powered audiobook platform prototype, facilitating interactive storytelling via chatbot integration.","Designed UI utilizing Firebase Studio and implemented TTS for creating engaging and accessible narration experiences."],"visible":null,"startDate":"","endDate":""},{"role":"","teamSize":null,"projectDescription":null,"technologiesUsed":null,"name":"File Parser (Open Source)","projectResponsibilities":["Developed an open-source Python parser to expedite data extraction from PDF and TXT files.","Facilitated seamless integration into automation workflows through open-source distribution.","Improved data extraction efficiency for developers and end-users."],"visible":null,"startDate":"","endDate":""}]
+</script>
+<style>
+	.quill-editor {
+		height: 200px;
+	}
+</style>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="languageAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#language"
+						aria-expanded="false" aria-controls="language">
+						<i class="ph ph-translate fs-4 me-1"></i> Language
+					</button>
+				</h2>
+				<div id="language" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>
+		Language <span class="sm_text_2 mt-3">What languages would you
+			like to highlight?</span> <a href="#" class="add_exp_btn" id="addLang"><span>Add
+				Language</span> <i class="ph ph-plus-circle"></i></a>
+	</h2>
+	<hr>
+	<div class="hobbie">
+		<div class="list_col_box mt-4">
+			<ul id="languageList">
+			</ul>
+		</div>
+	</div>
+	<script>
+		var languages = []
+	</script>
+	<script src="/js/language.js"></script>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item" id="hobbiesAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#hobbies"
+						aria-expanded="false" aria-controls="hobbies">
+						<i class="ph ph-basketball fs-4 me-1"></i> Hobbies
+					</button>
+				</h2>
+				<div id="hobbies" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>
+		Hobbies <span class="sm_text_2 mt-3">What hobbies would you like to highlight?</span>
+		<a href="#" class="add_exp_btn" id="addHobbies">
+			<span>Add Hobbies</span>
+			<i class="ph ph-plus-circle"></i>
+		</a>
+	</h2>
+
+	<hr>
+
+	<div class="hobbie">
+		<!-- <a href="#" class="add_div_btn" id="addHobbies"><span>Add Hobbies</span> <i
+			class="ph ph-plus-circle"></i></a> -->
+		<div class="list_col_box mt-4">
+
+			<ul id="hobbiesList">
+
+			</ul>
+		</div>
+	</div>
+
+	<!-- <hr>
+
+
+	<div class="row mt-1 m-l-r-0 d-flex justify-content-end button_col">
+
+		<a href="javascript:void(0)" class="OutlineBtn m-lg-2 col-sm-3 p-2 mt-2"
+			onclick="closeModal('editModal')">Cancel</a>
+		<th:block th:if="${session.plan.planType == 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2 disabled-button"
+				onclick="saveHobbies()">Save</a>
+		</th:block>
+
+		<th:block th:if="${session.plan.planType != 'free'}">
+			<a href="javascript:void(0)" class="btn-small m-lg-2 col-sm-3 p-2 mt-2" onclick="saveHobbies()">Save</a>
+		</th:block>
+	</div> -->
+
+
+<script>
+	var hobbies = ["AI Research","Open Source","Tech Blogging","Data Visualization"]
+</script>
+<script src="/js/hobbies.js"></script>
+</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="accordion-item" id="additionalInfoAccordion">
+				<h2 class="accordion-header">
+					<button class="accordion-button collapsed" type="button"
+						data-bs-toggle="collapse" data-bs-target="#additionalInfo"
+						aria-expanded="false" aria-controls="additionalInfo">
+						<i class="ph ph-gear-fine fs-4 me-1"></i> Additional Information
+					</button>
+				</h2>
+				<div id="additionalInfo" class="accordion-collapse collapse"
+					data-bs-parent="#editResume">
+					<div class="accordion-body">
+						<div class="rt_form_content">
+
+	<h2>
+		Additional Information <span class="sm_text_2 mt-3">Click on Add button to mention any information you want to be part of your resume. This will appear in the lower part of your resume.</span>
+
+	</h2>
+
+
+
+	<hr>
+
+	<a href="javascript:void(0)" id="addAdditionalInfo" class="add_div_btn"><span>Add </span> <i
+			class="ph ph-plus-circle"></i></a>
+
+	<div class="two_col row additionalInfoContainer">
+
+	</div>
+
+
+<script src="/js/resumedashboard.js"></script>
+<script src="/js/additionalInfo.js"></script>
+<script>
+	var additionalInfoList = null
+</script>
+<style>
+	.quill-editor {
+		height: 200px;
+	}
+</style>
+</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<a href="/refer" class="text-decoration-none text-dark">
+			<div class="refer_card mt-4 position-relative"
+				style="margin-bottom: 90px;">
+				<div class="bg_lightgreen text-start">
+					<div class="p-3 ">
+						<h3 class="banner_heading mb-1">Get 3 interview practice
+							sessions</h3>
+						<div class="fw-semibold worth_img mb-2">
+							<img src="/images/worth_webbanners.png" alt="Interview Worth"
+								class="img-fluid" />
+						</div>
+						<p class="mb-2">
+							Share your referral link to help a <br>friend who needs a
+							great<br> resume
+						</p>
+
+						<p class="btn btn-primary border fw-semibold my-2  px-4">Know
+							More</p>
+					</div>
+					<div class="banner_img">
+						<img src="/images/banner_downimg.png" alt="" class="img-fluid">
+					</div>
+				</div>
+			</div>
+		</a>
+	</div>
+	<div
+		class="bg-white pt-3 mt-3 mb-sm-5 mx-auto shadow-lg d-print-none rounded list-menus update-info">
+		<div class="d-flex justify-content-evenly">
+			<div
+				class="d-flex flex-sm-row flex-column align-items-center border-bottom border-3 border-white cursor-pointer pb-2"
+				id="previewResumeBtn">
+				<i class="ph ph-eye fs-5"></i> <small class="mb-0 ms-1">Resume
+					Preview</small>
+			</div>
+			<div
+				class="d-flex flex-sm-row flex-column align-items-center border-bottom border-3 text-primary border-primary mx-3 cursor-pointer pb-2"
+				id="updateInfo">
+				<i class="ph ph-pencil-line fs-5"></i> <small class="mb-0 ms-1">Update
+					Info</small>
+			</div>
+
+            
+                <div id="downloadResumeBtn">
+                    <div
+                            class="d-flex flex-sm-row flex-column align-items-center border-bottom border-3 border-white cursor-pointer">
+                        <i class="ph ph-download-simple fs-5"></i>
+                        <div>
+                            <small class="mb-0 ms-1">Download</small>
+                            <div style="font-size: 10px;" class="ms-1">
+                                <span>Available in </span>
+                                <span style="font-weight: 700;">PDF</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+
+		</div>
+	</div>
+	<button type="button" id="previewResume"
+		class="btn btn-primary rounded-pill"
+		style="position: fixed; right: 20px; bottom: 20px;" title="Preview">
+		<svg xmlns="http://www.w3.org/2000/svg"
+			class="icon icon-tabler icon-tabler-eye" width="24" height="24"
+			viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+			fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+			<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+			<path
+				d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+		</svg>
+		<span class="d-none d-md-inline">Preview</span>
+	</button>
+	<!-- Resume preview modal -->
+	<div class="modal fade" id="resumePreviewModal" tabindex="-1"
+		aria-labelledby="resumePreviewModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content bg-transparent border-0">
+				<div class="modal-header border-0 pb-0">
+					<button type="button"
+						class="btn btn-light d-flex align-items-center bg-transparent text-white border-0 px-0"
+						id="resumePreviewModalLabel" data-bs-dismiss="modal"
+						aria-label="Close">
+						<i class="ph ph-arrow-left me-2"></i>Back to edit
+					</button>
+				</div>
+				<div id="resumePreview"
+					class="modal-body overflow-x-scroll p-4 bg-white"></div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-loader">
+		<div class="loader-content">
+			<img width="50px" src="/images/star.gif" alt="Loading..." />
+		</div>
+	</div>
+
+	<div
+		class="toast-container position-fixed top-50 start-50 translate-middle p-3">
+		<div id="liveToast" class="toast" role="alert" aria-live="assertive"
+			aria-atomic="true">
+			<div
+				class="toast-body bg-success-subtle text-center position-relative">
+				Your resume has been updated. <span
+					class="position-absolute top-0 start-100 translate-middle bg-white rounded-circle"
+					data-bs-dismiss="toast" aria-label="Close" style="cursor: pointer;">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+						fill="#000000" viewBox="0 0 256 256">
+						<path
+							d="M168.49,104.49,145,128l23.52,23.51a12,12,0,0,1-17,17L128,145l-23.51,23.52a12,12,0,0,1-17-17L111,128,87.51,104.49a12,12,0,0,1,17-17L128,111l23.51-23.52a12,12,0,0,1,17,17ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z">
+						</path>
+					</svg>
+				</span>
+			</div>
+		</div>
+	</div>
+
+
+	<div
+		class="toast-container position-fixed top-50 start-50 translate-middle p-3">
+		<div id="profileUploadToast" class="toast" role="alert"
+			aria-live="assertive" aria-atomic="true">
+			<div
+				class="toast-body bg-success-subtle text-center position-relative">
+				Photo Uploaded Successfully. <span
+					class="position-absolute top-0 start-100 translate-middle bg-white rounded-circle"
+					data-bs-dismiss="toast" aria-label="Close" style="cursor: pointer;">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+						fill="#000000" viewBox="0 0 256 256">
+						<path
+							d="M168.49,104.49,145,128l23.52,23.51a12,12,0,0,1-17,17L128,145l-23.51,23.52a12,12,0,0,1-17-17L111,128,87.51,104.49a12,12,0,0,1,17-17L128,111l23.51-23.52a12,12,0,0,1,17,17ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z">
+						</path>
+					</svg>
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="unSavedDataPromptModal" tabindex="-1"
+		aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header border-0">
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+				<div class="modal-body text-center">Save changes to the resume
+					or 'Discard' and go back</div>
+				<div class="modal-footer justify-content-center border-0">
+					<input type="hidden" id="redirectOnDiscardUrl" />
+					<button type="button" class="btn btn-light border"
+						data-bs-dismiss="modal" onclick="discard()">Discard</button>
+					<button type="button" class="btn btn-primary ms-3"
+						onclick="saveChangesAndMove()">Save changes</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--How to Edit Modal  -->
+	<div class="modal fade" id="howToEditModal" tabindex="-1"
+		aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content rounded-1">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="exampleModalLabel">How to
+						Edit</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="ratio ratio-16x9">
+						<iframe
+							src="https://www.youtube.com/embed/JG4NZiRzHX4?si=MBzd_PCVeYSRiF5w"
+							title="YouTube video player" frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							allowfullscreen></iframe>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<script>
+		const resumeId = 208615;
+		const tid = 4;
+		const pyTemplateUrl = "https:\/\/tudoapis.callupapp.co";
+		const planDetails = {"planType":"gold","referenceNo":"PLR0000527980","balanceResume":1,"totalResume":1,"usedResumes":0,"status":"active","coverLetter":1,"roleQuestions":1,"faqs":1,"companyInsight":1,"salaryTips":1,"dressConductTips":1,"mistakesToAvoid":1,"templates":[0]};
+
+		const freePremiumPlanDetails = {"planType":"premium","referenceNo":"SPLR0000527930","balanceResume":10,"totalResume":10,"usedResumes":0,"status":"active","coverLetter":1,"roleQuestions":1,"faqs":1,"companyInsight":1,"salaryTips":1,"dressConductTips":1,"mistakesToAvoid":1,"templates":[0]};
+		const goldPlanDetails = {"planType":"gold","referenceNo":"PLR0000527980","balanceResume":1,"totalResume":1,"usedResumes":0,"status":"active","coverLetter":1,"roleQuestions":1,"faqs":1,"companyInsight":1,"salaryTips":1,"dressConductTips":1,"mistakesToAvoid":1,"templates":[0]};
+
+		const planType = "free";
+		const nextJsPreveiwLinks="";
+
+		var hasChanged = false;
+
+		/*$(document).ready(function () {
+			if (planDetails.planType == "free") {
+				$('#editResume').data('ptype', 'fr');
+			} else {
+				$('#editResume').data('attributeName', '');
+			}
+		})*/
+
+		$(document).ready(function () {
+
+			/*if(goldPlanDetails!=null){
+				$('#editResume').data('attributeName', '');
+			}else 
+				*/
+
+			if (planType != null && planType == 'gold') {
+				$('#editResume').data('attributeName', '');
+			} else {
+				if (freePremiumPlanDetails != null && freePremiumPlanDetails.planType == "premium") {
+					$('#editResume').data('attributeName', '');
+				} else {
+
+					$('#editResume').data('ptype', 'fr');
+					$('#resumePreview').addClass('watermark-overlay')
+				}
+			}
+
+
+
+
+		})
+
+
+		document.addEventListener('paste', () => {
+			setHasChanged(true)
+		})
+
+		$('#editResume').on('click', function () {
+			if ($(this).data("ptype") == 'fr') {
+				console.info("Got plan");
+				window.location.href = "/payments/paymentPlan?q=edit";
+				return;
+			}
+		});
+
+		document.addEventListener('change', function (event) {
+			setHasChanged(true)
+		});
+
+		$(document).on('input', 'input', function () {
+			setHasChanged(true)
+		})
+
+		function goBack() {
+			let ptype = $('#editResume').data('ptype')
+			if (ptype == 'fr') {
+				setHasChanged(false)
+			}
+			let redirectOnDiscardUrl = `/resume/dashboard?resumeId=${resumeId}`
+			if (hasChanged) {
+				$("#redirectOnDiscardUrl").val(redirectOnDiscardUrl)
+				$("#unSavedDataPromptModal").modal("show")
+			} else {
+				window.location.href = redirectOnDiscardUrl
+			}
+		}
+
+		function discard() {
+			let redirectOnDiscardUrl = $("#redirectOnDiscardUrl").val()
+			window.location.href = redirectOnDiscardUrl
+		}
+
+		function saveChangesAndMove() {
+			updateResumeData('bymodal')
+		}
+
+		$('.accordion-item').on('shown.bs.collapse', function (e) {
+			var $target = $(e.target);
+			$target.find('.card-header button').focus();
+		});
+
+		function showResume() {
+			$('#resumePreviewModal').modal("show")
+			
+			if (nextJsPreveiwLinks != null && nextJsPreveiwLinks != "") {
+				
+				let html = '<iframe  src="' + nextJsPreveiwLinks + '" id="previewIframe" width="100%" >'
+				$("#resumePreview").html(html);
+				
+			}else{
+				const session = {"USER_SESSION_OBJECT":{"userId":225920,"email":null,"username":null,"firstName":"Priyansh","lastName":"Srivastava","profileImage":null,"fullName":"Priyansh Srivastava","ssoId":"2301e74e-8646-4542-8341-240371f5d428","mobile":8423989855}};
+				let userId = session.USER_SESSION_OBJECT.userId
+				let resumeUrl = `${pyTemplateUrl}/getResumePreview?q=${resumeId}&t=${tid}&u=${userId}&s=web`;
+				$("#resumePreview").load(resumeUrl);
+			}
+			
+			
+		}
+
+		$("#previewResume").click(function () {
+			let ptype = $('#editResume').data('ptype')
+			if (ptype == 'fr') {
+				setHasChanged(false)
+			}
+			if (hasChanged) {
+				updateResumeData('preview')
+			} else {
+				showResume()
+			}
+		})
+
+		function setHasChanged(val) {
+			hasChanged = val;
+			if (hasChanged) {
+				$("#saveBtn").addClass("d-flex")
+				$("#saveBtn").removeClass("d-none")
+			} else {
+				$("#saveBtn").addClass("d-none")
+				$("#saveBtn").removeClass("d-flex")
+			}
+
+
+		}
+
+		$("#previewResumeBtn").click(() => {
+			let ptype = $('#editResume').data('ptype')
+			if (ptype == 'fr') {
+				setHasChanged(false)
+			}
+			let redirectOnDiscardUrl = `/resume/preview-resume?r=${resumeId}&t=${tid}`
+			if (hasChanged) {
+				$("#redirectOnDiscardUrl").val(redirectOnDiscardUrl)
+				$("#unSavedDataPromptModal").modal("show")
+			} else {
+				window.location.href = redirectOnDiscardUrl
+			}
+
+		})
+
+		$("#downloadResumeBtn").click(() => {
+			let ptype = $('#editResume').data('ptype')
+			if (ptype == 'fr') {
+				setHasChanged(false)
+			}
+			let redirectOnDiscardUrl = `/resume/download?resumeId=${resumeId}&templateId=${tid}`
+			if (hasChanged) {
+				$("#redirectOnDiscardUrl").val(redirectOnDiscardUrl)
+				$("#unSavedDataPromptModal").modal("show")
+			} else {
+				window.location.href = redirectOnDiscardUrl
+			}
+
+		})
+
+	</script>
+	<script src="/js/edit.js"></script>
+	<script src="/js/editValidation.js"></script>
+</body>
+
+</html>

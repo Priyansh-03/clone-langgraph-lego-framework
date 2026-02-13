@@ -1,0 +1,166 @@
+%%%%%%%%%%%%%%%%%
+% AltaCV — Fully Variable-Driven, LLM-Safe
+% Fixed & Production-Ready
+%%%%%%%%%%%%%%%%%
+
+% =========================
+% LLM-INJECTED VARIABLES
+% =========================
+
+\newcommand{\FULLNAME}{{{{{{{{{{{{FULL_NAME}}}}}}}}}}}}
+\newcommand{\TAGLINE}{{{{{{{{{{{{TAGLINE}}}}}}}}}}}}
+
+\newcommand{\EMAIL}{{{{{{{{{{{{EMAIL}}}}}}}}}}}}
+\newcommand{\PHONE}{{{{{{{{{{{{PHONE}}}}}}}}}}}}
+\newcommand{\ADDRESS}{{{{{{{{{{{{ADDRESS}}}}}}}}}}}}
+\newcommand{\LOCATION}{{{{{{{{{{{{LOCATION}}}}}}}}}}}}
+\newcommand{\WEBSITE}{{{{{{{{{{{{WEBSITE}}}}}}}}}}}}
+
+\newcommand{\TWITTERHANDLE}{{{{{{{{{{{{TWITTER_HANDLE}}}}}}}}}}}}
+\newcommand{\LINKEDINID}{{{{{{{{{{{{LINKEDIN_ID}}}}}}}}}}}}
+\newcommand{\GITHUBID}{{{{{{{{{{{{GITHUB_ID}}}}}}}}}}}}
+\newcommand{\GITLABID}{{{{{{{{{{{{GITLAB_ID}}}}}}}}}}}}
+\newcommand{\ORCIDID}{{{{{{{{{{{{ORCID}}}}}}}}}}}}
+
+\newcommand{\MASTODONHANDLE}{{{{{{{{{{{{MASTODON_HANDLE}}}}}}}}}}}}
+\newcommand{\MASTODONURL}{{{{{{{{{{{{MASTODON_URL}}}}}}}}}}}}
+
+\newcommand{\AUTHORLAST}{{{{{{{{{{{{LAST_NAME}}}}}}}}}}}}
+\newcommand{\AUTHORFIRST}{{{{{{{{{{{{FIRST_NAME}}}}}}}}}}}}
+\newcommand{\AUTHORMIDDLE}{{{{{{{{{{{{MIDDLE_NAME}}}}}}}}}}}}
+
+% Structured LaTeX blocks (must be valid LaTeX)
+\newcommand{\EXPERIENCEENTRIES}{{{{{{{{{{{{EXPERIENCE_ENTRIES}}}}}}}}}}}}
+\newcommand{\PROJECTENTRIES}{{{{{{{{{{{{PROJECT_ENTRIES}}}}}}}}}}}}
+\newcommand{\WHEELCHARTDATA}{{{{{{{{{{{{WHEELCHART_DATA}}}}}}}}}}}}
+\newcommand{\ACHIEVEMENTS}{{{{{{{{{{{{ACHIEVEMENTS}}}}}}}}}}}}
+\newcommand{\STRENGTHTAGS}{{{{{{{{{{{{STRENGTHS_TAGS}}}}}}}}}}}}
+\newcommand{\TECHSKILLTAGS}{{{{{{{{{{{{TECHNICAL_SKILLS_TAGS}}}}}}}}}}}}
+\newcommand{\LANGUAGES}{{{{{{{{{{{{LANGUAGE_ENTRIES}}}}}}}}}}}}
+\newcommand{\EDUCATIONENTRIES}{{{{{{{{{{{{EDUCATION_ENTRIES}}}}}}}}}}}}
+\newcommand{\REFEREES}{{{{{{{{{{{{REFEREE_ENTRIES}}}}}}}}}}}}
+\newcommand{\LIFEPHILOSOPHY}{{{{{{{{{{{{LIFE_PHILOSOPHY}}}}}}}}}}}}
+
+% =========================
+% DOCUMENT
+% =========================
+
+\documentclass[10pt,a4paper,withhyper]{altacv}
+
+\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.2cm}
+\usepackage{paracol}
+
+\iftutex
+  \setmainfont{Roboto Slab}
+  \setsansfont{Lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage[rm]{roboto}
+  \usepackage[defaultsans]{lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+% Colors
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\definecolor{DarkPastelRed}{HTML}{450808}
+\definecolor{PastelRed}{HTML}{8F0D0D}
+\definecolor{GoldenEarth}{HTML}{E7D192}
+
+\colorlet{name}{black}
+\colorlet{tagline}{PastelRed}
+\colorlet{heading}{DarkPastelRed}
+\colorlet{headingrule}{GoldenEarth}
+\colorlet{subheading}{PastelRed}
+\colorlet{accent}{PastelRed}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\renewcommand{\namefont}{\Huge\rmfamily\bfseries}
+\renewcommand{\personalinfofont}{\footnotesize}
+\renewcommand{\cvsectionfont}{\LARGE\rmfamily\bfseries}
+\renewcommand{\cvsubsectionfont}{\large\bfseries}
+
+\renewcommand{\cvItemMarker}{{\small\textbullet}}
+\renewcommand{\cvRatingMarker}{\faCircle}
+
+% Publications
+\input{pubs-num}
+\addbibresource{sample.bib}
+
+\begin{document}
+
+\name{\FULLNAME}
+\tagline{\TAGLINE}
+\photoR{2.8cm}{Globe_High}
+
+\personalinfo{
+  \email{\EMAIL}
+  \phone{\PHONE}
+  \mailaddress{\ADDRESS}
+  \location{\LOCATION}
+  \homepage{\WEBSITE}
+  \xtwitter{\TWITTERHANDLE}
+  \linkedin{\LINKEDINID}
+  \github{\GITHUBID}
+  \orcid{\ORCIDID}
+
+  \NewInfoField{gitlab}{\faGitlab}[https://gitlab.com/]
+  \gitlab{\GITLABID}
+
+  \NewInfoField*{mastodon}{\faMastodon}
+  \mastodon{\MASTODONHANDLE}{\MASTODONURL}
+}
+
+\makecvheader
+\columnratio{0.6}
+
+\begin{paracol}{2}
+
+\cvsection{Experience}
+\EXPERIENCEENTRIES
+
+\cvsection{Projects}
+\PROJECTENTRIES
+
+\cvsection{A Day of My Life}
+\wheelchart{1.5cm}{0.5cm}{\WHEELCHARTDATA}
+
+\newpage
+
+\cvsection{Publications}
+\mynames{{\AUTHORLAST}/{\AUTHORFIRST}\bibnamedelima \AUTHORMIDDLE}
+\nocite{*}
+
+\printbibliography[heading=pubtype,title={Books},type=book]
+\divider
+\printbibliography[heading=pubtype,title={Journal Articles},type=article]
+\divider
+\printbibliography[heading=pubtype,title={Conference Proceedings},type=inproceedings]
+
+\switchcolumn
+
+\cvsection{My Life Philosophy}
+\begin{quote}
+``\LIFEPHILOSOPHY''
+\end{quote}
+
+\cvsection{Most Proud Of}
+\ACHIEVEMENTS
+
+\cvsection{Strengths}
+\STRENGTHTAGS
+\divider\smallskip
+\TECHSKILLTAGS
+
+\cvsection{Languages}
+\LANGUAGES
+
+\cvsection{Education}
+\EDUCATIONENTRIES
+
+\cvsection{Referees}
+\REFEREES
+
+\end{paracol}
+\end{document}

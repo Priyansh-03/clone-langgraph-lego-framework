@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Tailoring Pipeline - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .pipeline {
+            display: grid;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stage {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stage:hover {
+            transform: translateY(-5px);
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stage-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .stage-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .stage-content {
+            color: #555;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .file-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-card:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .file-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .file-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+
+        .file-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .stats {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .stats h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .tech-stack {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            opacity: 0.9;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 30px;
+            color: white;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>🚀 Resume Tailoring Pipeline</h1>
+            <p>End-to-End Intelligent Resume Optimization System</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats">
+            <h2>Pipeline Results</h2>
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Job Descriptions Processed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Tailored Resumes Generated</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Output Files (HTML + PDF)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Diff Reports Created</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipeline Stages -->
+        <div class="pipeline">
+            <!-- Stage 1: Input -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-number">1</div>
+                    <div class="stage-title">Input: Resume & Job Descriptions</div>
+                </div>
+                <div class="stage-content">
+                    <p>The pipeline starts with your original resume PDF and multiple job descriptions from a JSON file.
+                    </p>
+                    <div class="file-grid">
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">Priyansh_Srivastava_CV.pdf</div>
+                            <div class="file-desc">Original Resume (Input)</div>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/Priyansh_Srivastava_CV_original.json">
+                                <div class="file-icon">📋</div>
+                                <div class="file-name">original.json</div>
+                                <div class="file-desc">Parsed Resume Data</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">💼</div>
+                            <div class="file-name">custom.json</div>
+                            <div class="file-desc">4 Job Descriptions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- Stage 2: Tailoring -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-number">2</div>
+                    <div class="stage-title">Intelligent Tailoring</div>
+                </div>
+                <div class="stage-content">
+                    <p>AI-powered tailoring engine adapts your resume for each job while preserving facts and original
+                        context.</p>
+                    <ul style="margin-top: 15px; margin-left: 20px; color: #555;">
+                        <li><strong>Context-Preserving:</strong> Keeps original activities intact</li>
+                        <li><strong>Keyword Enhancement:</strong> Adds relevant technical terms</li>
+                        <li><strong>Evidence-Based:</strong> Only adds skills supported by experience</li>
+                        <li><strong>Factual Integrity:</strong> Never changes job titles, dates, companies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- Stage 3: Outputs -->
+            <div class="stage">
+                <div class="stage-header">
+                    <div class="stage-number">3</div>
+                    <div class="stage-title">Generated Outputs</div>
+                </div>
+                <div class="stage-content">
+                    <p>For each job, the system generates tailored JSON, diff reports, and professional resumes in both
+                        HTML and PDF formats.</p>
+
+                    <h3 style="margin-top: 25px; margin-bottom: 15px; color: #2c3e50;">Job 1: Senior AI Engineer</h3>
+                    <div class="file-grid">
+                        <div class="file-card">
+                            <a href="results/tailoring/job1_tailored.json">
+                                <div class="file-icon">📝</div>
+                                <div class="file-name">job1_tailored.json</div>
+                                <div class="file-desc">Tailored Resume Data</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job1_diff.md">
+                                <div class="file-icon">🔍</div>
+                                <div class="file-name">job1_diff.md</div>
+                                <div class="file-desc">Change Report</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job1_resume.html">
+                                <div class="file-icon">🌐</div>
+                                <div class="file-name">job1_resume.html</div>
+                                <div class="file-desc">HTML Resume</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job1_resume.pdf">
+                                <div class="file-icon">📑</div>
+                                <div class="file-name">job1_resume.pdf</div>
+                                <div class="file-desc">PDF Resume</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 25px; margin-bottom: 15px; color: #2c3e50;">Job 2: AIML Intern</h3>
+                    <div class="file-grid">
+                        <div class="file-card">
+                            <a href="results/tailoring/job2_tailored.json">
+                                <div class="file-icon">📝</div>
+                                <div class="file-name">job2_tailored.json</div>
+                                <div class="file-desc">Tailored Resume Data</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job2_diff.md">
+                                <div class="file-icon">🔍</div>
+                                <div class="file-name">job2_diff.md</div>
+                                <div class="file-desc">Change Report</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job2_resume.html">
+                                <div class="file-icon">🌐</div>
+                                <div class="file-name">job2_resume.html</div>
+                                <div class="file-desc">HTML Resume</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job2_resume.pdf">
+                                <div class="file-icon">📑</div>
+                                <div class="file-name">job2_resume.pdf</div>
+                                <div class="file-desc">PDF Resume</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 25px; margin-bottom: 15px; color: #2c3e50;">Job 3: DevOps Engineer</h3>
+                    <div class="file-grid">
+                        <div class="file-card">
+                            <a href="results/tailoring/job3_tailored.json">
+                                <div class="file-icon">📝</div>
+                                <div class="file-name">job3_tailored.json</div>
+                                <div class="file-desc">Tailored Resume Data</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job3_diff.md">
+                                <div class="file-icon">🔍</div>
+                                <div class="file-name">job3_diff.md</div>
+                                <div class="file-desc">Change Report</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job3_resume.html">
+                                <div class="file-icon">🌐</div>
+                                <div class="file-name">job3_resume.html</div>
+                                <div class="file-desc">HTML Resume</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job3_resume.pdf">
+                                <div class="file-icon">📑</div>
+                                <div class="file-name">job3_resume.pdf</div>
+                                <div class="file-desc">PDF Resume</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 25px; margin-bottom: 15px; color: #2c3e50;">Job 4: Sales Manager</h3>
+                    <div class="file-grid">
+                        <div class="file-card">
+                            <a href="results/tailoring/job4_tailored.json">
+                                <div class="file-icon">📝</div>
+                                <div class="file-name">job4_tailored.json</div>
+                                <div class="file-desc">Tailored Resume Data</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job4_diff.md">
+                                <div class="file-icon">🔍</div>
+                                <div class="file-name">job4_diff.md</div>
+                                <div class="file-desc">Change Report</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job4_resume.html">
+                                <div class="file-icon">🌐</div>
+                                <div class="file-name">job4_resume.html</div>
+                                <div class="file-desc">HTML Resume</div>
+                            </a>
+                        </div>
+                        <div class="file-card">
+                            <a href="results/tailoring/job4_resume.pdf">
+                                <div class="file-icon">📑</div>
+                                <div class="file-name">job4_resume.pdf</div>
+                                <div class="file-desc">PDF Resume</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="tech-stack">
+            <h2 style="color: #2c3e50; margin-bottom: 10px;">Technology Stack</h2>
+            <p style="color: #666; margin-bottom: 20px;">Powered by modern AI and web technologies</p>
+            <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">OpenAI API</span>
+                <span class="tech-tag">Jinja2</span>
+                <span class="tech-tag">HTML/CSS</span>
+                <span class="tech-tag">LaTeX</span>
+                <span class="tech-tag">PDF Generation</span>
+                <span class="tech-tag">JSON Schema</span>
+                <span class="tech-tag">LLM Agents</span>
+                <span class="tech-tag">WeasyPrint</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🎯 Intelligent Resume Tailoring System | Built with ❤️</p>
+        </div>
+    </div>
+</body>
+
+</html>
