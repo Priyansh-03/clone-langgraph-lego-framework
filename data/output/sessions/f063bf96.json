@@ -1,0 +1,61 @@
+[
+  {
+    "session_id": "f063bf96",
+    "message_id": "742fa64d",
+    "timestamp": "2026-02-09T17:18:51.706401",
+    "user_query": {
+      "raw": "deep research on AI agents",
+      "normalized": "comprehensive report on AI agents",
+      "detected_intent": "PIPELINE"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request for 'deep research on AI agents' involves synthesizing complex topic information, which maps directly to the DeepResearchAgent. (Override: Missing context ['topic'])"
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "report_content"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 12649,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null
+      }
+    ],
+    "final_output": {
+      "capability": "report",
+      "output_ref": "context:report_content",
+      "rendered_text": "Research Report Generated"
+    }
+  }
+]

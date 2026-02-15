@@ -1,0 +1,329 @@
+[
+  {
+    "session_id": "0015290a",
+    "message_id": "9a650ead",
+    "timestamp": "2026-02-09T17:44:57.127415",
+    "user_query": {
+      "raw": "Research on AI Agents and write my linkedin profile including all headline, about , etc and also prepare my resume according to my linkedin profile that will be made, and i want you tell me current temprature in gurgram and tell me about amitabh bachan",
+      "normalized": "Research on AI Agents, create LinkedIn profile, and prepare resume; also provide current temperature in Gurgaon and info on Amitabh Bachchan",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves multiple steps including research, profile creation, resume preparation, and fetching live data and facts. It requires use of the DeepResearchAgent, LinkedInFormatterAgent, ProfileToResumeAgent, WebSearchAgent which is inherently multi-step and not fully supported by available context."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "report_content",
+        "search_summary",
+        "resume_json",
+        "master_schema_version",
+        "file_path"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 17414,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "report_content": "# AI Agents Report\n\n| Section                            | Description                                                                                                                                                                                                                                                                                                |\n|------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| **1. Introduction to AI Agents**   | AI agents are autonomous entities that observe and interact with their environment using sensors and actuators to achieve specific goals. They leverage artificial intelligence technologies to perform tasks without human intervention, learning and adapting from their experiences. |\n| **2. Types of AI Agents**          | - **Reactive Agents**: Respond to environmental changes without internal state. <br>- **Deliberative Agents**: Use complex models and planning. <br>- **Hybrid Agents**: Combine reactive and deliberative approaches. <br>- **Learning Agents**: Improve their performance over time through learning mechanisms. |\n| **3. Applications of AI Agents**   | AI agents are used in diverse fields such as: <br>- Robotics: Navigation and interaction. <br>- Natural Language Processing: Chatbots and virtual assistants. <br>- Autonomous Vehicles: Self-driving cars. <br>- Healthcare: Patient monitoring and drug discovery.                                       |\n| **4. Key Features of AI Agents**   | - Autonomy: Operate independently without human input. <br>- Interactivity: Communicate with users and other agents. <br>- Adaptability: Adjust to changing environments and scenarios. <br>- Learning: Continuously improve through data analysis and feedback.                                                |\n| **5. Challenges in AI Agent Development** | - Scalability: Handling large-scale applications effectively. <br>- Ethical Considerations: Ensuring responsible decision-making. <br>- Security: Protecting against malicious exploitation. <br>- Real-Time Processing: Managing real-time computations and responses.                                      |\n| **6. Development Tools and Platforms** | Key platforms and tools for AI agent development include: <br>- TensorFlow and PyTorch for deep learning. <br>- ROS (Robot Operating System) for robotics. <br>- Microsoft Bot Framework for building chatbots. <br>- OpenAI Gym for reinforcement learning environments.                                           |\n| **7. Performance Metrics**         | Performance of AI agents can be measured through: <br>- Task Completion Rates: Efficiency in completing assigned tasks. <br>- Learning Speed: Rate of improvement over time. <br>- Robustness: Ability to handle unexpected situations. <br>- Scalability: Performance in scaled-up environments.                |\n| **8. Future Trends**               | - Enhanced Human-AI Collaboration: Improved synergies between humans and AI agents. <br>- General AI Agents: Progress towards more general-purpose AI. <br>- Interdisciplinary Applications: Increased use in various sectors beyond traditional tech. <br>- Ethical AI Development: Prioritizing ethical algorithms and decisions.      |\n| **9. Case Studies**                | - Autonomous Drones: AI agents for aerial photography and surveying. <br>- Virtual Customer Support Agents: AI-driven chatbots handling customer inquiries. <br>- Smart Home Devices: AI agents managing home automation. <br>- Adaptive Learning Platforms: Tailored educational experiences through AI.                       |\n| **10. Conclusion**                 | AI agents represent a significant advancement in technology, providing automation and intelligent solutions across various fields. They continue to evolve, addressing challenges and expanding their capabilities for a more efficient and integrated future.                                                                               |\n\nThis table provides a comprehensive overview of AI agents, emphasizing their significance, applications, challenges, and future prospects in the field."
+        }
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 3413,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "I'm unable to provide real-time data such as the current temperature in Gurgaon. You can check a reliable weather website or app for the latest information."
+        }
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 4105,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "Amitabh Bachchan is a renowned Indian film actor, known for his impactful roles in Hindi cinema and often referred to as the \"Shahenshah of Bollywood.\" With a career spanning over five decades, he has become an iconic figure in Indian cinema and has received numerous accolades, including National Film Awards and international honors. In addition to acting, he has also hosted the popular television quiz show \"Kaun Banega Crorepati.\""
+        }
+      },
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 12351,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "resume_json": {
+            "identity": {
+              "FULL_NAME": "Priyansh Srivastava",
+              "FIRST_NAME": "Priyansh",
+              "LAST_NAME": "Srivastava",
+              "TAGLINE": "",
+              "JOB_TITLE": "",
+              "PHOTO_PATH": ""
+            },
+            "contact": {
+              "EMAIL": "priyansh.sriv03@gmail.com",
+              "PHONE": "+91 8423989855",
+              "LOCATION": "",
+              "WEBSITE": "",
+              "LINKEDIN_ID": "LinkedIn",
+              "GITHUB_ID": "GitHub"
+            },
+            "summary": {
+              "SUMMARY": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development. Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.",
+              "ABOUT_ME": ""
+            },
+            "experience": {
+              "EXPERIENCE_ENTRIES": [
+                {
+                  "title": "AI Engineer Intern",
+                  "company": "Splendid Infotech",
+                  "duration": "May 2025 \u2013 Nov 2025",
+                  "description": [
+                    "Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.",
+                    "Designed Power BI dashboards for sales, product, and workforce performance analytics.",
+                    "Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+                  ]
+                },
+                {
+                  "title": "ML Intern",
+                  "company": "Bharat Intern",
+                  "duration": "Sept 2023 \u2013 Oct 2023",
+                  "description": [
+                    "Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.",
+                    "Built and optimized a wine quality prediction model for automated classification and faster quality assessment."
+                  ]
+                }
+              ],
+              "POSITION_ENTRIES": []
+            },
+            "education": {
+              "EDUCATION_ENTRIES": [
+                {
+                  "degree": "B.Tech \u2013 Computer Science & AI/ML",
+                  "university": "PSIT, Kanpur",
+                  "duration": "2021 \u2013 2025",
+                  "gpa": ""
+                }
+              ],
+              "DEGREE": "B.Tech \u2013 Computer Science & AI/ML",
+              "UNIVERSITY": "PSIT, Kanpur"
+            },
+            "projects_research": {
+              "PROJECT_ENTRIES": [
+                {
+                  "name": "R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant",
+                  "description": "Built a personal AI assistant with real-time human-like conversations using STT, AI logic, and TTS. Enhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing manual effort.",
+                  "url": ""
+                },
+                {
+                  "name": "Aural Odyssey",
+                  "description": "Developed a prototype AI-powered audiobook platform with chatbot-driven interactive storytelling. Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration.",
+                  "url": ""
+                },
+                {
+                  "name": "File Parser (Open Source)",
+                  "description": "Created a Python parser for PDF and TXT files to speed up data extraction. Open-sourced the tool, enabling easy integration into automation workflows. Helped reduce manual extraction time and improved efficiency for developers and end-users.",
+                  "url": ""
+                }
+              ]
+            },
+            "skills": {
+              "TECHNICAL_SKILLS_TAGS": [
+                "Python",
+                "C",
+                "Flutter",
+                "Dart",
+                "Firebase",
+                "Firestore",
+                "SQL",
+                "Git",
+                "Google Colab",
+                "Firebase Studio",
+                "Docker",
+                "Generative AI",
+                "Backend Development",
+                "API Integration",
+                "Object Oriented Programming",
+                "SDLC",
+                "Vibe Coding",
+                "Problem Solving",
+                "Data Structures & Algorithms",
+                "Power BI"
+              ],
+              "SKILLS_LIST": "Python, C, Flutter, Dart, Firebase, Firestore, SQL, Git, Google Colab, Firebase Studio, Docker, Generative AI, Backend Development, API Integration, Object Oriented Programming, SDLC, Vibe Coding, Problem Solving, Data Structures & Algorithms, Power BI",
+              "LANGUAGES": "English"
+            },
+            "certifications": {
+              "CERTIFICATION_ENTRIES": [
+                "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+                "Object-Oriented Programming | Infosys \u2013 2024",
+                "Python Programming Fundamentals | Infosys \u2013 2023"
+              ]
+            },
+            "achievements": {
+              "ACHIEVEMENT_ENTRIES": []
+            }
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      {
+        "agent_name": "LinkedInFormatterAgent",
+        "status": "success",
+        "duration_ms": 11048,
+        "input_capabilities": [
+          "resume_json"
+        ],
+        "output_capabilities": [
+          "text_content"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "text_content": "## LinkedIn Profile for Priyansh Srivastava\n\n### HEADLINE\nAI Visionary | Crafting Scalable, Innovative Solutions | Backend & Frontend Development Maestro | Aspiring AI Engineer\n\n### ABOUT\nAs an aspiring AI Engineer with a deep-rooted passion for creating backend technologies and generative AI-powered applications, I thrive at the intersection of innovation and problem-solving. Harnessing my expertise in data structures and algorithms, I am dedicated to building efficient, scalable solutions that propel technology forward.\n\n- **Backend Development & API Integration:** Proficient in creating robust backends with Python and integrating APIs seamlessly into scalable projects.\n- **Generative AI Applications:** Skilled in developing AI-driven tools that foster automation and improve user experience.\n- **Project Expertise:** Led the creation of personal AI assistants and audiobook platforms, elevating human-computer interaction with AI logic.\n- **Machine Learning Proficiency:** Experience in constructing data-driven models for predictions and classification.\n- **Efficient Problem Solver:** Strong analytical capabilities in devising algorithms and pulling patterns from complex datasets.\n\nI invite you to connect as I explore opportunities to collaborate on cutting-edge AI and tech developments.\n\n### EXPERIENCE\n\n**AI Engineer Intern**\n- Splendid Infotech\n- May 2025 \u2013 Nov 2025\n- Location: [Not specified]\n\nSpearheaded tools and integrations that significantly enhanced automation and analytics capabilities.\n- Engineered an automated Meta Ads campaign tool, boosting efficiency and reducing manual efforts.\n- Designed comprehensive Power BI dashboards, turning sales and performance data into actionable insights.\n- Pioneered AI-powered calling agent integration with VAPI, optimizing speech recognition and real-time interactions.\n\n**ML Intern**\n- Bharat Intern\n- Sept 2023 \u2013 Oct 2023\n- Location: [Not specified]\n\nContributed to the development and optimization of machine learning models to improve accuracy and processing speed.\n- Developed a precise machine learning model for increased property valuation accuracy through house price prediction.\n- Built an optimized wine quality prediction model, facilitating automated classification and speeding up the quality assurance process.\n\n### EDUCATION\n\n**B.Tech \u2013 Computer Science & AI/ML**\n- PSIT, Kanpur\n- Duration: 2021 \u2013 2025\n\n### PROJECTS\n\n- **R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant:** Digital assistant enabling seamless human-like dialogue and task automation.\n- **Aural Odyssey:** AI-powered audiobook platform fostering interactive storytelling with TTS and Firebase-based UI design.\n- **File Parser (Open Source):** An efficient Python parser for PDF and TXT data extraction, reducing manual data handling time.\n\n### SKILLS\n- **Technical Skills:** Python, Backend Development, API Integration, Generative AI, Machine Learning, Object-Oriented Programming, SDLC\n- **Development Tools:** Docker, Git, Firebase, Google Colab, Power BI\n- **Programming Languages:** C, Dart, Flutter\n- **Problem-Solving:** Data Structures & Algorithms, Vibe Coding\n\n### CERTIFICATIONS\n- Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025\n- Object-Oriented Programming | Infosys \u2013 2024\n- Python Programming Fundamentals | Infosys \u2013 2023\n\nLanguages: English\n\n---\n\nConnect with Priyansh Srivastava on [LinkedIn](https://www.linkedin.com) or explore his work further on his [GitHub](https://github.com)."
+        }
+      },
+      {
+        "agent_name": "ProfileToResumeAgent",
+        "status": "success",
+        "duration_ms": 2869,
+        "input_capabilities": [
+          "text_content"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "resume_json": {
+            "name": "Priyansh Srivastava",
+            "email": "",
+            "phone": "",
+            "skills": [
+              "Python",
+              "Backend Development",
+              "API Integration",
+              "Generative AI",
+              "Machine Learning",
+              "Object-Oriented Programming",
+              "SDLC",
+              "Docker",
+              "Git",
+              "Firebase",
+              "Google Colab",
+              "Power BI",
+              "C",
+              "Dart",
+              "Flutter",
+              "Data Structures & Algorithms",
+              "Vibe Coding"
+            ],
+            "experience": [
+              {
+                "company": "Splendid Infotech",
+                "role": "AI Engineer Intern",
+                "duration": "May 2025 \u2013 Nov 2025",
+                "description": [
+                  "Spearheaded tools and integrations that significantly enhanced automation and analytics capabilities.",
+                  "Engineered an automated Meta Ads campaign tool, boosting efficiency and reducing manual efforts.",
+                  "Designed comprehensive Power BI dashboards, turning sales and performance data into actionable insights.",
+                  "Pioneered AI-powered calling agent integration with VAPI, optimizing speech recognition and real-time interactions."
+                ]
+              },
+              {
+                "company": "Bharat Intern",
+                "role": "ML Intern",
+                "duration": "Sept 2023 \u2013 Oct 2023",
+                "description": [
+                  "Contributed to the development and optimization of machine learning models to improve accuracy and processing speed.",
+                  "Developed a precise machine learning model for increased property valuation accuracy through house price prediction.",
+                  "Built an optimized wine quality prediction model, facilitating automated classification and speeding up the quality assurance process."
+                ]
+              }
+            ],
+            "education": {
+              "degree": "B.Tech \u2013 Computer Science & AI/ML",
+              "institution": "PSIT, Kanpur",
+              "duration": "2021 \u2013 2025"
+            }
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      {
+        "agent_name": "JsonToFileAgent",
+        "status": "success",
+        "duration_ms": 2767,
+        "input_capabilities": [
+          "resume_json",
+          "output_format"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "file_path"
+        ],
+        "output_ref": "results/text/resume.txt",
+        "output_data": {
+          "text_content": "**Name:** Priyansh Srivastava\n\n---\n\n**Skills:**\n- Python\n- Backend Development\n- API Integration\n- Generative AI\n- Machine Learning\n- Object-Oriented Programming\n- SDLC\n- Docker\n- Git\n- Firebase\n- Google Colab\n- Power BI\n- C\n- Dart\n- Flutter\n- Data Structures & Algorithms\n- Vibe Coding\n\n---\n\n**Experience:**\n\n**Splendid Infotech**  \n*Role:* AI Engineer Intern  \n*Duration:* May 2025 \u2013 Nov 2025  \n*Description:*\n- Spearheaded tools and integrations that significantly enhanced automation and analytics capabilities.\n- Engineered an automated Meta Ads campaign tool, boosting efficiency and reducing manual efforts.\n- Designed comprehensive Power BI dashboards, turning sales and performance data into actionable insights.\n- Pioneered AI-powered calling agent integration with VAPI, optimizing speech recognition and real-time interactions.\n\n**Bharat Intern**  \n*Role:* ML Intern  \n*Duration:* Sept 2023 \u2013 Oct 2023  \n*Description:*\n- Contributed to the development and optimization of machine learning models to improve accuracy and processing speed.\n- Developed a precise machine learning model for increased property valuation accuracy through house price prediction.\n- Built an optimized wine quality prediction model, facilitating automated classification and speeding up the quality assurance process.\n\n---\n\n**Education:**\n\n**Degree:** B.Tech \u2013 Computer Science & AI/ML  \n**Institution:** PSIT, Kanpur  \n**Duration:** 2021 \u2013 2025",
+          "file_path": "results/text/resume.txt"
+        }
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "results/text/resume.txt",
+      "rendered_text": "File Generated"
+    }
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "session_id": "28af9da2",
+    "message_id": "feb0a696",
+    "timestamp": "2026-02-10T11:56:49.822324",
+    "user_query": {
+      "raw": "--help",
+      "normalized": "--help command request for assistance",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "Generic help requests typically require an overview or explanation involving multiple agents, not a single direct action."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ]
+    },
+    "agents": [],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "input_resume/Priyansh_Srivastava_CV.pdf",
+      "rendered_text": "File Generated"
+    }
+  }
+]

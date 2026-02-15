@@ -1,0 +1,47 @@
+[
+  {
+    "session_id": "a7d92c95",
+    "message_id": "8f102452",
+    "timestamp": "2026-02-09T17:20:26.455861",
+    "user_query": {
+      "raw": "tell me the weather in jaipur",
+      "normalized": "current weather in Jaipur",
+      "detected_intent": "FACT_SEARCH"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request is for live data (current weather), best handled by WebSearchAgent. No additional context from resume data is needed. (Override: Missing context ['query'])"
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ]
+    },
+    "agents": [],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

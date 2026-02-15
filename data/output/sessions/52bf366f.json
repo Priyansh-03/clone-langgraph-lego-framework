@@ -1,0 +1,156 @@
+[
+  {
+    "session_id": "52bf366f",
+    "message_id": "2dd4df83",
+    "timestamp": "2026-02-09T17:39:36.656057",
+    "user_query": {
+      "raw": "Research on AI Agents and write my linkedin profile including all headline, about , etc and also prepare my resume according to my linkedin profile that will be made, and i want you tell me current temprature in gurgram and tell me about amitabh bachan",
+      "normalized": "Research AI Agents, create LinkedIn profile, prepare resume from LinkedIn profile, find current temperature in Gurugram, information on Amitabh Bachchan.",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves multiple actions including research, profile writing, and resume preparation. It also includes two separate factual queries. The tasks require multiple steps and available context is not sufficient for a direct call."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "report_content",
+        "search_summary",
+        "resume_json",
+        "master_schema_version",
+        "file_path",
+        "pdf_path"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 14846,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 3381,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 6480,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 19327,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "LinkedInFormatterAgent",
+        "status": "success",
+        "duration_ms": 15071,
+        "input_capabilities": [
+          "resume_json"
+        ],
+        "output_capabilities": [
+          "text_content"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "ProfileToResumeAgent",
+        "status": "success",
+        "duration_ms": 3765,
+        "input_capabilities": [
+          "text_content"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "JsonToFileAgent",
+        "status": "success",
+        "duration_ms": 3378,
+        "input_capabilities": [
+          "resume_json",
+          "output_format"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "file_path"
+        ],
+        "output_ref": "results/text/resume.txt"
+      },
+      {
+        "agent_name": "TextToPdfAgent",
+        "status": "success",
+        "duration_ms": 60,
+        "input_capabilities": [
+          "text_content",
+          "output_filename"
+        ],
+        "output_capabilities": [
+          "pdf_path"
+        ],
+        "output_ref": "results/pdf/resume.pdf"
+      }
+    ],
+    "final_output": {
+      "capability": "pdf",
+      "output_ref": "results/pdf/resume.pdf",
+      "rendered_text": "PDF Generated"
+    }
+  }
+]

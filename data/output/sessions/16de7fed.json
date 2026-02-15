@@ -1,0 +1,141 @@
+[
+  {
+    "msg_id": "675af2e6",
+    "timestamp": "2026-02-09T16:47:08.539435",
+    "user_query": "Parse my resume",
+    "routing": {
+      "type": "direct_call",
+      "agent": "ResumeParserAgent",
+      "reasoning": "The request is a single, unambiguous operation that requires parsing raw resume text into JSON. The necessary context 'resume_text' is available, making it a direct call for the ResumeParserAgent."
+    },
+    "plan": [],
+    "execution": {
+      "status": "success",
+      "agents_used": [
+        "ResumeParserAgent"
+      ],
+      "outputs": {
+        "ResumeParserAgent": {
+          "resume_json": {
+            "identity": {
+              "FULL_NAME": "Priyansh Srivastava",
+              "FIRST_NAME": "Priyansh",
+              "LAST_NAME": "Srivastava",
+              "TAGLINE": "",
+              "JOB_TITLE": "AI Engineer",
+              "PHOTO_PATH": ""
+            },
+            "contact": {
+              "EMAIL": "priyansh.sriv03@gmail.com",
+              "PHONE": "+91 8423989855",
+              "LOCATION": "",
+              "WEBSITE": "",
+              "LINKEDIN_ID": "LinkedIn",
+              "GITHUB_ID": "GitHub"
+            },
+            "summary": {
+              "SUMMARY": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development. Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.",
+              "ABOUT_ME": ""
+            },
+            "experience": {
+              "EXPERIENCE_ENTRIES": [
+                {
+                  "title": "AI Engineer Intern",
+                  "company": "Splendid Infotech",
+                  "duration": "May 2025 \u2013 Nov 2025",
+                  "description": [
+                    "Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.",
+                    "Designed Power BI dashboards for sales, product, and workforce performance analytics.",
+                    "Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+                  ]
+                },
+                {
+                  "title": "ML Intern",
+                  "company": "Bharat Intern",
+                  "duration": "Sept 2023 \u2013 Oct 2023",
+                  "description": [
+                    "Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.",
+                    "Built and optimized a wine quality prediction model for automated classification and faster quality assessment."
+                  ]
+                }
+              ],
+              "POSITION_ENTRIES": []
+            },
+            "education": {
+              "EDUCATION_ENTRIES": [
+                {
+                  "degree": "B.Tech \u2013 Computer Science & AI/ML",
+                  "university": "PSIT, Kanpur",
+                  "duration": "2021 \u2013 2025",
+                  "gpa": ""
+                }
+              ],
+              "DEGREE": "B.Tech \u2013 Computer Science & AI/ML",
+              "UNIVERSITY": "PSIT, Kanpur"
+            },
+            "projects_research": {
+              "PROJECT_ENTRIES": [
+                {
+                  "name": "R.A.D.H.A.",
+                  "description": "Built a personal AI assistant with real-time human-like conversations using STT, AI logic, and TTS. Enhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing manual effort.",
+                  "url": ""
+                },
+                {
+                  "name": "Aural Odyssey",
+                  "description": "Developed a prototype AI-powered audiobook platform with chatbot-driven interactive storytelling. Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration.",
+                  "url": ""
+                },
+                {
+                  "name": "File Parser (Open Source)",
+                  "description": "Created a Python parser for PDF and TXT files to speed up data extraction. Open-sourced the tool, enabling easy integration into automation workflows. Helped reduce manual extraction time and improved efficiency for developers and end-users.",
+                  "url": ""
+                }
+              ]
+            },
+            "skills": {
+              "TECHNICAL_SKILLS_TAGS": [
+                "Python",
+                "C",
+                "Flutter",
+                "Dart",
+                "Firebase",
+                "Firestore",
+                "SQL",
+                "Git",
+                "Google Colab",
+                "Firebase Studio",
+                "Docker",
+                "Generative AI",
+                "LLMs",
+                "Prompt Engineering",
+                "Fine Tuning",
+                "Backend Development",
+                "API Integration",
+                "Object Oriented Programming",
+                "SDLC",
+                "Vibe Coding",
+                "Problem Solving",
+                "Data Structures & Algorithms",
+                "Power BI"
+              ],
+              "SKILLS_LIST": "Python, C, Flutter, Dart, Firebase, Firestore, SQL, Git, Google Colab, Firebase Studio, Docker, Generative AI, LLMs, Prompt Engineering, Fine Tuning, Backend Development, API Integration, Object Oriented Programming, SDLC, Vibe Coding, Problem Solving, Data Structures & Algorithms, Power BI",
+              "LANGUAGES": ""
+            },
+            "certifications": {
+              "CERTIFICATION_ENTRIES": [
+                "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+                "Object-Oriented Programming | Infosys \u2013 2024",
+                "Python Programming Fundamentals | Infosys \u2013 2023"
+              ]
+            },
+            "achievements": {
+              "ACHIEVEMENT_ENTRIES": []
+            }
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      "error": null
+    }
+  }
+]

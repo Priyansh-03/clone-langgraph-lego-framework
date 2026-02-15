@@ -1,0 +1,47 @@
+[
+  {
+    "session_id": "f0300443",
+    "message_id": "8e39c82a",
+    "timestamp": "2026-02-09T17:18:24.872934",
+    "user_query": {
+      "raw": "tell me the weather in jaipur",
+      "normalized": "current weather in Jaipur",
+      "detected_intent": "FACT_SEARCH"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "This request seeks live data about the weather in Jaipur, which is handled by the WebSearchAgent. (Override: Missing context ['query'])"
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ]
+    },
+    "agents": [],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

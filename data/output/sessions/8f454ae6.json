@@ -1,0 +1,124 @@
+[
+  {
+    "session_id": "8f454ae6",
+    "message_id": "e27ba151",
+    "timestamp": "2026-02-10T12:03:56.488960",
+    "user_query": {
+      "raw": "Evaluate my resume for the job",
+      "normalized": "Evaluate resume for job match",
+      "detected_intent": "PIPELINE"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request requires both parsing the resume and comparing it to a job description, involving multiple operations. With no available context, it cannot be handled by a single direct call."
+    },
+    "context": {
+      "capabilities_before": [],
+      "capabilities_after": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "resume_json",
+        "master_schema_version",
+        "match_percent",
+        "matched_keywords"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 2652,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "resume_json": {
+            "identity": {
+              "FULL_NAME": "",
+              "FIRST_NAME": "",
+              "LAST_NAME": "",
+              "TAGLINE": "",
+              "JOB_TITLE": "",
+              "PHOTO_PATH": ""
+            },
+            "contact": {
+              "EMAIL": "",
+              "PHONE": "",
+              "LOCATION": "",
+              "WEBSITE": "",
+              "LINKEDIN_ID": "",
+              "GITHUB_ID": ""
+            },
+            "summary": {
+              "SUMMARY": "",
+              "ABOUT_ME": ""
+            },
+            "experience": {
+              "EXPERIENCE_ENTRIES": [],
+              "POSITION_ENTRIES": []
+            },
+            "education": {
+              "EDUCATION_ENTRIES": [],
+              "DEGREE": "",
+              "UNIVERSITY": ""
+            },
+            "projects_research": {
+              "PROJECT_ENTRIES": []
+            },
+            "skills": {
+              "TECHNICAL_SKILLS_TAGS": [],
+              "SKILLS_LIST": "",
+              "LANGUAGES": ""
+            },
+            "certifications": {
+              "CERTIFICATION_ENTRIES": []
+            },
+            "achievements": {
+              "ACHIEVEMENT_ENTRIES": []
+            }
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      {
+        "agent_name": "JobMatchEvaluator",
+        "status": "success",
+        "duration_ms": 0,
+        "input_capabilities": [
+          "resume_json",
+          "job_json"
+        ],
+        "output_capabilities": [
+          "match_percent",
+          "matched_keywords"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "match_percent": 50.0,
+          "matched_keywords": [
+            "ai"
+          ]
+        }
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "input_resume/Priyansh_Srivastava_CV.pdf",
+      "rendered_text": "File Generated"
+    }
+  }
+]

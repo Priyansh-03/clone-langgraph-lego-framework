@@ -1,0 +1,64 @@
+[
+  {
+    "session_id": "858bded4",
+    "message_id": "b36d6e3c",
+    "timestamp": "2026-02-10T11:59:30.379254",
+    "user_query": {
+      "raw": "can you write me a poem of 10 lines about earth",
+      "normalized": "Write a 10-line poem about Earth",
+      "detected_intent": "PIPELINE"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves creating content that no current agent is specialized for, so it needs creative involvement which falls outside existing direct-call agents."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 5533,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "I don't have a pre-written poem, but here is an original 10-line poem about Earth:\n\n\"Blue and green, our mother sphere,  \nTeeming life, abundant and dear.  \nMountains rise and rivers flow,  \nIn gentle winds, the wildflowers grow.  \nForests whisper secrets old,  \nStories of resilience, legends bold.  \nOceans vast with azure grace,  \nMirror stars in their embrace.  \nCherished orb, our wondrous home,  \nIn your cradle, through time we roam.\""
+        }
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "input_resume/Priyansh_Srivastava_CV.pdf",
+      "rendered_text": "File Generated"
+    }
+  }
+]

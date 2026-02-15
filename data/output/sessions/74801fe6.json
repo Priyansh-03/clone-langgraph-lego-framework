@@ -1,0 +1,45 @@
+[
+  {
+    "session_id": "74801fe6",
+    "message_id": "87280af8",
+    "timestamp": "2026-02-10T12:04:26.906790",
+    "user_query": {
+      "raw": "Current price of Bitcoin",
+      "normalized": "Get the current price of Bitcoin",
+      "detected_intent": "FACT_SEARCH"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request is for live data and does not involve multi-step processing. WebSearchAgent is suitable for finding current factual information like the price of Bitcoin. (Override: Missing context ['query'])"
+    },
+    "context": {
+      "capabilities_before": [],
+      "capabilities_after": [
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 2042,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "I'm unable to find the current price of Bitcoin from the search results provided. However, you can check a financial news website, cryptocurrency exchange, or use a financial app to find the latest price."
+        }
+      }
+    ],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

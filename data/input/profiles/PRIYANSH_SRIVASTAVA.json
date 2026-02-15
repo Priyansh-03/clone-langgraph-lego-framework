@@ -1,0 +1,148 @@
+{
+    "basics": {
+        "fullName": "PRIYANSH SRIVASTAVA",
+        "role": "ai",
+        "email": "priyansh.sriv03@gmail.com",
+        "phoneNumber": "+91 8423989855",
+        "location": "",
+        "linkedInUrl": "",
+        "dateOfBirth": "",
+        "aboutMe": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development. Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.",
+        "professionalSummary": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development. Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions."
+    },
+    "workExperience": [
+        {
+            "role": "AI Engineer Intern",
+            "organization": "Splendid Infotech",
+            "startDate": "",
+            "endDate": "",
+            "currentlyWorking": false,
+            "location": "",
+            "workDescription": "Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.\nDesigned Power BI dashboards for sales, product, and workforce performance analytics.\nIntegrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+        },
+        {
+            "role": "ML Intern",
+            "organization": "Bharat Intern",
+            "startDate": "",
+            "endDate": "",
+            "currentlyWorking": false,
+            "location": "",
+            "workDescription": "Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.\nBuilt and optimized a wine quality prediction model for automated classification and faster quality assessment."
+        }
+    ],
+    "education": [
+        {
+            "degree": "B.Tech \u2013 Computer Science & AI/ML",
+            "institution": "PSIT, Kanpur",
+            "startDate": "",
+            "endDate": "2021 \u2013 2025",
+            "location": ""
+        }
+    ],
+    "skills": {
+        "technicalSkills": [
+            {
+                "name": "Python"
+            },
+            {
+                "name": "C"
+            },
+            {
+                "name": "Flutter"
+            },
+            {
+                "name": "Dart"
+            },
+            {
+                "name": "Firebase"
+            },
+            {
+                "name": "Firestore"
+            },
+            {
+                "name": "SQL"
+            },
+            {
+                "name": "Git"
+            },
+            {
+                "name": "Google Colab"
+            },
+            {
+                "name": "Firebase Studio"
+            },
+            {
+                "name": "Docker"
+            },
+            {
+                "name": "Generative AI"
+            },
+            {
+                "name": "Backend Development"
+            },
+            {
+                "name": "API Integration"
+            },
+            {
+                "name": "Object Oriented Programming"
+            },
+            {
+                "name": "SDLC"
+            },
+            {
+                "name": "Vibe Coding"
+            },
+            {
+                "name": "Problem Solving"
+            },
+            {
+                "name": "Data Structures & Algorithms"
+            },
+            {
+                "name": "Power BI"
+            }
+        ],
+        "softSkills": [],
+        "coreCompetencies": []
+    },
+    "projects": [
+        {
+            "name": "R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant",
+            "startDate": "",
+            "endDate": "",
+            "description": ""
+        },
+        {
+            "name": "Aural Odyssey",
+            "startDate": "",
+            "endDate": "",
+            "description": ""
+        },
+        {
+            "name": "File Parser",
+            "startDate": "",
+            "endDate": "",
+            "description": ""
+        }
+    ],
+    "certifications": [
+        {
+            "name": "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+            "issuer": "",
+            "date": ""
+        },
+        {
+            "name": "Object-Oriented Programming | Infosys \u2013 2024",
+            "issuer": "",
+            "date": ""
+        },
+        {
+            "name": "Python Programming Fundamentals | Infosys \u2013 2023",
+            "issuer": "",
+            "date": ""
+        }
+    ],
+    "languages": [],
+    "hobbies": [],
+    "status": "pending"
+}

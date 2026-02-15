@@ -1,0 +1,351 @@
+[
+  {
+    "session_id": "42b8d36a",
+    "message_id": "b9a7b9d7",
+    "timestamp": "2026-02-09T17:54:09.571189",
+    "user_query": {
+      "raw": "Research on AI Agents and write my linkedin profile including all headline, about , etc and also prepare my resume according to my linkedin profile that will be made, and i want you tell me current temprature in gurgram and tell me about amitabh bachan",
+      "normalized": "Research on AI Agents, generate LinkedIn profile from findings, create resume from LinkedIn profile, find current temperature in Gurgaon, provide information on Amitabh Bachchan",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves multiple steps including deep research, profile writing, resume creation, live data retrieval, and biography lookup. No single agent can handle all these actions sequentially, and multiple agents will be required. Additionally, the context does not cover all needed inputs like structured JSON for resume preparation, indicating a need for multi-step processing."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "report_content",
+        "search_summary",
+        "resume_json",
+        "master_schema_version",
+        "file_path"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 19787,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "report_content": "# AI Agents Report\n\n| **Section**                | **Information and Key Features**                                                                                                                                                                                  |\n|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| **Introduction**           | AI Agents are software programs designed to perform tasks autonomously or semi-autonomously on behalf of users. They are increasingly being integrated into various sectors such as finance, healthcare, and customer service.                              |\n| **Types of AI Agents**     | AI Agents can be classified into several types, including reactive agents, deliberative agents, hybrid agents, and learning agents. Each type has distinct capabilities, from basic rule-following to advanced decision-making processes.                     |\n| **Core Technologies**      | AI Agents leverage core technologies like machine learning, neural networks, natural language processing, and computer vision to enhance their adaptability and decision-making abilities.                                                                 |\n| **Applications**           | AI Agents are utilized in diverse applications, including personal assistants like Siri and Alexa, automated trading systems in finance, patient monitoring systems in healthcare, and customer support bots in e-commerce.                                  |\n| **Advancements**           | Recent advancements in AI Agents include improved natural language understanding, enhanced contextual awareness, the ability to learn from minimal data, and integration with Internet of Things (IoT) devices for broader functionality.                      |\n| **Benefits**               | The benefits of AI Agents include increased efficiency, 24/7 availability, cost reduction, improved decision-making accuracy, and the ability to handle large volumes of data and interactions simultaneously.                                               |\n| **Challenges**             | The challenges faced by AI Agents include ethical concerns, privacy issues, lack of understanding of nuanced human behavior, potential biases in decision-making, and the need for significant data processing power.                                         |\n| **Future Prospects**       | The future of AI Agents is promising with anticipated improvements in human-computer interaction, autonomous system autonomy, expanded industry adoption, and the development of more sophisticated, self-improving systems.                                     |\n| **Case Studies**           | Notable case studies include Google's DeepMind for healthcare diagnostics, IBM's Watson for business analytics, and OpenAI's Chatbot for customer service, highlighting the transformative impact of AI agents in varied domains.                               |\n| **Conclusion**             | AI Agents are revolutionizing industries by automating tasks, improving decision-making, and providing personalized user experiences. Continued research and development promise further innovations and broader adoption across new sectors.                |"
+        }
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 2649,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "I'm unable to provide real-time data. Please check a reliable weather website or app for the current temperature in Gurugram."
+        }
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 4942,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "Amitabh Bachchan, born on October 11, 1942, in Allahabad, India, is a renowned Indian film actor known as the \"Shahenshah of Bollywood.\" He gained fame in the early 1970s with films like \"Zanjeer\" and \"Deewaar\" and became known for his roles as the \"angry young man.\" Bachchan has acted in over 200 Indian films in a career spanning five decades. He has received numerous awards, including multiple National Film Awards and Filmfare Awards. Besides acting, he has worked as a television host and is active in various philanthropic activities. Bachchan is married to actress Jaya Bhaduri, and they have two children, Abhishek and Shweta."
+        }
+      },
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 9607,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "resume_json": {
+            "identity": {
+              "FULL_NAME": "PRIYANSH SRIVASTAVA",
+              "FIRST_NAME": "PRIYANSH",
+              "LAST_NAME": "SRIVASTAVA",
+              "TAGLINE": "",
+              "JOB_TITLE": "",
+              "PHOTO_PATH": ""
+            },
+            "contact": {
+              "EMAIL": "priyansh.sriv03@gmail.com",
+              "PHONE": "+91 8423989855",
+              "LOCATION": "",
+              "WEBSITE": "",
+              "LINKEDIN_ID": "LinkedIn",
+              "GITHUB_ID": "GitHub"
+            },
+            "summary": {
+              "SUMMARY": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development . Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.",
+              "ABOUT_ME": ""
+            },
+            "experience": {
+              "EXPERIENCE_ENTRIES": [
+                {
+                  "title": "AI Engineer Intern",
+                  "company": "Splendid Infotech",
+                  "duration": "May 2025 \u2013 Nov 2025",
+                  "description": [
+                    "Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.",
+                    "Designed Power BI dashboards for sales, product, and workforce performance analytics.",
+                    "Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+                  ]
+                },
+                {
+                  "title": "ML Intern",
+                  "company": "Bharat Intern",
+                  "duration": "Sept 2023 \u2013 Oct 2023",
+                  "description": [
+                    "Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.",
+                    "Built and optimized a wine quality prediction model for automated classification and faster quality assessment."
+                  ]
+                }
+              ],
+              "POSITION_ENTRIES": []
+            },
+            "education": {
+              "EDUCATION_ENTRIES": [
+                {
+                  "degree": "B.Tech \u2013 Computer Science & AI/ML",
+                  "university": "PSIT, Kanpur",
+                  "duration": "2021 \u2013 2025",
+                  "gpa": ""
+                }
+              ],
+              "DEGREE": "B.Tech \u2013 Computer Science & AI/ML",
+              "UNIVERSITY": "PSIT, Kanpur"
+            },
+            "projects_research": {
+              "PROJECT_ENTRIES": [
+                {
+                  "name": "R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant",
+                  "description": "Built a personal AI assistant with real-time human-like conversations using STT, AI logic, and TTS.\nEnhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing manual effort.",
+                  "url": ""
+                },
+                {
+                  "name": "Aural Odyssey",
+                  "description": "Developed a prototype AI-powered audiobook platform with chatbot-driven interactive storytelling.\nDesigned UI in Firebase Studio and integrated TTS for engaging, accessible narration.",
+                  "url": ""
+                },
+                {
+                  "name": "File Parser (Open Source)",
+                  "description": "Created a Python parser for PDF and TXT files to speed up data extraction.\nOpen-sourced the tool, enabling easy integration into automation workflows.\nHelped reduce manual extraction time and improved efficiency for developers and end-users.",
+                  "url": ""
+                }
+              ]
+            },
+            "skills": {
+              "TECHNICAL_SKILLS_TAGS": [
+                "Python",
+                "C",
+                "Flutter",
+                "Dart",
+                "Firebase (NoSQL)",
+                "Firestore",
+                "basic SQL",
+                "Git",
+                "Google Colab",
+                "Firebase Studio",
+                "Docker",
+                "Generative AI (LLMs, Prompt Engineering, Fine Tuning)",
+                "Backend Development",
+                "API Integration",
+                "Object Oriented Programming",
+                "SDLC",
+                "Vibe Coding",
+                "Problem Solving",
+                "Data Structures & Algorithms",
+                "Power BI (basic)"
+              ],
+              "SKILLS_LIST": "Python, C, Flutter, Dart, Firebase (NoSQL), Firestore, basic SQL, Git, Google Colab, Firebase Studio, Docker, Generative AI (LLMs, Prompt Engineering, Fine Tuning), Backend Development, API Integration, Object Oriented Programming, SDLC, Vibe Coding, Problem Solving, Data Structures & Algorithms, Power BI (basic)",
+              "LANGUAGES": ""
+            },
+            "certifications": {
+              "CERTIFICATION_ENTRIES": [
+                "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+                "Object-Oriented Programming | Infosys \u2013 2024",
+                "Python Programming Fundamentals | Infosys \u2013 2023"
+              ]
+            },
+            "achievements": {
+              "ACHIEVEMENT_ENTRIES": []
+            }
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      {
+        "agent_name": "LinkedInFormatterAgent",
+        "status": "success",
+        "duration_ms": 11774,
+        "input_capabilities": [
+          "resume_json"
+        ],
+        "output_capabilities": [
+          "text_content"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "text_content": "# LinkedIn Profile for Priyansh Srivastava\n\n## Headline\nAspiring AI Visionary | Backend Development Maestro | Generative AI Enthusiast | Innovating App Solutions\n\n## About Section\n\nAs an AI Engineer in the making, my journey has been shaped by a passion for developing cutting-edge technology solutions that drive efficiency and innovation. My hands-on experience in integrating AI with scalable applications speaks to my commitment to the fields of generative AI and backend development. \n\nWith a strong foundation in Python, NoSQL databases, and app development, I thrive in environments that challenge my problem-solving abilities and technical acumen. I excel in building both smart, automated systems and interactive applications that bring real value to users.\n\n- **Expertly designed** AI-powered tools to maximize efficiency in digital marketing campaigns\n- **Advanced knowledge** in developing machine learning models for predictive analytics\n- **Pioneered** the creation of innovative, user-friendly AI applications and platforms\n- **Proven ability** to integrate complex systems, enhancing functionality and performance\n\nMy focus is on creating systems that not only solve today's problems but anticipate tomorrow's challenges. Whether it's through designing intuitive AI tools or optimizing backend processes, my goal is to contribute meaningfully to the ever-evolving tech landscape.\n\n## Experience Section\n\n### Splendid Infotech\n**AI Engineer Intern**  \nMay 2025 \u2013 Nov 2025  \n- Engineered an automated Meta Ads campaign tool, greatly enhancing campaigning efficiency and lowering manual input needs.\n- Designed comprehensive Power BI dashboards for performance analytics in sales, product management, and workforce operations.\n- Developed an AI-powered calling agent with VAPI, incorporating advanced speech recognition and real-time response automation.\n\n### Bharat Intern\n**ML Intern**  \nSept 2023 \u2013 Oct 2023  \n- Successfully developed and trained a machine learning model for more accurate house price predictions and property valuation.\n- Created and improved a wine quality prediction model, fast-tracking quality assessment through automated classification.\n\n## Skills Section\n\n- Python\n- Backend Development\n- API Integration\n- Generative AI (LLMs, Prompt Engineering, Fine Tuning)\n- Machine Learning\n- Data Structures & Algorithms\n- Problem Solving\n- Flutter\n- Dart\n- Firebase (NoSQL)\n- Object-Oriented Programming\n- Docker\n- Vibe Coding\n- SDLC\n- Power BI\n- Google Colab\n- Git\n\n## Projects & Research\n\n- **R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant**: Developed a personal AI assistant capable of engaging in realistic conversations and task automation, thereby enhancing user interaction efficiency.\n- **Aural Odyssey**: Built an AI-powered audiobook platform with personalized narrative experiences, integrating TTS for engaging storytelling.\n- **File Parser (Open Source)**: Created an open-source Python-based parser for speedier data extraction, enhancing workflow integration and developer usability.\n\n## Certifications\n\n- Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025\n- Object-Oriented Programming | Infosys \u2013 2024\n- Python Programming Fundamentals | Infosys \u2013 2023\n\n--- \n\nThis LinkedIn profile captures Priyansh Srivastava's skills and experiences in a format that's both informative and engaging, offering clear insight into his capabilities and potential as a future AI specialist."
+        }
+      },
+      {
+        "agent_name": "ProfileToResumeAgent",
+        "status": "success",
+        "duration_ms": 4194,
+        "input_capabilities": [
+          "text_content"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "resume_json": {
+            "name": "Priyansh Srivastava",
+            "email": "",
+            "phone": "",
+            "skills": [
+              "Python",
+              "Backend Development",
+              "API Integration",
+              "Generative AI (LLMs, Prompt Engineering, Fine Tuning)",
+              "Machine Learning",
+              "Data Structures & Algorithms",
+              "Problem Solving",
+              "Flutter",
+              "Dart",
+              "Firebase (NoSQL)",
+              "Object-Oriented Programming",
+              "Docker",
+              "Vibe Coding",
+              "SDLC",
+              "Power BI",
+              "Google Colab",
+              "Git"
+            ],
+            "experience": [
+              {
+                "company": "Splendid Infotech",
+                "role": "AI Engineer Intern",
+                "duration": "May 2025 \u2013 Nov 2025",
+                "description": "Engineered an automated Meta Ads campaign tool, greatly enhancing campaigning efficiency and lowering manual input needs. Designed comprehensive Power BI dashboards for performance analytics in sales, product management, and workforce operations. Developed an AI-powered calling agent with VAPI, incorporating advanced speech recognition and real-time response automation."
+              },
+              {
+                "company": "Bharat Intern",
+                "role": "ML Intern",
+                "duration": "Sept 2023 \u2013 Oct 2023",
+                "description": "Successfully developed and trained a machine learning model for more accurate house price predictions and property valuation. Created and improved a wine quality prediction model, fast-tracking quality assessment through automated classification."
+              }
+            ],
+            "education": [],
+            "projects": [
+              {
+                "name": "R.A.D.H.A.",
+                "description": "Developed a personal AI assistant capable of engaging in realistic conversations and task automation, thereby enhancing user interaction efficiency."
+              },
+              {
+                "name": "Aural Odyssey",
+                "description": "Built an AI-powered audiobook platform with personalized narrative experiences, integrating TTS for engaging storytelling."
+              },
+              {
+                "name": "File Parser",
+                "description": "Created an open-source Python-based parser for speedier data extraction, enhancing workflow integration and developer usability."
+              }
+            ],
+            "certifications": [
+              "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+              "Object-Oriented Programming | Infosys \u2013 2024",
+              "Python Programming Fundamentals | Infosys \u2013 2023"
+            ]
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      {
+        "agent_name": "JsonToFileAgent",
+        "status": "success",
+        "duration_ms": 4098,
+        "input_capabilities": [
+          "resume_json",
+          "output_format"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "file_path"
+        ],
+        "output_ref": "results/text/resume.txt",
+        "output_data": {
+          "text_content": "Name: Priyansh Srivastava\n\nContact Information:\n- Email: Not provided\n- Phone: Not provided\n\nSkills:\n- Python\n- Backend Development\n- API Integration\n- Generative AI (LLMs, Prompt Engineering, Fine Tuning)\n- Machine Learning\n- Data Structures & Algorithms\n- Problem Solving\n- Flutter\n- Dart\n- Firebase (NoSQL)\n- Object-Oriented Programming\n- Docker\n- Vibe Coding\n- SDLC\n- Power BI\n- Google Colab\n- Git\n\nExperience:\n\n1. **Splendid Infotech**  \n   Role: AI Engineer Intern  \n   Duration: May 2025 \u2013 Nov 2025  \n   Description: Engineered an automated Meta Ads campaign tool, greatly enhancing campaigning efficiency and lowering manual input needs. Designed comprehensive Power BI dashboards for performance analytics in sales, product management, and workforce operations. Developed an AI-powered calling agent with VAPI, incorporating advanced speech recognition and real-time response automation.\n\n2. **Bharat Intern**  \n   Role: ML Intern  \n   Duration: Sept 2023 \u2013 Oct 2023  \n   Description: Successfully developed and trained a machine learning model for more accurate house price predictions and property valuation. Created and improved a wine quality prediction model, fast-tracking quality assessment through automated classification.\n\nProjects:\n\n1. **R.A.D.H.A.**  \n   Description: Developed a personal AI assistant capable of engaging in realistic conversations and task automation, thereby enhancing user interaction efficiency.\n\n2. **Aural Odyssey**  \n   Description: Built an AI-powered audiobook platform with personalized narrative experiences, integrating TTS for engaging storytelling.\n\n3. **File Parser**  \n   Description: Created an open-source Python-based parser for speedier data extraction, enhancing workflow integration and developer usability.\n\nCertifications:\n\n- Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025\n- Object-Oriented Programming | Infosys \u2013 2024\n- Python Programming Fundamentals | Infosys \u2013 2023\n\nEducation:\n- No educational details provided.",
+          "file_path": "results/text/resume.txt"
+        }
+      },
+      {
+        "agent_name": "TextFileSaverAgent",
+        "status": "success",
+        "duration_ms": 0,
+        "input_capabilities": [
+          "text_content",
+          "output_filename"
+        ],
+        "output_capabilities": [
+          "file_path"
+        ],
+        "output_ref": "results/converted_document.txt",
+        "output_data": {
+          "file_path": "results/converted_document.txt"
+        }
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "results/converted_document.txt",
+      "rendered_text": "File Generated"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "session_id": "a4412af4",
+    "message_id": "20eb9f42",
+    "timestamp": "2026-02-10T12:03:40.411974",
+    "user_query": {
+      "raw": "Write a 5 line poem about trees",
+      "normalized": "Generate a 5 line poem about trees",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves creative generation, which does not map to a single agent or available context in our framework."
+    },
+    "context": {
+      "capabilities_before": [],
+      "capabilities_after": []
+    },
+    "agents": [],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

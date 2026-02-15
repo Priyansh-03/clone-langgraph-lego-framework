@@ -1,0 +1,264 @@
+.resume-page {
+  width: 763px;
+  margin: 0 auto;
+}
+
+.clearfix::after {
+  display: block;
+  clear: both;
+  content: "";
+}
+
+#techno-carmine-pink {
+  background-color: #fff;
+  color: #000;
+  font-size: 12px;
+  line-height: normal;
+  font-family: "Times New Roman", sans-serif;
+}
+#techno-carmine-pink * {
+  margin: 0;
+  padding: 0;
+}
+#techno-carmine-pink ul,
+#techno-carmine-pink ol {
+  margin: 0;
+  margin-left: 15px;
+  padding: 0;
+}
+#techno-carmine-pink ul ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: disc;
+}
+#techno-carmine-pink ul ol {
+  margin: 0;
+  padding: 0;
+}
+#techno-carmine-pink a {
+  color: #000;
+}
+#techno-carmine-pink .header-container {
+  padding: 30px 20px 0 20px;
+}
+#techno-carmine-pink .contact-container {
+  padding: 5px 20px;
+}
+#techno-carmine-pink .main-container {
+  padding: 0 20px;
+}
+#techno-carmine-pink h1,
+#techno-carmine-pink h2,
+#techno-carmine-pink h3,
+#techno-carmine-pink h4,
+#techno-carmine-pink h5,
+#techno-carmine-pink h6,
+#techno-carmine-pink p {
+  font-family: "Times New Roman", sans-serif;
+}
+#techno-carmine-pink .career-objective {
+  text-align: justify;
+}
+#techno-carmine-pink ul {
+  padding: 0;
+  margin-bottom: 0;
+}
+#techno-carmine-pink ul ul {
+  list-style: disc;
+}
+#techno-carmine-pink ul li {
+  line-height: normal;
+  margin-bottom: 3px;
+}
+#techno-carmine-pink ul li::last-item {
+  margin-bottom: 0;
+}
+#techno-carmine-pink .shifted-inside-list {
+  margin-left: 15px;
+}
+#techno-carmine-pink .list-style-none {
+  list-style: none;
+}
+#techno-carmine-pink p:empty {
+  height: 14px;
+}
+#techno-carmine-pink .section-title {
+  font-size: 16px;
+  text-transform: uppercase;
+  display: inline-block;
+  border-bottom: 2px #d6dde6 solid;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-family: "Times New Roman", sans-serif;
+}
+#techno-carmine-pink .skills ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  margin-bottom: 3px;
+}
+#techno-carmine-pink .skills ul li {
+  margin-bottom: 0;
+}
+#techno-carmine-pink .tech-skills ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+#techno-carmine-pink .tech-skills ul li {
+  background-color: #ebaf00;
+  color: #fff;
+  margin-right: 5px;
+  padding: 3px 5px;
+  list-style-type: none;
+  border-radius: 3px;
+}
+#techno-carmine-pink section {
+  margin-bottom: 15px;
+}
+#techno-carmine-pink .org-info {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+  align-items: baseline;
+}
+#techno-carmine-pink .org-info .job-role {
+  font-size: 16px;
+  font-weight: 700;
+}
+#techno-carmine-pink .org-info .company {
+  font-weight: 700;
+}
+#techno-carmine-pink .org-info h4,
+#techno-carmine-pink .org-info h6 {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+#techno-carmine-pink .org-info .session {
+  font-weight: 400;
+}
+#techno-carmine-pink .work-exp .item {
+  margin-bottom: 10px;
+}
+#techno-carmine-pink .work-exp h6 {
+  font-size: 13px;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+#techno-carmine-pink .header-info {
+  background-color: #f1f8f6;
+  margin-bottom: 20px;
+}
+#techno-carmine-pink .header-info a {
+  text-decoration: none;
+}
+#techno-carmine-pink .header-info .name {
+  font-size: 26px;
+  margin: 0;
+  font-weight: 700;
+}
+#techno-carmine-pink .header-info .role {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 400;
+}
+#techno-carmine-pink .header-info .name,
+#techno-carmine-pink .header-info .role {
+  font-family: "Times New Roman", sans-serif;
+}
+#techno-carmine-pink .header-info .contact {
+  background-color: #e2efeb;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+#techno-carmine-pink .header-info .contact li {
+  margin-right: 20px;
+}
+#techno-carmine-pink .name-photo {
+  display: flex;
+}
+#techno-carmine-pink .career-objective {
+  padding: 10px 0;
+}
+#techno-carmine-pink .career-objective a {
+  text-decoration: underline;
+}
+#techno-carmine-pink .career-objective p {
+  margin-bottom: 0;
+}
+#techno-carmine-pink .respo,
+#techno-carmine-pink .work-done {
+  margin-bottom: 5px;
+}
+#techno-carmine-pink .respo p {
+  margin-bottom: 0;
+}
+#techno-carmine-pink .edu ul {
+  margin: 0;
+}
+#techno-carmine-pink .edu ul li .duration {
+  margin-left: 5px;
+}
+#techno-carmine-pink .edu li:not(:last-child) {
+  margin-bottom: 5px;
+}
+#techno-carmine-pink .edu .course-ins {
+  display: flex;
+  flex-direction: column;
+}
+#techno-carmine-pink .edu .course {
+  font-weight: 700;
+}
+#techno-carmine-pink .project .item {
+  margin-bottom: 5px;
+}
+#techno-carmine-pink .certi .name-year {
+  display: flex;
+  gap: 10px;
+}
+#techno-carmine-pink .certi .year {
+  text-wrap: nowrap;
+}
+#techno-carmine-pink .certi .name {
+  font-weight: 700;
+  display: block;
+}
+#techno-carmine-pink .certi a {
+  color: #000;
+}
+#techno-carmine-pink .certi p {
+  margin: 0;
+}
+#techno-carmine-pink .lang ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+#techno-carmine-pink .ach li p {
+  margin-bottom: 0;
+}
+#techno-carmine-pink .profile-pic {
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  min-height: 120px;
+  object-fit: cover;
+  border: 1px solid #d3d3d3;
+  background-color: #d3d3d3;
+  margin-right: 30px;
+}
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: Arial, sans-serif;
+  }
+  @page {
+    size: A4;
+    margin: 20px;
+  }
+}

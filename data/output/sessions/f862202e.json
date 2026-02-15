@@ -1,0 +1,61 @@
+[
+  {
+    "session_id": "f862202e",
+    "message_id": "203b3be0",
+    "timestamp": "2026-02-09T17:19:49.737908",
+    "user_query": {
+      "raw": "tell me the weather in jaipur",
+      "normalized": "current weather in Jaipur",
+      "detected_intent": "FACT_SEARCH"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "Request for current weather is a factual search suitable for WebSearchAgent and doesn't involve multiple steps. (Override: Missing context ['query'])"
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 1513,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null
+      }
+    ],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

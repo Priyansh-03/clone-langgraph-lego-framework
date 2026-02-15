@@ -1,0 +1,386 @@
+[
+  {
+    "session_id": "d51913f2",
+    "message_id": "e004e670",
+    "timestamp": "2026-02-10T12:09:23.267027",
+    "user_query": {
+      "raw": "write me a tailored resume for any jd",
+      "normalized": "create a tailored resume from raw input to match a job description",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "Creating a tailored resume involves parsing the input text, matching it with job description, tailoring the content, and possibly converting to various formats. Since no resume or job description context is provided, it's a multi-step process."
+    },
+    "context": {
+      "capabilities_before": [],
+      "capabilities_after": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "text_content",
+        "resume_text",
+        "resume_json",
+        "master_schema_version",
+        "match_percent",
+        "matched_keywords",
+        "tailored_json",
+        "is_valid",
+        "errors"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DocumentExtractAgent",
+        "status": "success",
+        "duration_ms": 101,
+        "input_capabilities": [
+          "file_path"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "resume_text"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "text_content": "PRIYANSH SRIVASTAVA \nM: +91 8423989855 | E: priyansh.sriv03@gmail.com | LinkedIn | GitHub \n \nSUMMARY \nAspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered \napplications and android/ios app development . Experienced in Python, Vibe coding, and \nintegrating LLMs into scalable projects. Strong in problem-solving and Data Structures & \nAlgorithms, with a focus on building efficient, innovative solutions.\n \nTECHNICAL SKILLS \n\u2022 Languages: Python, C, Flutter, Dart \n\u2022 Databases: Firebase (NoSQL), Firestore, basic SQL \n\u2022 Tools: Git, Google Colab, Firebase Studio, Docker \n\u2022 Core Skills: Generative AI (LLMs, Prompt Engineering, Fine Tuning), Backend \nDevelopment, API Integration, Object Oriented Programming, SDLC, Vibe Coding \n\u2022 Other: Problem Solving, Data Structures & Algorithms, Power BI (basic) \n \nEXPERIENCE \nAI Engineer Intern | Splendid Infotech (May 2025 \u2013 Nov 2025) \n\u2022 Engineered an automated Meta Ads campaign tool, improving efficiency and reducing \nmanual effort. \n\u2022 Designed Power BI dashboards for sales, product, and workforce performance analytics. \n\u2022 Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time \nvoice response automation. \nML Intern | Bharat Intern (Sept 2023 \u2013 Oct 2023) \n\u2022 Developed and trained a machine learning model for house price prediction to enhance property \nvaluation accuracy. \n\u2022 Built and optimized a wine quality prediction model for automated classification and faster \nquality assessment. \n \nPROJECTS \nR.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant (Ongoing) \n\u2022 Built a personal AI assistant with real-time human-like conversations using STT, AI logic, \nand TTS. \n\u2022 Enhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing \nmanual effort. \nAural Odyssey \n\u2022 Developed a prototype AI-powered audiobook platform with chatbot-driven interactive \nstorytelling. \n\u2022 Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration. \nFile Parser (Open Source) \n\u2022 Created a Python parser for PDF and TXT files to speed up data extraction. \n\u2022 Open-sourced the tool, enabling easy integration into automation workflows. \n\u2022 Helped reduce manual extraction time and improved efficiency for developers and end-\nusers. \n \nEDUCATION \nB.Tech \u2013 Computer Science & AI/ML | PSIT, Kanpur (2021 \u2013 2025) \nKey Subjects: Machine Learning, AI Ethics, Natural Language Processing, Vibe Coding \nCertifications: \n\u2022 Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025 \n\u2022 Object-Oriented Programming | Infosys \u2013 2024 \n\u2022 Python Programming Fundamentals | Infosys \u2013 2023 \n",
+          "resume_text": "PRIYANSH SRIVASTAVA \nM: +91 8423989855 | E: priyansh.sriv03@gmail.com | LinkedIn | GitHub \n \nSUMMARY \nAspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered \napplications and android/ios app development . Experienced in Python, Vibe coding, and \nintegrating LLMs into scalable projects. Strong in problem-solving and Data Structures & \nAlgorithms, with a focus on building efficient, innovative solutions.\n \nTECHNICAL SKILLS \n\u2022 Languages: Python, C, Flutter, Dart \n\u2022 Databases: Firebase (NoSQL), Firestore, basic SQL \n\u2022 Tools: Git, Google Colab, Firebase Studio, Docker \n\u2022 Core Skills: Generative AI (LLMs, Prompt Engineering, Fine Tuning), Backend \nDevelopment, API Integration, Object Oriented Programming, SDLC, Vibe Coding \n\u2022 Other: Problem Solving, Data Structures & Algorithms, Power BI (basic) \n \nEXPERIENCE \nAI Engineer Intern | Splendid Infotech (May 2025 \u2013 Nov 2025) \n\u2022 Engineered an automated Meta Ads campaign tool, improving efficiency and reducing \nmanual effort. \n\u2022 Designed Power BI dashboards for sales, product, and workforce performance analytics. \n\u2022 Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time \nvoice response automation. \nML Intern | Bharat Intern (Sept 2023 \u2013 Oct 2023) \n\u2022 Developed and trained a machine learning model for house price prediction to enhance property \nvaluation accuracy. \n\u2022 Built and optimized a wine quality prediction model for automated classification and faster \nquality assessment. \n \nPROJECTS \nR.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant (Ongoing) \n\u2022 Built a personal AI assistant with real-time human-like conversations using STT, AI logic, \nand TTS. \n\u2022 Enhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing \nmanual effort. \nAural Odyssey \n\u2022 Developed a prototype AI-powered audiobook platform with chatbot-driven interactive \nstorytelling. \n\u2022 Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration. \nFile Parser (Open Source) \n\u2022 Created a Python parser for PDF and TXT files to speed up data extraction. \n\u2022 Open-sourced the tool, enabling easy integration into automation workflows. \n\u2022 Helped reduce manual extraction time and improved efficiency for developers and end-\nusers. \n \nEDUCATION \nB.Tech \u2013 Computer Science & AI/ML | PSIT, Kanpur (2021 \u2013 2025) \nKey Subjects: Machine Learning, AI Ethics, Natural Language Processing, Vibe Coding \nCertifications: \n\u2022 Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025 \n\u2022 Object-Oriented Programming | Infosys \u2013 2024 \n\u2022 Python Programming Fundamentals | Infosys \u2013 2023 \n"
+        }
+      },
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 8150,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "resume_json": {
+            "identity": {
+              "FULL_NAME": "Priyansh Srivastava",
+              "FIRST_NAME": "Priyansh",
+              "LAST_NAME": "Srivastava",
+              "TAGLINE": "",
+              "JOB_TITLE": "",
+              "PHOTO_PATH": ""
+            },
+            "contact": {
+              "EMAIL": "priyansh.sriv03@gmail.com",
+              "PHONE": "+91 8423989855",
+              "LOCATION": "",
+              "WEBSITE": "",
+              "LINKEDIN_ID": "LinkedIn",
+              "GITHUB_ID": "GitHub"
+            },
+            "summary": {
+              "SUMMARY": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development . Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.",
+              "ABOUT_ME": ""
+            },
+            "experience": {
+              "EXPERIENCE_ENTRIES": [
+                {
+                  "title": "AI Engineer Intern",
+                  "company": "Splendid Infotech",
+                  "duration": "May 2025 \u2013 Nov 2025",
+                  "description": [
+                    "Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.",
+                    "Designed Power BI dashboards for sales, product, and workforce performance analytics.",
+                    "Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+                  ]
+                },
+                {
+                  "title": "ML Intern",
+                  "company": "Bharat Intern",
+                  "duration": "Sept 2023 \u2013 Oct 2023",
+                  "description": [
+                    "Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.",
+                    "Built and optimized a wine quality prediction model for automated classification and faster quality assessment."
+                  ]
+                }
+              ],
+              "POSITION_ENTRIES": []
+            },
+            "education": {
+              "EDUCATION_ENTRIES": [
+                {
+                  "degree": "B.Tech \u2013 Computer Science & AI/ML",
+                  "university": "PSIT, Kanpur",
+                  "duration": "2021 \u2013 2025",
+                  "gpa": ""
+                }
+              ],
+              "DEGREE": "B.Tech \u2013 Computer Science & AI/ML",
+              "UNIVERSITY": "PSIT, Kanpur"
+            },
+            "projects_research": {
+              "PROJECT_ENTRIES": [
+                {
+                  "name": "R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant",
+                  "description": "Built a personal AI assistant with real-time human-like conversations using STT, AI logic, and TTS. Enhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing manual effort.",
+                  "url": ""
+                },
+                {
+                  "name": "Aural Odyssey",
+                  "description": "Developed a prototype AI-powered audiobook platform with chatbot-driven interactive storytelling. Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration.",
+                  "url": ""
+                },
+                {
+                  "name": "File Parser (Open Source)",
+                  "description": "Created a Python parser for PDF and TXT files to speed up data extraction. Open-sourced the tool, enabling easy integration into automation workflows. Helped reduce manual extraction time and improved efficiency for developers and end-users.",
+                  "url": ""
+                }
+              ]
+            },
+            "skills": {
+              "TECHNICAL_SKILLS_TAGS": [
+                "Python",
+                "C",
+                "Flutter",
+                "Dart",
+                "Firebase",
+                "Firestore",
+                "SQL",
+                "Git",
+                "Google Colab",
+                "Firebase Studio",
+                "Docker",
+                "Generative AI",
+                "LLMs",
+                "Prompt Engineering",
+                "Fine Tuning",
+                "Backend Development",
+                "API Integration",
+                "Object Oriented Programming",
+                "SDLC",
+                "Vibe Coding",
+                "Problem Solving",
+                "Data Structures & Algorithms",
+                "Power BI"
+              ],
+              "SKILLS_LIST": "Python, C, Flutter, Dart, Firebase, Firestore, SQL, Git, Google Colab, Firebase Studio, Docker, Generative AI, LLMs, Prompt Engineering, Fine Tuning, Backend Development, API Integration, Object Oriented Programming, SDLC, Vibe Coding, Problem Solving, Data Structures & Algorithms, Power BI",
+              "LANGUAGES": ""
+            },
+            "certifications": {
+              "CERTIFICATION_ENTRIES": [
+                "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+                "Object-Oriented Programming | Infosys \u2013 2024",
+                "Python Programming Fundamentals | Infosys \u2013 2023"
+              ]
+            },
+            "achievements": {
+              "ACHIEVEMENT_ENTRIES": []
+            }
+          },
+          "master_schema_version": "1.0"
+        }
+      },
+      {
+        "agent_name": "JobMatchEvaluator",
+        "status": "success",
+        "duration_ms": 0,
+        "input_capabilities": [
+          "resume_json",
+          "job_json"
+        ],
+        "output_capabilities": [
+          "match_percent",
+          "matched_keywords"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "match_percent": 100.0,
+          "matched_keywords": [
+            "python",
+            "ai"
+          ]
+        }
+      },
+      {
+        "agent_name": "ResumeTailorAgent",
+        "status": "success",
+        "duration_ms": 0,
+        "input_capabilities": [
+          "resume_json",
+          "job_json",
+          "match_percent"
+        ],
+        "output_capabilities": [
+          "tailored_json"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "tailored_json": {
+            "identity": {
+              "FULL_NAME": "Priyansh Srivastava",
+              "FIRST_NAME": "Priyansh",
+              "LAST_NAME": "Srivastava",
+              "TAGLINE": "",
+              "JOB_TITLE": "",
+              "PHOTO_PATH": ""
+            },
+            "contact": {
+              "EMAIL": "priyansh.sriv03@gmail.com",
+              "PHONE": "+91 8423989855",
+              "LOCATION": "",
+              "WEBSITE": "",
+              "LINKEDIN_ID": "LinkedIn",
+              "GITHUB_ID": "GitHub"
+            },
+            "summary": {
+              "SUMMARY": "Aspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications and android/ios app development . Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.",
+              "ABOUT_ME": ""
+            },
+            "experience": {
+              "EXPERIENCE_ENTRIES": [
+                {
+                  "title": "AI Engineer Intern",
+                  "company": "Splendid Infotech",
+                  "duration": "May 2025 \u2013 Nov 2025",
+                  "description": [
+                    "Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.",
+                    "Designed Power BI dashboards for sales, product, and workforce performance analytics.",
+                    "Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation."
+                  ]
+                },
+                {
+                  "title": "ML Intern",
+                  "company": "Bharat Intern",
+                  "duration": "Sept 2023 \u2013 Oct 2023",
+                  "description": [
+                    "Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.",
+                    "Built and optimized a wine quality prediction model for automated classification and faster quality assessment."
+                  ]
+                }
+              ],
+              "POSITION_ENTRIES": []
+            },
+            "education": {
+              "EDUCATION_ENTRIES": [
+                {
+                  "degree": "B.Tech \u2013 Computer Science & AI/ML",
+                  "university": "PSIT, Kanpur",
+                  "duration": "2021 \u2013 2025",
+                  "gpa": ""
+                }
+              ],
+              "DEGREE": "B.Tech \u2013 Computer Science & AI/ML",
+              "UNIVERSITY": "PSIT, Kanpur"
+            },
+            "projects_research": {
+              "PROJECT_ENTRIES": [
+                {
+                  "name": "R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant",
+                  "description": "Built a personal AI assistant with real-time human-like conversations using STT, AI logic, and TTS. Enhanced to perform tasks, control devices, and interact with the user\u2019s screen, reducing manual effort.",
+                  "url": ""
+                },
+                {
+                  "name": "Aural Odyssey",
+                  "description": "Developed a prototype AI-powered audiobook platform with chatbot-driven interactive storytelling. Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration.",
+                  "url": ""
+                },
+                {
+                  "name": "File Parser (Open Source)",
+                  "description": "Created a Python parser for PDF and TXT files to speed up data extraction. Open-sourced the tool, enabling easy integration into automation workflows. Helped reduce manual extraction time and improved efficiency for developers and end-users.",
+                  "url": ""
+                }
+              ]
+            },
+            "skills": {
+              "TECHNICAL_SKILLS_TAGS": [
+                "Python",
+                "C",
+                "Flutter",
+                "Dart",
+                "Firebase",
+                "Firestore",
+                "SQL",
+                "Git",
+                "Google Colab",
+                "Firebase Studio",
+                "Docker",
+                "Generative AI",
+                "LLMs",
+                "Prompt Engineering",
+                "Fine Tuning",
+                "Backend Development",
+                "API Integration",
+                "Object Oriented Programming",
+                "SDLC",
+                "Vibe Coding",
+                "Problem Solving",
+                "Data Structures & Algorithms",
+                "Power BI"
+              ],
+              "SKILLS_LIST": "Python, C, Flutter, Dart, Firebase, Firestore, SQL, Git, Google Colab, Firebase Studio, Docker, Generative AI, LLMs, Prompt Engineering, Fine Tuning, Backend Development, API Integration, Object Oriented Programming, SDLC, Vibe Coding, Problem Solving, Data Structures & Algorithms, Power BI",
+              "LANGUAGES": ""
+            },
+            "certifications": {
+              "CERTIFICATION_ENTRIES": [
+                "Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025",
+                "Object-Oriented Programming | Infosys \u2013 2024",
+                "Python Programming Fundamentals | Infosys \u2013 2023"
+              ]
+            },
+            "achievements": {
+              "ACHIEVEMENT_ENTRIES": []
+            }
+          }
+        }
+      },
+      {
+        "agent_name": "JsonStructureGuardAgent",
+        "status": "success",
+        "duration_ms": 0,
+        "input_capabilities": [
+          "resume_json",
+          "tailored_json"
+        ],
+        "output_capabilities": [
+          "is_valid",
+          "errors"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "is_valid": true,
+          "errors": []
+        }
+      },
+      {
+        "agent_name": "JsonToFileAgent",
+        "status": "success",
+        "duration_ms": 4245,
+        "input_capabilities": [
+          "resume_json",
+          "output_format"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "file_path"
+        ],
+        "output_ref": "results/text/resume.txt",
+        "output_data": {
+          "text_content": "---\n\n**Priyansh Srivastava**\n\nEmail: priyansh.sriv03@gmail.com  \nPhone: +91 8423989855  \nLinkedIn: LinkedIn  \nGitHub: GitHub  \n\n---\n\n**Summary**  \nAspiring AI Engineer skilled in backend development, NoSQL databases, generative AI-powered applications, and Android/iOS app development. Experienced in Python, Vibe coding, and integrating LLMs into scalable projects. Strong in problem-solving and Data Structures & Algorithms, with a focus on building efficient, innovative solutions.\n\n---\n\n**Experience**  \n\n**AI Engineer Intern**  \nSplendid Infotech  \nMay 2025 \u2013 Nov 2025  \n- Engineered an automated Meta Ads campaign tool, improving efficiency and reducing manual effort.\n- Designed Power BI dashboards for sales, product, and workforce performance analytics.\n- Integrated AI-powered calling agent with VAPI, enabling speech recognition and real-time voice response automation.\n\n**ML Intern**  \nBharat Intern  \nSept 2023 \u2013 Oct 2023  \n- Developed and trained a machine learning model for house price prediction to enhance property valuation accuracy.\n- Built and optimized a wine quality prediction model for automated classification and faster quality assessment.\n\n---\n\n**Education**  \n\n**B.Tech \u2013 Computer Science & AI/ML**  \nPSIT, Kanpur  \n2021 \u2013 2025  \n\n---\n\n**Projects and Research**\n\n**R.A.D.H.A. \u2013 Real Time Audio Dialogue & Human-like Assistant**  \nBuilt a personal AI assistant with real-time human-like conversations using STT, AI logic, and TTS. Enhanced to perform tasks, control devices, and interact with the user's screen, reducing manual effort.\n\n**Aural Odyssey**  \nDeveloped a prototype AI-powered audiobook platform with chatbot-driven interactive storytelling. Designed UI in Firebase Studio and integrated TTS for engaging, accessible narration.\n\n**File Parser (Open Source)**  \nCreated a Python parser for PDF and TXT files to speed up data extraction. Open-sourced the tool, enabling easy integration into automation workflows. Helped reduce manual extraction time and improved efficiency for developers and end-users.\n\n---\n\n**Technical Skills**  \nPython, C, Flutter, Dart, Firebase, Firestore, SQL, Git, Google Colab, Firebase Studio, Docker, Generative AI, LLMs, Prompt Engineering, Fine Tuning, Backend Development, API Integration, Object Oriented Programming, SDLC, Vibe Coding, Problem Solving, Data Structures & Algorithms, Power BI\n\n---\n\n**Certifications**\n\n- Microsoft AI Engineer Certification (AI-102) \u2013 In progress, 2025\n- Object-Oriented Programming | Infosys \u2013 2024\n- Python Programming Fundamentals | Infosys \u2013 2023\n\n---\n\n**Achievements**  \nNo recorded achievements.\n\n---",
+          "file_path": "results/text/resume.txt"
+        }
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "results/text/resume.txt",
+      "rendered_text": "File Generated"
+    }
+  }
+]

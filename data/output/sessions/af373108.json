@@ -1,0 +1,37 @@
+[
+  {
+    "session_id": "af373108",
+    "message_id": "8bc96e66",
+    "timestamp": "2026-02-10T12:03:04.280871",
+    "user_query": {
+      "raw": "Write a 5 line poem about the moon",
+      "normalized": "Generate a 5 line poem about the moon",
+      "detected_intent": "PIPELINE"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "Creative tasks like writing a poem require brainstorming and creativity steps that aren't covered by single direct calls to existing agents."
+    },
+    "context": {
+      "capabilities_before": [],
+      "capabilities_after": [
+        "resume_path",
+        "file_path",
+        "job_json",
+        "job_description",
+        "job_path",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ]
+    },
+    "agents": [],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "input_resume/Priyansh_Srivastava_CV.pdf",
+      "rendered_text": "File Generated"
+    }
+  }
+]

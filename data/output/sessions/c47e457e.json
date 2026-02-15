@@ -1,0 +1,77 @@
+[
+  {
+    "session_id": "c47e457e",
+    "message_id": "d055d28c",
+    "timestamp": "2026-02-09T17:15:08.137488",
+    "user_query": {
+      "raw": "Research AI agents and parse my resume",
+      "normalized": "Research AI agents and parse my resume",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves multiple actions: researching AI agents (complex topic) and parsing a resume. Although 'resume_text' is available for parsing, the research task requires using a different agent, making the overall request multi-step."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "report_content",
+        "resume_json",
+        "master_schema_version"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 12536,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 8574,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null
+      }
+    ],
+    "final_output": {
+      "capability": "report",
+      "output_ref": "context:report_content",
+      "rendered_text": "Research Report Generated"
+    }
+  }
+]

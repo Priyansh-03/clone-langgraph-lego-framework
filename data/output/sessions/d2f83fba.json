@@ -1,0 +1,92 @@
+[
+  {
+    "session_id": "d2f83fba",
+    "message_id": "4eadf776",
+    "timestamp": "2026-02-09T16:51:25.172688",
+    "user_query": {
+      "raw": "Research AI agents, parse my resume, and then convert it to text",
+      "normalized": "Research AI agents, parse resume, convert JSON to TXT",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request contains multiple actions: research AI agents, parse the resume, and convert it to text. This involves sequential steps and the research part requires a DeepResearchAgent for comprehensive analysis."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "resume_json",
+        "master_schema_version",
+        "report_content",
+        "file_path"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 8337,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 13050,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "JsonToFileAgent",
+        "status": "success",
+        "duration_ms": 4613,
+        "input_capabilities": [
+          "resume_json",
+          "output_format"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "file_path"
+        ],
+        "output_ref": "results/text/resume.txt"
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "results/text/resume.txt",
+      "rendered_text": "File Generated"
+    }
+  }
+]

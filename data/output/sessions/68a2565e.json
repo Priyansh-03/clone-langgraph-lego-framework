@@ -1,0 +1,64 @@
+[
+  {
+    "session_id": "68a2565e",
+    "message_id": "dbb98951",
+    "timestamp": "2026-02-09T18:09:36.103742",
+    "user_query": {
+      "raw": "tell me the current temperature in Gurgaon",
+      "normalized": "current temperature in Gurgaon",
+      "detected_intent": "FACT_SEARCH"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request requires live data about the current temperature which is best handled by a web search for quick factual information. (Override: Missing context ['query'])"
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 7088,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "The current specific temperature in Gurgaon is not provided in the search results. However, it mentions that recently the minimum temperature rose to 9.3\u00b0C, and weather conditions are affected by a western disturbance."
+        }
+      }
+    ],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

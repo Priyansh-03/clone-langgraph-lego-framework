@@ -1,0 +1,64 @@
+[
+  {
+    "session_id": "ad0d9ec1",
+    "message_id": "b3291a14",
+    "timestamp": "2026-02-09T18:58:23.008876",
+    "user_query": {
+      "raw": "can you tell me what all tools are available to you",
+      "normalized": "List all available tools",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves listing multiple agents, which goes beyond a single, unambiguous operation handled by one agent. It necessitates checking all available tools, thus it's a multi-step inquiry."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 2047,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "The search results do not contain relevant information about tools and agents available in the Lego Framework for planning. You may need to refine your search or consult specific resources related to Lego Framework for more details."
+        }
+      }
+    ],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]

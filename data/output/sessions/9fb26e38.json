@@ -1,0 +1,80 @@
+[
+  {
+    "session_id": "9fb26e38",
+    "message_id": "fb2f1756",
+    "timestamp": "2026-02-09T17:56:49.794247",
+    "user_query": {
+      "raw": "Research AI Agents and tell me the weather in Pune",
+      "normalized": "Research AI Agents and provide the current weather in Pune",
+      "detected_intent": "PIPELINE"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves two separate actions: research on AI Agents and a factual search for current weather. It includes the word 'and' indicating two tasks, which makes it multi_step by definition. Additionally, no agents can handle both tasks in a single step."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "report_content",
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "DeepResearchAgent",
+        "status": "success",
+        "duration_ms": 15709,
+        "input_capabilities": [
+          "topic"
+        ],
+        "output_capabilities": [
+          "report_content"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "report_content": "# AI Agents Report\n\n| Section | Description |\n|---------|-------------|\n| **Introduction to AI Agents** | AI Agents are software entities that perform tasks autonomously using artificial intelligence techniques. They are designed to automate repetitive tasks, process large volumes of data, and make decisions based on pre-programmed criteria or learned behaviors. Key features include their ability to learn from data, interact with environments, and enhance productivity. |\n| **Types of AI Agents** | AI Agents can be categorized into several types based on their capabilities: **Reactive Agents**, which respond to changes in the environment instantaneously without memory; **Deliberative Agents**, which use internal models to make decisions; **Hybrid Agents**, combining features of both reactive and deliberative agents; and **Learning Agents**, capable of adapting their behavior based on experiences over time. |\n| **Applications of AI Agents** | Key applications of AI Agents span across industries: they are used in customer service chatbots, autonomous vehicles, predictive maintenance systems, healthcare diagnostics, and personalized recommendations, to name a few. Their adaptability and automation capabilities make them valuable in enhancing efficiency and accuracy. |\n| **Core Components of AI Agents** | AI Agents are typically composed of several core components: **Perception Component** for data input and understanding of the environment; **Decision-Making Component** for processing information to determine the best course of action; **Action Component** for executing tasks and operations; and **Learning Component** to adapt and improve over time. |\n| **Benefits of AI Agents** | AI Agents offer a wide range of benefits including increased efficiency, reduced human error, the ability to process vast amounts of data quickly, and improved decision-making processes. They also enable cost savings by automating routine tasks and providing accurate predictive analytics. |\n| **Challenges in Deploying AI Agents** | Despite their many benefits, deploying AI Agents comes with challenges such as data privacy concerns, the requirement for high-quality data to function effectively, potential job displacement, ethical considerations, and difficulties in handling complex and nuanced human interactions. |\n| **Future Trends in AI Agents** | The future of AI Agents is promising with advancements in machine learning, natural language processing, and neural networks. Trends suggest increased integration of AI Agents in IoT devices, enhanced collaboration between humans and AI, and the deployment of more sophisticated and human-like AI Agents with better emotional intelligence. |\n| **Security Concerns and Mitigations** | AI Agents raise security concerns such as susceptibility to adversarial attacks, data breaches, and unauthorized access to sensitive information. Mitigations include implementing robust encryption methods, regular security audits, employing ethical AI frameworks, and developing technology that can effectively recognize and counter threats. |\n| **Ethical Considerations** | Ethical issues in the deployment of AI Agents include bias in decision-making processes, accountability for actions taken by agents, transparency of AI operations, and ensuring fair use that safeguards against discrimination or unintended harm. Addressing these requires comprehensive policies and regulations. |\n| **Conclusion** | AI Agents represent a significant leap forward in technology, providing numerous advantages in terms of automation and intelligence augmentation. However, leveraging their potential demands careful consideration of ethical, security, and operational challenges. Ongoing research and development, combined with informed policymaking, are essential to realizing their full potential in a manner that benefits society as a whole. |\n\nThis report offers a comprehensive overview of the current state, capabilities, and considerations surrounding AI Agents, aiming to provide insights into their role and impact in various domains."
+        }
+      },
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 2444,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "I'm unable to provide real-time data updates such as the current weather in Pune. You can check the latest weather conditions on a reliable weather website or app."
+        }
+      }
+    ],
+    "final_output": {
+      "capability": "report",
+      "output_ref": "context:report_content",
+      "rendered_text": "Research Report Generated"
+    }
+  }
+]

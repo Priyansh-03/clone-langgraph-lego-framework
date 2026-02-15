@@ -1,0 +1,79 @@
+[
+  {
+    "session_id": "0b344e68",
+    "message_id": "aac3896b",
+    "timestamp": "2026-02-09T17:12:43.277968",
+    "user_query": {
+      "raw": "Parse my resume and tell me my top 3 skills",
+      "normalized": "Parse resume and identify top 3 skills",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The request involves two actions: parsing the resume and analyzing it to identify top skills. Parsing can be done by ResumeParserAgent, but extracting top skills requires additional processing not covered by a direct call agent. Multiple steps are needed."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "resume_json",
+        "master_schema_version",
+        "file_path"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "ResumeParserAgent",
+        "status": "success",
+        "duration_ms": 8905,
+        "input_capabilities": [
+          "resume_text",
+          "schema_path"
+        ],
+        "output_capabilities": [
+          "resume_json",
+          "master_schema_version"
+        ],
+        "output_ref": null
+      },
+      {
+        "agent_name": "JsonToFileAgent",
+        "status": "success",
+        "duration_ms": 8987,
+        "input_capabilities": [
+          "resume_json",
+          "output_format"
+        ],
+        "output_capabilities": [
+          "text_content",
+          "file_path"
+        ],
+        "output_ref": "results/text/resume.txt"
+      }
+    ],
+    "final_output": {
+      "capability": "file",
+      "output_ref": "results/text/resume.txt",
+      "rendered_text": "File Generated"
+    }
+  }
+]

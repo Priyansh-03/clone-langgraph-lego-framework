@@ -1,0 +1,64 @@
+[
+  {
+    "session_id": "16a196c0",
+    "message_id": "a676ea2d",
+    "timestamp": "2026-02-10T11:41:14.052518",
+    "user_query": {
+      "raw": "--help",
+      "normalized": "User is requesting help or guidance",
+      "detected_intent": "PLANNER"
+    },
+    "routing": {
+      "llm_used": true,
+      "planner_used": true,
+      "reason": "The '--help' request is ambiguous and is seeking guidance or information, which may involve accessing multiple processes or documentation. It doesn't map to a single agent operation."
+    },
+    "context": {
+      "capabilities_before": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir"
+      ],
+      "capabilities_after": [
+        "resume_text",
+        "text_content",
+        "resume_path",
+        "job_json",
+        "job_description",
+        "output_path",
+        "template_id",
+        "input_resume_dir",
+        "input_jobs_dir",
+        "search_summary"
+      ]
+    },
+    "agents": [
+      {
+        "agent_name": "WebSearchAgent",
+        "status": "success",
+        "duration_ms": 5867,
+        "input_capabilities": [
+          "query"
+        ],
+        "output_capabilities": [
+          "search_summary"
+        ],
+        "output_ref": null,
+        "output_data": {
+          "search_summary": "The Lego Framework for agent planning helps guide the development and implementation of software agents. It involves modular, component-based approaches where agents are structured using reusable building blocks, similar to Lego pieces. This allows developers to create adaptable plans that agents can use to achieve their goals. The framework includes guides on configuring agents, defining their tasks, and optimizing their decision-making processes within dynamic environments."
+        }
+      }
+    ],
+    "final_output": {
+      "capability": null,
+      "output_ref": null,
+      "rendered_text": null
+    }
+  }
+]
