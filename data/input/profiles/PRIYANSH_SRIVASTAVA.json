@@ -144,5 +144,6 @@
     ],
     "languages": [],
     "hobbies": [],
-    "status": "pending"
+    "status": "completed",
+    "completed": true
 }

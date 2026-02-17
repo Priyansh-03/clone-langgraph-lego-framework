@@ -170,6 +170,80 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({"users": users, "count": len(users)}).encode())
             return
             
+        elif self.path == '/api/gallery':
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json')
+            self.end_headers()
+            
+            all_resumes = []
+            results_base = BASE_DIR / "data" / "output" / "results"
+            
+            if results_base.exists():
+                for user_dir in results_base.iterdir():
+                    if not user_dir.is_dir(): continue
+                    user_id = user_dir.name
+                    display_name = unquote(user_id).replace("_", " ").title()
+                    
+                    for job_dir in user_dir.iterdir():
+                        if not job_dir.is_dir() or not job_dir.name.startswith("job"): continue
+                        
+                        resume_file = job_dir / "resume.json"
+                        meta_file = job_dir / "meta.json"
+                        
+                        if resume_file.exists():
+                            score = None
+                            role = "Tailored Resume"
+                            if meta_file.exists():
+                                with open(meta_file, 'r') as mf:
+                                    meta = json.load(mf)
+                                    score = meta.get("dummy_score")
+                            
+                            # Try to get role from resume.json
+                            try:
+                                with open(resume_file, 'r') as rf:
+                                    res_data = json.load(rf)
+                                    role = res_data.get("identity", {}).get("current_role", role)
+                                    if not role and "basics" in res_data:
+                                        role = res_data["basics"].get("role", role)
+                            except: pass
+
+                            all_resumes.append({
+                                "user_id": user_id,
+                                "user": display_name,
+                                "role": role,
+                                "filename": f"Tailored_{user_id}_{job_dir.name}.json",
+                                "path": f"/api/download/{user_id}/{job_dir.name}/resume.json",
+                                "score": score,
+                                "summary": f"Match Score: {score}%" if score else "Tailored for this job"
+                            })
+            
+            self.wfile.write(json.dumps({"resumes": all_resumes, "count": len(all_resumes)}).encode())
+            return
+
+        elif self.path.startswith('/api/download/'):
+            # Security check: only allow files from output/results
+            parts = self.path.split('/api/download/')[1].split('/')
+            if len(parts) >= 3:
+                user_id, job_id, filename = parts[0], parts[1], parts[2]
+                file_path = BASE_DIR / "data" / "output" / "results" / user_id / job_id / filename
+                
+                # Check if it's within results dir
+                try:
+                    results_dir = (BASE_DIR / "data" / "output" / "results").resolve()
+                    if file_path.resolve().is_relative_to(results_dir) and file_path.exists():
+                        self.send_response(200)
+                        self.send_header('Content-type', 'application/json')
+                        self.send_header('Content-Disposition', f'attachment; filename="{filename}"')
+                        self.end_headers()
+                        with open(file_path, 'rb') as f:
+                            self.wfile.write(f.read())
+                        return
+                except: pass
+            
+            self.send_response(404)
+            self.end_headers()
+            return
+            
         elif self.path == '/api/jobs':
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
@@ -422,52 +496,61 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                         return parsed_data  # Return as-is for now
             from dotenv import load_dotenv
             
+            from lego_framework.observability.trace_context import TraceContext
+            
             load_dotenv()
             
-            # Setup registry and capabilities
-            registry = Registry()
-            registry.register_agent("ResumeParserAgent", ResumeParserAgent)
-            registry.register_capability("llm_provider", OutsparkOpenAIStagingProvider)
-            registry.register_capability("pdf_reader", PyPDFReader)
-            
-            llm_provider = OutsparkOpenAIStagingProvider()
-            pdf_reader = PyPDFReader()
-            
-            # Create context
-            ctx = Context(run_id=f"parse-resume-{datetime.now().strftime('%Y%m%d-%H%M%S')}", 
-                         config={}, 
-                         registry=registry)
-            ctx._capability_instances["llm_provider"] = llm_provider
-            ctx._capability_instances["pdf_reader"] = pdf_reader
-            
-            # Extract text from PDF
-            logger.info("Extracting text from PDF...")
-            text = pdf_reader.extract_text(pdf_path)
-            logger.info(f"Extracted {len(text)} characters from PDF")
-            
-            if not text or len(text) < 50:
-                raise ValueError("PDF appears to be empty or contains insufficient text")
-            
-            # Parse with agent
-            logger.info("Parsing resume with ResumeParserAgent...")
-            parser_agent = ResumeParserAgent()
-            parse_input = parser_agent.input_schema(resume_text=text)
-            parse_output = parser_agent.run(ctx, parse_input)
-            parsed_data = parse_output.resume_json
-            
-            logger.info("Resume parsed successfully")
-            
-            # Transform to profile format
-            logger.info("Transforming to profile format...")
-            profile = ResumeTransformer.transform_to_profile(parsed_data)
-            
-            logger.info(f"Transformation complete: "
-                       f"{len(profile.get('workExperience', []))} experiences, "
-                       f"{len(profile.get('education', []))} education, "
-                       f"{len(profile.get('projects', []))} projects, "
-                       f"{len(profile.get('skills', {}).get('technicalSkills', []))} skills")
-            
-            return profile
+            with TraceContext(name="UI: Resume Ingestion", input={"pdf_path": pdf_path}):
+                # Setup registry and capabilities
+                registry = Registry()
+                registry.register_agent("ResumeParserAgent", ResumeParserAgent)
+                registry.register_capability("llm_provider", OutsparkOpenAIStagingProvider)
+                registry.register_capability("pdf_reader", PyPDFReader)
+                
+                llm_provider = OutsparkOpenAIStagingProvider()
+                pdf_reader = PyPDFReader()
+                
+                # Create context
+                ctx = Context(run_id=f"parse-resume-{datetime.now().strftime('%Y%m%d-%H%M%S')}", 
+                             config={}, 
+                             registry=registry)
+                ctx._capability_instances["llm_provider"] = llm_provider
+                ctx._capability_instances["pdf_reader"] = pdf_reader
+                
+                # Extract text from PDF
+                logger.info("Extracting text from PDF...")
+                text = pdf_reader.extract_text(pdf_path)
+                logger.info(f"Extracted {len(text)} characters from PDF")
+                
+                if not text or len(text) < 50:
+                    raise ValueError("PDF appears to be empty or contains insufficient text")
+                
+                # Parse with agent
+                logger.info("Parsing resume with ResumeParserAgent...")
+                parser_agent = ResumeParserAgent()
+                parse_input = parser_agent.input_schema(resume_text=text)
+                parse_output = parser_agent.run(ctx, parse_input)
+                parsed_data = parse_output.resume_json
+                
+                logger.info("Resume parsed successfully")
+                
+                # Transform to profile format
+                logger.info("Transforming to profile format...")
+                profile = ResumeTransformer.transform_to_profile(parsed_data)
+                
+                logger.info(f"Transformation complete: "
+                           f"{len(profile.get('workExperience', []))} experiences, "
+                           f"{len(profile.get('education', []))} education, "
+                           f"{len(profile.get('projects', []))} projects, "
+                           f"{len(profile.get('skills', {}).get('technicalSkills', []))} skills")
+                
+                # Flush traces to Langfuse
+                try:
+                    from lego_framework.observability.langfuse_client import get_langfuse_client
+                    get_langfuse_client().flush()
+                except: pass
+                
+                return profile
             
         except Exception as e:
             logger.error(f"Error parsing resume: {str(e)}", exc_info=True)
@@ -601,7 +684,17 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                 job_index_str = rest.split('/')[0]
                 job_index = int(job_index_str)
 
-                logger.info(f"Generating tailored resume for user '{user_id}', job index {job_index}")
+                from lego_framework.observability.trace_context import TraceContext
+                from lego_framework.observability.langfuse_client import get_langfuse_client
+
+                with TraceContext(
+                    name="UI: Resume Tailoring",
+                    user_id=user_id,
+                    session_id=f"session_{user_id}",
+                    tags=["ui-request", "resume-tailoring"],
+                    input={"job_title": rest.split('/')[0]} # temporary placeholder until loaded
+                ) as trace:
+                    logger.info(f"Generating tailored resume for user '{user_id}', job index {job_index}")
 
                 # Load base profile
                 profile_path = BASE_DIR / "data" / "input" / "profiles" / f"{user_id}.json"
@@ -715,6 +808,12 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                         }
                     ).encode()
                 )
+                
+                # Flush traces to Langfuse
+                try:
+                    get_langfuse_client().flush()
+                except: pass
+
             except Exception as e:
                 logger.error(f"Error generating tailored resume: {e}", exc_info=True)
                 self.send_response(500)

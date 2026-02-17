@@ -56,3 +56,4 @@ tailored = tailor_resume_for_job(resume_data, job, str(BASE_DIR), template_id)
 **Next Step:** Restart the server and try generating a tailored resume again.
 
 
+

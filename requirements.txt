@@ -24,6 +24,9 @@ pydantic>=2.0.0
 pathlib>=1.0.1
 typing-extensions>=4.0.0
 
+# Observability
+langfuse>=2.0.0
+
 # Development Dependencies (Optional)
 # pytest>=7.0.0
 # black>=22.0.0

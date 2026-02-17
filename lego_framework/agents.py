@@ -7,6 +7,8 @@ import re
 from pydantic import BaseModel, Field
 from lego_framework.core.base_agent import AgentContract
 from lego_framework.core.context import Context
+from lego_framework.utils.helpers import extract_json_from_text
+from lego_framework.observability.trace_context import traceable_agent
 
 # --- Schemas ---
 
@@ -27,7 +29,7 @@ class IRCleanerOutput(BaseModel):
 
 class ResumeParserInput(BaseModel):
     resume_text: str
-    schema_path: str = "latex_schema.json"
+    schema_path: str = "data/schemas/latex_schema.json"
 
 class ResumeParserOutput(BaseModel):
     resume_json: Dict[str, Any] # Was parsed_json
@@ -44,6 +46,14 @@ class JobMatchEvaluatorOutput(BaseModel):
 class ProfileToResumeInput(BaseModel):
     text_content: str
 
+class DateTimeInput(BaseModel):
+    timezone: str = "local"
+
+class DateTimeOutput(BaseModel):
+    current_time: str
+    date_context: Dict[str, Any]
+
+@traceable_agent
 class ProfileToResumeAgent(AgentContract[ProfileToResumeInput, ResumeParserOutput]):
     """
     LLM Agent: Converts unstructured profile text (e.g. LinkedIn) into structured Resume JSON.
@@ -84,17 +94,11 @@ class ProfileToResumeAgent(AgentContract[ProfileToResumeInput, ResumeParserOutpu
         
         response = llm.generate(prompt=user_prompt, system_message=system_prompt)
         
-        # Clean JSON
-        json_str = response.strip()
-        if "```json" in json_str:
-            json_str = json_str.split("```json")[1].split("```")[0]
-        elif "```" in json_str:
-            json_str = json_str.split("```")[1].split("```")[0]
-            
-        try:
-            resume_data = json.loads(json_str)
+        # Point 2: Robust JSON extraction
+        resume_data = extract_json_from_text(response)
+        if resume_data:
             return ResumeParserOutput(resume_json=resume_data, master_schema_version="1.0")
-        except json.JSONDecodeError:
+        else:
              raise RuntimeError("Failed to parse resume JSON from profile text.")
 
 
@@ -106,6 +110,7 @@ class JsonToFileOutput(BaseModel):
     text_content: str
     file_path: str
 
+@traceable_agent
 class JsonToFileAgent(AgentContract[JsonToFileInput, JsonToFileOutput]):
     """
     LLM Agent: Converts JSON to formatted text file.
@@ -168,6 +173,7 @@ class TextToPdfInput(BaseModel):
 class TextToPdfOutput(BaseModel):
     pdf_path: str
 
+@traceable_agent
 class TextToPdfAgent(AgentContract[TextToPdfInput, TextToPdfOutput]):
     """
     Simple Agent: Converts plain text to PDF using fpdf2.
@@ -251,6 +257,7 @@ class DocumentIngestionOutput(BaseModel):
 
 # --- Agents ---
 
+@traceable_agent
 class JobMatchEvaluator(AgentContract[JobMatchEvaluatorInput, JobMatchEvaluatorOutput]):
     """
     Non-LLM Agent (0 LLM calls)
@@ -293,6 +300,7 @@ class JobMatchEvaluator(AgentContract[JobMatchEvaluatorInput, JobMatchEvaluatorO
             matched_keywords=matched
         )
 
+@traceable_agent
 class IRCleanerAgent(AgentContract[IRCleanerInput, IRCleanerOutput]):
     """
     Non-LLM Agent for filesystem hygiene and deterministic setup.
@@ -356,6 +364,7 @@ class IRCleanerAgent(AgentContract[IRCleanerInput, IRCleanerOutput]):
             input_hashes=hashes
         )
 
+@traceable_agent
 class ResumeParserAgent(AgentContract[ResumeParserInput, ResumeParserOutput]):
     """
     LLM Agent (1 call per resume)
@@ -404,14 +413,10 @@ class ResumeParserAgent(AgentContract[ResumeParserInput, ResumeParserOutput]):
         
         response = llm.generate(prompt=user_prompt, system_message=system_prompt)
         
-        # Cleanup JSON
-        clean_json = response.strip()
-        if "```json" in clean_json:
-            clean_json = clean_json.split("```json")[1].split("```")[0]
-        elif "```" in clean_json:
-            clean_json = clean_json.split("```")[1].split("```")[0]
-        
-        parsed = json.loads(clean_json)
+        # Point 2: Robust JSON extraction
+        parsed = extract_json_from_text(response)
+        if not parsed:
+            raise RuntimeError("Failed to parse LLM response into schema JSON.")
         
         return ResumeParserOutput(
             resume_json=parsed,
@@ -477,6 +482,7 @@ class ResumeViewModelOutput(BaseModel):
 
 # --- Agents ---
 
+@traceable_agent
 class ResumeTailorAgent(AgentContract[ResumeTailorInput, ResumeTailorOutput]):
     """
     LLM Agent (1 call per resume x job)
@@ -526,23 +532,15 @@ class ResumeTailorAgent(AgentContract[ResumeTailorInput, ResumeTailorOutput]):
         
         response = llm.generate(prompt=user_prompt, system_message=system_prompt)
         
-        # Cleanup JSON
-        clean_json = response.strip()
-        if "```json" in clean_json:
-            clean_json = clean_json.split("```json")[1].split("```")[0]
-        elif "```" in clean_json:
-            segments = clean_json.split("```")
-            if len(segments) >= 3:
-                clean_json = segments[1]
-        
-        try:
-            tailored = json.loads(clean_json)
-        except json.JSONDecodeError:
+        # Point 2: Robust JSON extraction
+        tailored = extract_json_from_text(response)
+        if not tailored:
             print("Failed to parse LLM response as JSON. Returning original.")
             tailored = payload.resume_json
         
         return ResumeTailorOutput(tailored_json=tailored)
 
+@traceable_agent
 class JsonStructureGuardAgent(AgentContract[JsonStructureGuardInput, JsonStructureGuardOutput]):
     """
     Non-LLM Agent to enforce schema immutability.
@@ -592,11 +590,17 @@ class JsonStructureGuardAgent(AgentContract[JsonStructureGuardInput, JsonStructu
             
             for k in orig_keys & tail_keys:
                 self._check_structure(orig[k], tail[k], f"{path}.{k}", errors)
+        
+        elif isinstance(orig, list):
+            # For lists, we compare matching indices
+            min_len = min(len(orig), len(tail))
+            if len(orig) != len(tail):
+                errors.append(f"List length mismatch at {path}: {len(orig)} vs {len(tail)}")
+            
+            for i in range(min_len):
+                self._check_structure(orig[i], tail[i], f"{path}[{i}]", errors)
 
-            else:
-                for i in range(len(orig)):
-                    self._check_structure(orig[i], tail[i], f"{path}[{i}]", errors)
-
+@traceable_agent
 class ProfileManagerAgent(AgentContract[ProfileManagerInput, ProfileManagerOutput]):
     """
     Non-LLM Agent: Merges static user profile data into the resume JSON.
@@ -754,10 +758,14 @@ class ProfileManagerAgent(AgentContract[ProfileManagerInput, ProfileManagerOutpu
 
             except Exception as e:
                 print(f"  Warning: Failed to load profile data: {e}")
-                import traceback
-                traceback.print_exc()
         else:
              print(f"  Warning: Profile file {payload.profile_path} not found. Skipping merge.")
+
+        # Point 3: Final Schema Alignment Check
+        # Ensure standard keys exist even if empty
+        for key in ["TECHNICAL_SKILLS_TAGS", "EXPERIENCE_ENTRIES", "PROJECT_ENTRIES", "EDUCATION_ENTRIES"]:
+            if key not in resume_data:
+                resume_data[key] = []
 
         return ProfileManagerOutput(merged_json=resume_data)
 
@@ -779,6 +787,7 @@ class ProfileManagerAgent(AgentContract[ProfileManagerInput, ProfileManagerOutpu
         # 3. If not found, create at root using first target
         data[targets[0]] = value
 
+@traceable_agent
 class ResumeViewModelAgent(AgentContract[ResumeViewModelInput, ResumeViewModelOutput]):
     """
     Expert Agent: Converts raw/tailored JSON into a FLAT 'View Model' dictionary.
@@ -1047,6 +1056,7 @@ class ResumeViewModelAgent(AgentContract[ResumeViewModelInput, ResumeViewModelOu
         
         return ResumeViewModelOutput(view_model=view_model)
 
+@traceable_agent
 class LatexMapperAgent(AgentContract[LatexMapperInput, LatexMapperOutput]):
     """
     Expert Agent: Maps Variables to Template using the renderer capability.
@@ -1081,6 +1091,7 @@ class LatexMapperAgent(AgentContract[LatexMapperInput, LatexMapperOutput]):
             template_used=payload.template_id
         )
 
+@traceable_agent
 class HtmlMapperAgent(AgentContract[HtmlMapperInput, HtmlMapperOutput]):
     """
     Expert Agent: Maps Variables to HTML Template using the html_renderer capability.
@@ -1114,6 +1125,7 @@ class HtmlMapperAgent(AgentContract[HtmlMapperInput, HtmlMapperOutput]):
             template_used=payload.template_id
         )
 
+@traceable_agent
 class PdfCompilerAgent(AgentContract[PdfCompilerInput, PdfCompilerOutput]):
     """
     Expert Agent: Compiles LaTeX into PDF using the compiler capability.
@@ -1150,6 +1162,7 @@ class PdfCompilerAgent(AgentContract[PdfCompilerInput, PdfCompilerOutput]):
             error_log=None if success else "Check terminal output for details"
         )
     
+@traceable_agent
 class TextFileSaverAgent(AgentContract[TextFileSaverInput, TextFileSaverOutput]):
     """
     Simple Agent: Saves text content to a file.
@@ -1194,6 +1207,7 @@ class WebSearchInput(BaseModel):
 class WebSearchOutput(BaseModel):
     search_summary: str
 
+@traceable_agent
 class DeepResearchAgent(AgentContract[DeepResearchInput, DeepResearchOutput]):
     """
     LLM Agent: Researches a topic using web search and generates a report.
@@ -1275,6 +1289,7 @@ class DeepResearchAgent(AgentContract[DeepResearchInput, DeepResearchOutput]):
         
         return DeepResearchOutput(report_content=report)
 
+@traceable_agent
 class WebSearchAgent(AgentContract[WebSearchInput, WebSearchOutput]):
     """
     LLM Agent: Performs a quick web search to find live facts, weather, or specific information.
@@ -1326,7 +1341,35 @@ class WebSearchAgent(AgentContract[WebSearchInput, WebSearchOutput]):
         
         return WebSearchOutput(search_summary=summary)
 
+@traceable_agent
+class DateTimeAgent(AgentContract[DateTimeInput, DateTimeOutput]):
+    """
+    Utility Agent: Retrives current date and time.
+    """
+    @property
+    def name(self) -> str:
+        return "DateTimeAgent"
 
+    @property
+    def input_schema(self) -> Type[DateTimeInput]:
+        return DateTimeInput
+
+    @property
+    def output_schema(self) -> Type[DateTimeOutput]:
+        return DateTimeOutput
+
+    @property
+    def required_capabilities(self) -> List[str]:
+        return ["datetime_provider"]
+
+    def run(self, context: Context, payload: DateTimeInput) -> DateTimeOutput:
+        dt = context.get_capability("datetime_provider")
+        return DateTimeOutput(
+            current_time=dt.get_now(),
+            date_context=dt.get_context()
+        )
+
+@traceable_agent
 class LinkedInFormatterAgent(AgentContract[LinkedInFormatterInput, LinkedInFormatterOutput]):
     """
     LLM Agent: Converts resume JSON into an engaging LinkedIn post/summary.
@@ -1424,6 +1467,7 @@ class LinkedInFormatterAgent(AgentContract[LinkedInFormatterInput, LinkedInForma
         return LinkedInFormatterOutput(text_content=response)
 
 
+@traceable_agent
 class DocumentIngestionAgent(AgentContract[DocumentIngestionInput, DocumentIngestionOutput]):
     """
     Universal Agent: Reads a document (PDF) and extracts text.

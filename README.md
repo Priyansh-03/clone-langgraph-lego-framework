@@ -273,7 +273,22 @@ python3 batch_generate_html.py
 python3 tailor_resume.py --user "John_Doe" --job "jobs/job1.json"
 ```
 
----
+### 8. Local Tracing (No External Server)
+ 
+ Track your agent runs locally without setting up Langfuse:
+ 
+ ```bash
+ # Enable local tracing
+ export TRACING_BACKEND=local
+ 
+ # Run any pipeline command
+ python3 run_with_planner.py "Parse my resume"
+ ```
+ 
+ **View Traces:**
+ Open `tools/trace_viewer.html` in your browser and load the generated `.jsonl` file from `data/traces/`.
+ 
+ ---
 
 ## 📁 Project Structure
 

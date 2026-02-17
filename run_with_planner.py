@@ -11,20 +11,17 @@ Usage:
 import sys
 import os
 import json
-from pathlib import Path
 from dotenv import load_dotenv
-
-# Add project root to Python path
-project_root = Path(__file__).parent
-sys.path.insert(0, str(project_root))
-
+from lego_framework.core.config import TEMPLATES_DIR, OUTPUT_BASE_DIR, OUTSPARK_MODEL
 from lego_framework.core.registry import Registry
 from lego_framework.core.context import Context
 from lego_framework.agents import (
     IRCleanerAgent, JobMatchEvaluator, ResumeParserAgent,
     ResumeTailorAgent, JsonStructureGuardAgent, LatexMapperAgent,
     PdfCompilerAgent, ResumeViewModelAgent, HtmlMapperAgent, ProfileManagerAgent,
-    DocumentIngestionAgent, WebSearchAgent, DeepResearchAgent
+    DocumentIngestionAgent, WebSearchAgent, DeepResearchAgent,
+    JsonToFileAgent, TextToPdfAgent, TextFileSaverAgent, LinkedInFormatterAgent, ProfileToResumeAgent,
+    DateTimeAgent
 )
 from lego_framework.lib.llm_provider import OutsparkOpenAIStagingProvider
 from lego_framework.lib.pdf_reader import PyPDFReader
@@ -35,6 +32,10 @@ from lego_framework.lib.session_manager import SessionManager
 from lego_framework.planner.planner import Planner, PlanningError
 from lego_framework.planner.executor import PlanExecutor
 from lego_framework.planner.router import QueryRouter
+from lego_framework.observability.langfuse_client import get_langfuse_client
+from lego_framework.observability.trace_context import TraceContext, SpanContext
+from lego_framework.observability.llm_wrapper import wrap_llm_provider
+from lego_framework.lib.datetime_tool import DateTimeProvider
 
 def setup_environment() -> Context:
     """Setup registry and context with all agents and capabilities."""
@@ -52,30 +53,42 @@ def setup_environment() -> Context:
     registry.register_agent("ResumeViewModelAgent", ResumeViewModelAgent)
     registry.register_agent("HtmlMapperAgent", HtmlMapperAgent)
     registry.register_agent("ProfileManagerAgent", ProfileManagerAgent)
-    registry.register_agent("DocumentIngestionAgent", DocumentIngestionAgent)
+    registry.register_agent("DocumentExtractAgent", DocumentIngestionAgent)
     registry.register_agent("WebSearchAgent", WebSearchAgent)
     registry.register_agent("DeepResearchAgent", DeepResearchAgent)
+    registry.register_agent("JsonToFileAgent", JsonToFileAgent)
+    registry.register_agent("TextToPdfAgent", TextToPdfAgent)
+    registry.register_agent("TextFileSaverAgent", TextFileSaverAgent)
+    registry.register_agent("LinkedInFormatterAgent", LinkedInFormatterAgent)
+    registry.register_agent("ProfileToResumeAgent", ProfileToResumeAgent)
+    registry.register_agent("DateTimeAgent", DateTimeAgent)
     
-    # Register capabilities
+    # Register capabilities using config paths
     registry.register_capability("llm_provider", OutsparkOpenAIStagingProvider)
     registry.register_capability("pdf_reader", PyPDFReader)
     registry.register_capability("search_provider", DuckDuckGoSearchProvider)
-    registry.register_capability("web_search", DuckDuckGoSearchProvider)  # Alias for DeepResearchAgent
-    registry.register_capability("latex_renderer", lambda: LatexTemplateMapper("templates/latex"))
+    registry.register_capability("web_search", DuckDuckGoSearchProvider)
+    registry.register_capability("datetime_provider", DateTimeProvider)
+    registry.register_capability("latex_renderer", lambda: LatexTemplateMapper(str(TEMPLATES_DIR / "latex")))
     registry.register_capability("latex_compiler", LatexCompiler)
-    registry.register_capability("html_renderer", lambda: HtmlTemplateMapper("templates/html"))
+    registry.register_capability("html_renderer", lambda: HtmlTemplateMapper(str(TEMPLATES_DIR / "html")))
     
     # Initialize context
     ctx = Context(run_id=f"planner-{int(__import__('time').time())}", config={}, registry=registry)
     
     # Inject capability instances
-    ctx._capability_instances["llm_provider"] = OutsparkOpenAIStagingProvider()
+    llm = OutsparkOpenAIStagingProvider()
+    wrapped_llm = wrap_llm_provider(llm, model_name=OUTSPARK_MODEL)
+    dt_provider = DateTimeProvider()
+    
+    ctx._capability_instances["llm_provider"] = wrapped_llm
     ctx._capability_instances["pdf_reader"] = PyPDFReader()
     ctx._capability_instances["search_provider"] = DuckDuckGoSearchProvider()
-    ctx._capability_instances["web_search"] = DuckDuckGoSearchProvider()  # Alias for DeepResearchAgent
-    ctx._capability_instances["latex_renderer"] = LatexTemplateMapper("templates/latex")
+    ctx._capability_instances["web_search"] = DuckDuckGoSearchProvider()
+    ctx._capability_instances["datetime_provider"] = dt_provider
+    ctx._capability_instances["latex_renderer"] = LatexTemplateMapper(str(TEMPLATES_DIR / "latex"))
     ctx._capability_instances["latex_compiler"] = LatexCompiler()
-    ctx._capability_instances["html_renderer"] = HtmlTemplateMapper("templates/html")
+    ctx._capability_instances["html_renderer"] = HtmlTemplateMapper(str(TEMPLATES_DIR / "html"))
     
     return ctx
 
@@ -101,49 +114,96 @@ def main():
         llm_provider = ctx.get_capability("llm_provider")
         from lego_framework.planner.specs import AVAILABLE_AGENTS
         
-        # Initialize router and planner
-        router = QueryRouter(llm_provider, AVAILABLE_AGENTS)
-        planner = Planner()
+        # Initialize router and planner with traced LLM and tools
+        dt_provider = ctx.get_capability("datetime_provider")
+        router = QueryRouter(llm_provider, AVAILABLE_AGENTS, datetime_provider=dt_provider)
+        planner = Planner(llm_provider=llm_provider)
         
-        # Start session first to get session_id for executor
+        # 1. Start session first to get session_id for executor
         session_manager = SessionManager("data/output/sessions")
         session_id = session_manager.start_session()
         
-        # Create executor with session_id for organized output
-        executor = PlanExecutor(ctx._registry, session_id=session_id, output_base_dir="data/output/sessions")
+        # 2. Create root trace for the entire request
+        with TraceContext(
+            name="User Request",
+            session_id=session_id,
+            input={"request": user_request}
+        ):
+            # 3. Route the query
+            print("[1/4] Routing query...")
+            context_keys = ctx.get_state_keys()
+            
+            with SpanContext(name="Router", input={"request": user_request, "context_keys": context_keys}) as span:
+                route_result = router.route(user_request, context_keys)
+                span.set_output(route_result)
+                
+            route_type = route_result.get("type", "multi_step")
+            direct_call_agent = route_result.get("agent")
+            direct_inputs = route_result.get("inputs", {})
+            chat_response = route_result.get("response")
+            
+            print(f"   Route Type: {route_type}")
+            results = []
+            if route_type == "response":
+                print(f"\n[CHATBOT] {chat_response}\n")
+                # Save chatbot response as an "output" for session records
+                session_dir = os.path.join(session_manager.sessions_dir, session_id)
+                os.makedirs(session_dir, exist_ok=True)
+                with open(os.path.join(session_dir, "summary.txt"), "w") as f:
+                    f.write(f"Direct Response:\n{chat_response}")
+            else:
+                if direct_call_agent:
+                    print(f"   Direct Call: {direct_call_agent}")
+                    if direct_inputs:
+                        print(f"   Injected Inputs: {list(direct_inputs.keys())}")
+                        for k, v in direct_inputs.items():
+                            ctx.set_state(k, v)
+                print()
+                
+                # 4. Generate Plan or handle direct call
+                executor = PlanExecutor(ctx._registry, session_id=session_id, output_base_dir="data/output/sessions")
+                
+                if route_type == "direct_call" and direct_call_agent:
+                    print("[2/4] Executing direct agent...")
+                    plan = [{
+                        "agent": direct_call_agent,
+                        "reasoning": f"Directly execution requested by router: {route_result.get('reasoning')}",
+                        "inputs": direct_inputs
+                    }]
+                    results = executor.execute_plan(plan, ctx)
+                else:
+                    # Use refined query if available
+                    planning_query = route_result.get("refined_query", user_request)
+                    if planning_query != user_request:
+                        print(f"   [REFINED] Plan Input: {planning_query}")
+                    
+                    print("[2/4] Generating execution plan...")
+                    with SpanContext(name="Planner", input={"request": planning_query}) as span:
+                        plan = planner.generate_plan(planning_query)
+                        span.set_output({"plan": plan})
+                    
+                    if not plan:
+                        print("   [INFO] Planner returned no steps. Stopping.")
+                    else:
+                        print(f"   Plan has {len(plan)} steps\n")
+                        for i, step in enumerate(plan, 1):
+                            print(f"   Step {i}: {step.get('agent', 'unknown')}")
+                            print(f"      Reasoning: {step.get('reasoning', 'N/A')}")
+                        print()
+                    
+                    # 5. Execute plan
+                    print("[3/4] Executing plan...")
+                    results = executor.execute_plan(plan, ctx)
+                
+                # Update trace metadata
+                get_langfuse_client().get_current_trace().update(
+                    metadata={
+                        "route_type": route_type,
+                        "num_steps": len(plan) if 'plan' in locals() else 0,
+                        "direct_call": direct_call_agent if route_type == "direct_call" else None,
+                    }
+                )
         
-        # Route the query
-        print("[1/4] Routing query...")
-        context_keys = ctx.get_state_keys()
-        route_result = router.route(user_request, context_keys)
-        route_type = route_result.get("type", "multi_step")
-        direct_call_agent = route_result.get("agent")
-        
-        print(f"   Route Type: {route_type}")
-        if direct_call_agent:
-            print(f"   Direct Call: {direct_call_agent}")
-        print()
-        
-        # Generate plan if needed
-        if route_type == "multi_step":
-            print("[2/4] Generating execution plan...")
-            plan = planner.generate_plan(user_request)
-            print(f"   Plan has {len(plan)} steps\n")
-            for i, step in enumerate(plan, 1):
-                print(f"   Step {i}: {step.get('agent', 'unknown')}")
-                print(f"      Reasoning: {step.get('reasoning', 'N/A')}")
-        else:
-            # Direct call - create simple plan
-            plan = [{
-                "agent": direct_call_agent,
-                "inputs": route_result.get("inputs", {}),
-                "reasoning": route_result.get("reasoning", "Direct call based on router decision")
-            }]
-            print("[2/4] Using direct call (no planning needed)\n")
-        
-        # Execute plan
-        print("[3/4] Executing plan...")
-        results = executor.execute_plan(plan, ctx)
         print("   Execution complete\n")
         
         # Save session (session_id already created above)
@@ -154,12 +214,40 @@ def main():
         context_keys_after = context_keys_before + [r.get("output_capabilities", []) for r in results]
         context_keys_after = [item for sublist in context_keys_after for item in (sublist if isinstance(sublist, list) else [sublist])]
         
-        # Get final output from last result
+        # Get final output by aggregating results from all steps
         final_output = {}
+        all_pieces = []
+        
+        # Priority order for display content keys from each agent
+        CONTENT_KEYS = ["report_content", "search_summary", "current_time", "text_content", "linkedin_post_text", "html_content", "view_model"]
+        
+        for record in results:
+            output_data = record.get("output_data", {})
+            found_piece = False
+            for key in CONTENT_KEYS:
+                if key in output_data and output_data[key]:
+                    val = output_data[key]
+                    if isinstance(val, dict):
+                         # If it's a dict like view_model, maybe stringify or ignore? 
+                         # For now, only strings for rendered_content
+                         continue
+                    all_pieces.append(str(val))
+                    found_piece = True
+                    break
+            
+            # Fallback to any large string if no primary key found
+            if not found_piece:
+                for val in output_data.values():
+                    if isinstance(val, str) and len(val) > 100:
+                        all_pieces.append(val)
+                        break
+
+        rendered_content = "\n\n---\n\n".join(all_pieces) if all_pieces else None
+        
+        # Capture the last result's artifacts for backward compatibility in some logic
         if results:
             last_result = results[-1]
             output_files = last_result.get("output_files", {})
-            # Get the most relevant output file
             primary_file = (
                 output_files.get("report_content") or 
                 output_files.get("file_path") or 
@@ -170,8 +258,8 @@ def main():
             final_output = {
                 "capability": last_result.get("output_capabilities", [])[-1] if last_result.get("output_capabilities") else None,
                 "output_ref": primary_file,
-                "output_files": output_files,  # Include all output files
-                "rendered_text": str(last_result.get("output_data", {}).get("report_content", ""))[:500] if "report_content" in str(last_result.get("output_data", {})) else None
+                "output_files": output_files,
+                "rendered_text": rendered_content
             }
         
         # Log transaction
@@ -195,29 +283,66 @@ def main():
         )
         print(f"   Session saved: {session_id} (message: {msg_id})\n")
         
+        # Update trace metadata and output now that we have the result
+        current_trace = get_langfuse_client().get_current_trace()
+        if current_trace:
+            current_trace.update(
+                output=rendered_content or chat_response or "Action completed",
+                metadata={
+                    "route_type": route_type,
+                    "num_steps": len(plan) if 'plan' in locals() else 0,
+                    "direct_call": direct_call_agent if route_type == "direct_call" else None,
+                    "session_id": session_id
+                }
+            )
+        
         print("=" * 80)
-        print("EXECUTION COMPLETE")
+        print("FINAL RESULT")
         print("=" * 80)
+        
+        # Add a final span for visibility in the trace tree
+        with SpanContext(name="Final Response", input={"route": route_type}) as span:
+            final_text = ""
+            if rendered_content:
+                final_text = rendered_content
+            elif route_type == "response":
+                final_text = chat_response
+            else:
+                final_text = "Action executed successfully. See artifact files for output."
+            
+            print(final_text)
+            span.set_output(final_text)
+            
+        print("=" * 80 + "\n")
+
+        print("EXECUTION SUMMARY")
+        print("-" * 20)
         print(f"Session ID: {session_id}")
-        print(f"Results: {len(results)} steps executed")
+        print(f"Outcome: {len(results)} steps executed successfully")
         
         # Print output file locations
         if results:
-            print(f"\n📁 Output Files:")
+            print(f"\n📁 Artifacts:")
             for i, result in enumerate(results, 1):
-                output_files = result.get("output_files", {})
-                if output_files:
+                out_files = result.get("output_files", {})
+                if out_files:
                     print(f"  Step {i} ({result.get('agent_name')}):")
-                    for key, path in output_files.items():
+                    for key, path in out_files.items():
                         print(f"    - {key}: {path}")
-                elif result.get("output_ref"):
-                    print(f"  Step {i} ({result.get('agent_name')}):")
-                    print(f"    - output: {result.get('output_ref')}")
             
             # Show primary output location
             if final_output.get("output_ref"):
                 print(f"\n✨ Primary Output: {final_output['output_ref']}")
-            print(f"\n📂 All outputs saved in: data/output/sessions/{session_id}/outputs/")
+            print(f"📂 Sessions dir: data/output/sessions/{session_id}/outputs/")
+        
+        # Flush traces to Langfuse
+        langfuse_client = get_langfuse_client()
+        langfuse_client.flush()
+        
+        # CRITICAL: Clear trace context to prevent leakage
+        langfuse_client.clear_trace_context()
+        
+        print("\n✅ Traces flushed to Langfuse")
         
     except PlanningError as e:
         print(f"\n❌ Planning Error: {e}")

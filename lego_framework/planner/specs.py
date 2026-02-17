@@ -122,4 +122,12 @@ AVAILABLE_AGENTS = [
         deterministic=True,
         cost="low"
     ),
+    AgentSpec(
+        name="DateTimeAgent",
+        description="Retrieves the current date and time. Useful when the user asks for the current time or a timestamp.",
+        provides=["current_time", "date_context"],
+        requires=[],
+        deterministic=True,
+        cost="low"
+    ),
 ]

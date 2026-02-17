@@ -1616,12 +1616,21 @@
                 </div>
                 <div class="job-desc">${job.description || 'No description available.'}</div>
                 <div class="card-actions">
-                    <button class="btn-generate" onclick="generateResume('${index}')" ${buttonDisabled ? 'disabled' : ''} 
+                    <button class="btn-generate ${state.status === 'done' ? 'regenerate' : ''}" onclick="generateResume('${index}')" ${buttonDisabled ? 'disabled' : ''} 
                         style="opacity: ${buttonDisabled ? '0.5' : '1'}; cursor: ${buttonDisabled ? 'not-allowed' : 'pointer'}"
                         title="${canGenerate ? '' : 'Upload a resume first'}">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                         ${buttonLabel}
                     </button>
+                    ${state.status === 'done' ? `
+                        <a href="/api/download/${userId}/${job.id || 'job' + (index + 1)}/resume.json" class="btn btn-icon-small" title="Download JSON" download>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </a>
+                    ` : ''}
                     ${showSkip ? `<button class="btn btn-secondary" style="margin-left:8px;font-size:11px;padding:4px 8px;" onclick="skipJob(event, '${index}')">Skip</button>` : ''}
                     ${showRemoveFromQueue ? `<button class="btn btn-secondary" style="margin-left:8px;font-size:11px;padding:4px 8px;" onclick="removeFromQueue(event, '${index}')">Remove</button>` : ''}
                 </div>
@@ -3115,50 +3124,47 @@
         }
 
         // Load Gallery View with all generated resumes
-        function loadGalleryView() {
+        async function loadGalleryView() {
             const galleryGrid = document.getElementById('galleryGrid');
             const galleryEmpty = document.getElementById('galleryEmpty');
 
-            // Get all generated resumes from all users
-            const allResumes = [];
+            try {
+                const res = await fetch('/api/gallery');
+                const data = await res.json();
+                const allResumes = data.resumes || [];
 
-            // Iterate through all users and their generated resumes
-            // This would need to be populated from your actual data
-            // For now, we'll check if there are any resumes
+                if (allResumes.length === 0) {
+                    // Show empty state
+                    galleryGrid.style.display = 'none';
+                    galleryEmpty.classList.add('show');
+                } else {
+                    // Show gallery grid
+                    galleryGrid.style.display = 'grid';
+                    galleryEmpty.classList.remove('show');
 
-            if (allResumes.length === 0) {
-                // Show empty state
-                galleryGrid.style.display = 'none';
-                galleryEmpty.classList.add('show');
-            } else {
-                // Show gallery grid
-                galleryGrid.style.display = 'grid';
-                galleryEmpty.classList.remove('show');
-
-                // Populate gallery with resume cards
-                galleryGrid.innerHTML = allResumes.map(resume => `
-                    <div class="gallery-card" onclick="downloadResume('${resume.path}')">
-                        <div class="gallery-card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                            <div class="gallery-card-download">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                    // Populate gallery with resume cards
+                    galleryGrid.innerHTML = allResumes.map(resume => `
+                        <div class="gallery-card" onclick="downloadResume('${resume.path}')">
+                            <div class="gallery-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
                                 </svg>
+                                <div class="gallery-card-download">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                </div>
                             </div>
+                            <div class="gallery-card-title">${resume.user}</div>
+                            <div class="gallery-card-role">${resume.role}</div>
+                            <div class="gallery-card-summary">${resume.summary}</div>
                         </div>
-                        <div class="gallery-card-title">${resume.filename}</div>
-                        <div class="gallery-card-user">${resume.user}</div>
-                        <div class="gallery-card-role">${resume.role}</div>
-                        <div class="gallery-card-summary">${resume.summary}</div>
-                    </div>
-                `).join('');
+                    `).join('');
+                }
+            } catch (err) {
+                console.error("Failed to load gallery:", err);
             }
         }
 

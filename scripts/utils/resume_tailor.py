@@ -15,6 +15,7 @@ from lego_framework.core.registry import Registry
 from lego_framework.core.context import Context
 from lego_framework.lib.llm_provider import OutsparkOpenAIStagingProvider
 from lego_framework.agents import ResumeTailorAgent, ResumeTailorInput
+from lego_framework.observability.trace_context import TraceContext
 
 
 def tailor_resume_for_job(
@@ -35,48 +36,54 @@ def tailor_resume_for_job(
     Returns:
         Tailored resume data
     """
-    try:
-        # Setup framework
-        registry = Registry()
-        ctx = Context(run_id="tailor-resume", config={}, registry=registry)
-        
-        # Register capabilities
-        llm_provider = OutsparkOpenAIStagingProvider()
-        ctx._capability_instances["llm_provider"] = llm_provider
-        
-        # Calculate match_percent using JobMatchEvaluator if available
-        # For now, use a simple calculation
-        from lego_framework.agents import JobMatchEvaluator, JobMatchEvaluatorInput
-        
-        match_evaluator = JobMatchEvaluator()
-        match_input = JobMatchEvaluatorInput(
-            resume_json=resume_data,
-            job_json=job_description
-        )
-        match_output = match_evaluator.run(ctx, match_input)
-        match_percent = match_output.match_percent
-        
-        # Create tailor agent
-        tailor_agent = ResumeTailorAgent()
-        
-        # Prepare input - ResumeTailorAgent expects resume_json, job_json, and match_percent
-        tailor_input = ResumeTailorInput(
-            resume_json=resume_data,
-            job_json=job_description,
-            match_percent=match_percent
-        )
-        
-        # Run tailoring
-        output = tailor_agent.run(ctx, tailor_input)
-        
-        return output.tailored_json
-        
-    except Exception as e:
-        print(f"Error tailoring resume: {e}")
-        import traceback
-        traceback.print_exc()
-        # Return original resume data if tailoring fails
-        return resume_data
+    user_id = resume_data.get("identity", {}).get("full_name", "unknown_user")
+    
+    with TraceContext(
+        name="UI: Resume Tailoring",
+        user_id=user_id,
+        input={"job_title": job_description.get("job_title")}
+    ):
+        try:
+            # Setup framework
+            registry = Registry()
+            ctx = Context(run_id="tailor-resume", config={}, registry=registry)
+            
+            # Register capabilities
+            llm_provider = OutsparkOpenAIStagingProvider()
+            ctx._capability_instances["llm_provider"] = llm_provider
+            
+            # Calculate match_percent using JobMatchEvaluator if available
+            from lego_framework.agents import JobMatchEvaluator, JobMatchEvaluatorInput
+            
+            match_evaluator = JobMatchEvaluator()
+            match_input = JobMatchEvaluatorInput(
+                resume_json=resume_data,
+                job_json=job_description
+            )
+            match_output = match_evaluator.run(ctx, match_input)
+            match_percent = match_output.match_percent
+            
+            # Create tailor agent
+            tailor_agent = ResumeTailorAgent()
+            
+            # Prepare input
+            tailor_input = ResumeTailorInput(
+                resume_json=resume_data,
+                job_json=job_description,
+                match_percent=match_percent
+            )
+            
+            # Run tailoring
+            output = tailor_agent.run(ctx, tailor_input)
+            
+            return output.tailored_json
+            
+        except Exception as e:
+            print(f"Error tailoring resume: {e}")
+            import traceback
+            traceback.print_exc()
+            # Return original resume data if tailoring fails
+            return resume_data
 
 
 def compute_dummy_score(resume_data: Dict[str, Any], job_description: Dict[str, Any]) -> float:

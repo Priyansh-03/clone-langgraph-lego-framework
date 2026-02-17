@@ -37,49 +37,29 @@ from lego_framework.agents import (
     PdfCompilerAgent, PdfCompilerInput
 )
 
-# Template rotation
-TEMPLATE_ROTATION = ["modern.html", "classic.html", "sidebar.html", "minimal.html", "timeline.html"]
+from lego_framework.core.config import TEMPLATES_DIR, OUTPUT_BASE_DIR, RESUME_INPUT_DIR, JOBS_INPUT_DIR
 
-class MockLLMProvider:
-    """Mock LLM for testing without API calls."""
-    @property
-    def name(self) -> str:
-        return "mock-llm"
-    def health_check(self) -> bool:
-        return True
-    def generate(self, prompt: str, system_message: str = None, model: str = None) -> str:
-        if "SCHEMA:" in prompt:
-            return json.dumps({
-                "identity": {"FULL_NAME": "Mock User", "FIRST_NAME": "Mock", "LAST_NAME": "User", "TAGLINE": "", "JOB_TITLE": "", "PHOTO_PATH": ""},
-                "contact": {"EMAIL": "mock@example.com", "PHONE": "+1234567890", "LOCATION": "", "WEBSITE": "", "LINKEDIN_ID": "LinkedIn", "GITHUB_ID": "GitHub"},
-                "summary": {"SUMMARY": "Experienced professional with expertise in relevant technologies.", "ABOUT_ME": ""},
-                "experience": {"EXPERIENCE_ENTRIES": [{"title": "Engineer", "company": "Tech Co", "duration": "2020 – 2025", "description": ["Led technical initiatives.", "Improved system performance."]}], "POSITION_ENTRIES": []},
-                "education": {"EDUCATION_ENTRIES": [{"degree": "B.S. Computer Science", "university": "University", "duration": "2016 – 2020", "gpa": ""}], "DEGREE": "B.S. Computer Science", "UNIVERSITY": "University"},
-                "projects_research": {"PROJECT_ENTRIES": [{"name": "Sample Project", "description": "Built innovative solution.", "url": ""}]},
-                "skills": {"TECHNICAL_SKILLS_TAGS": ["Python", "JavaScript", "Docker"], "SKILLS_LIST": "Python, JavaScript, Docker", "LANGUAGES": ""},
-                "certifications": {"CERTIFICATION_ENTRIES": ["AWS Certified"]},
-                "achievements": {"ACHIEVEMENT_ENTRIES": []}
-            })
-        if "Tailor the resume content" in prompt:
-            return json.dumps({
-                "identity": {"FULL_NAME": "Mock User", "FIRST_NAME": "Mock", "LAST_NAME": "User", "TAGLINE": "", "JOB_TITLE": "", "PHOTO_PATH": ""},
-                "contact": {"EMAIL": "mock@example.com", "PHONE": "+1234567890", "LOCATION": "", "WEBSITE": "", "LINKEDIN_ID": "LinkedIn", "GITHUB_ID": "GitHub"},
-                "summary": {"SUMMARY": "Experienced professional with strong background in job-relevant technologies and frameworks.", "ABOUT_ME": ""},
-                "experience": {"EXPERIENCE_ENTRIES": [{"title": "Engineer", "company": "Tech Co", "duration": "2020 – 2025", "description": ["Led technical initiatives using modern frameworks and best practices.", "Improved system performance and scalability."]}], "POSITION_ENTRIES": []},
-                "education": {"EDUCATION_ENTRIES": [{"degree": "B.S. Computer Science", "university": "University", "duration": "2016 – 2020", "gpa": ""}], "DEGREE": "B.S. Computer Science", "UNIVERSITY": "University"},
-                "projects_research": {"PROJECT_ENTRIES": [{"name": "Sample Project", "description": "Built innovative solution using cutting-edge technology.", "url": ""}]},
-                "skills": {"TECHNICAL_SKILLS_TAGS": ["Python", "JavaScript", "Docker", "Kubernetes", "React"], "SKILLS_LIST": "Python, JavaScript, Docker, Kubernetes, React", "LANGUAGES": ""},
-                "certifications": {"CERTIFICATION_ENTRIES": ["AWS Certified"]},
-                "achievements": {"ACHIEVEMENT_ENTRIES": []}
-            })
-        return "{}"
+# Point 8: Intelligent Template Selection Strategy
+def select_template(job_title: str, index: int) -> str:
+    """
+    Selects a template based on job title keywords or defaults to rotation.
+    """
+    job_title = job_title.lower()
+    if any(kw in job_title for kw in ["design", "creative", "ui", "ux"]):
+        return "modern.html"
+    if any(kw in job_title for kw in ["software", "engineer", "dev"]):
+        return "minimal.html"
+    if any(kw in job_title for kw in ["manager", "lead", "director"]):
+        return "classic.html"
+    
+    # Fallback to rotation
+    templates = ["modern.html", "classic.html", "sidebar.html", "minimal.html", "timeline.html"]
+    return templates[index % len(templates)]
 
 def process_user_for_all_jobs(user_id: str, resume_path: str, jobs_list: List[Dict], 
-                               ctx: Context, use_mock: bool = False) -> Dict:
+                                ctx: Context, use_mock: bool = False) -> Dict:
     """
     Process a single user's resume for all jobs.
-    
-    Returns metadata for dashboard.
     """
     print(f"\n{'='*80}")
     print(f"PROCESSING USER: {user_id}")
@@ -89,7 +69,7 @@ def process_user_for_all_jobs(user_id: str, resume_path: str, jobs_list: List[Di
         "id": user_id,
         "name": user_id.replace("_", " ").title(),
         "resume_path": resume_path,
-        "data/input/jobs": []
+        "jobs": []
     }
     
     # STEP 1: Ingestion
@@ -104,8 +84,8 @@ def process_user_for_all_jobs(user_id: str, resume_path: str, jobs_list: List[Di
     parse_output = parser_agent.run(ctx, ResumeParserInput(resume_text=resume_text))
     original_json = parse_output.resume_json
     
-    # Save original
-    user_dir = Path("data/output/results") / user_id
+    # Save original to output dir
+    user_dir = OUTPUT_BASE_DIR / "results" / user_id
     user_dir.mkdir(parents=True, exist_ok=True)
     with open(user_dir / "original.json", "w") as f:
         json.dump(original_json, f, indent=2)
@@ -136,31 +116,20 @@ def process_user_for_all_jobs(user_id: str, resume_path: str, jobs_list: List[Di
         with open(job_dir / "tailored.json", "w") as f:
             json.dump(tailored_json, f, indent=2)
         
-        # Diff
-        print(f"    → Generating diff report...")
-        diff_agent = ResumeDiffAgent()
-        diff_output = diff_agent.run(ctx, ResumeDiffInput(
-            original_json=original_json,
-            tailored_json=tailored_json
-        ))
-        with open(job_dir / "diff.md", "w") as f:
-            f.write(diff_output.diff_md)
-        
-        # HTML Resume
-        template = TEMPLATE_ROTATION[job_idx % len(TEMPLATE_ROTATION)]
+        # HTML Resume (Point 8: Better selection)
+        template = select_template(job_title, job_idx)
         print(f"    → Rendering HTML ({template.replace('.html', '')})...")
         html_content = html_renderer.render(template, tailored_json)
         with open(job_dir / "resume.html", "w") as f:
             f.write(html_content)
         
         # Add to user data
-        user_data["data/input/jobs"].append({
+        user_data["jobs"].append({
             "id": job_id,
             "title": job_title,
             "template": template.replace(".html", ""),
             "files": {
                 "html": str(job_dir / "resume.html"),
-                "diff": str(job_dir / "diff.md"),
                 "json": str(job_dir / "tailored.json")
             }
         })

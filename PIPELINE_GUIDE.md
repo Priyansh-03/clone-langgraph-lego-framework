@@ -143,3 +143,4 @@ python3 -c "from run_with_planner import setup_environment; print('✓ Planner O
 - All resume-specific pipeline logic is in `pipelines/resume/`, not in `lego_framework/`
 
 
+
